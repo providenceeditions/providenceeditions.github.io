@@ -59,51 +59,86 @@ section{padding:clamp(56px,8vw,96px) 0}
 .marque b{display:block;font-weight:800;font-size:15.5px;letter-spacing:-.01em;line-height:1.2}
 .marque small{display:block;color:var(--texte-2);font-size:12.5px;font-weight:600}
 .entete .btn{min-height:44px;padding:0 18px;font-size:15px}
-@media(max-width:560px){.entete .btn{display:none}}
+@media(max-width:560px){.entete .btn{min-height:40px;padding:0 16px;font-size:14px}.marque small{display:none}.marque b{font-size:14px}}
 </style>
 <header class="entete"><div class="wrap">
   <a class="marque" href="https://providenceeditions.github.io/"><img src="../../images/logo-p.png" alt="" width="44" height="51"><span><b>Providence Éditions Prestige</b><small>Espace client</small></span></a>
-  <a class="btn btn-principal" href="#paiement">Recevoir mes fichiers</a>
+  <a class="btn btn-principal" href="#paiement">Payer</a>
 </div></header>
 
 <style>
-.heros{background:var(--fond);padding-top:clamp(40px,6vw,72px);position:relative;overflow:hidden}
+.heros{background:var(--fond);padding-top:clamp(28px,5vw,64px);position:relative;overflow:hidden}
 .heros::before{content:"";position:absolute;inset:auto -10% -40% 35%;height:80%;background:radial-gradient(closest-side,rgba(8,164,214,.16),transparent);pointer-events:none}
-.heros .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(28px,5vw,64px);align-items:center;position:relative}
-.heros h1{margin:18px 0 16px}
-.prix{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin:26px 0 22px}
-.prix-montant{font-size:clamp(30px,4vw,40px);font-weight:800;letter-spacing:-.03em;line-height:1}
-.prix small{display:block;color:var(--texte-2);font-weight:600;font-size:14px;margin-top:6px}
-.heros .actions{display:flex;gap:12px;flex-wrap:wrap}
-.livre{position:relative;height:clamp(360px,42vw,520px)}
-.livre img{position:absolute;border-radius:6px 12px 12px 6px;box-shadow:var(--ombre-haute)}
-.livre .page{width:46%;left:2%;top:14%;transform:rotate(-7deg);border-radius:6px;opacity:.97}
-.livre .dos{width:46%;right:0;top:4%;transform:rotate(5deg)}
-.livre .couv{width:52%;left:24%;top:0;z-index:2;box-shadow:0 2px 6px rgba(18,36,58,.1),0 34px 60px rgba(16,63,168,.32);animation:poser .9s var(--ease) both}
-.livre .couv::after{content:""}
-.etiquette{position:absolute;z-index:3;left:18%;bottom:4%;background:var(--blanc);border:1px solid var(--filet);border-radius:var(--pill);padding:9px 16px;font-weight:700;font-size:14px;box-shadow:var(--ombre);white-space:nowrap}
-@keyframes poser{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
-@media(max-width:820px){.etiquette{white-space:normal;left:50%;transform:translateX(-50%);width:max-content;max-width:92%;text-align:center}.heros .wrap{grid-template-columns:1fr}.livre{height:clamp(320px,90vw,440px);max-width:480px;margin:0 auto;width:100%}}
+.heros .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,440px);gap:clamp(24px,5vw,60px);align-items:start;position:relative}
+.heros h1{margin:16px 0 14px;font-size:clamp(30px,5vw,52px)}
+.mini-livre{display:flex;gap:14px;align-items:center;margin:22px 0 0}
+.mini-livre img{width:74px;border-radius:4px 8px 8px 4px;box-shadow:var(--ombre-haute)}
+.mini-livre b{display:block;font-size:15.5px;line-height:1.3}.mini-livre small{display:block;color:var(--texte-2);font-size:14px;margin-top:3px}
+.atouts{list-style:none;display:grid;gap:8px;margin-top:20px}
+.atouts li{display:flex;gap:10px;align-items:flex-start;color:var(--texte-2);font-size:15.5px}
+.atouts svg{flex:none;width:20px;height:20px;color:var(--succes);margin-top:2px}
+.voir{display:inline-block;margin-top:18px;font-weight:700;color:var(--action-fort)}
+.heros .panneau{scroll-margin-top:90px}
+@media(max-width:860px){.heros .wrap{grid-template-columns:1fr}.heros .atouts,.heros .voir,.mini-livre{display:none}.heros .chapeau{font-size:16px}}
 </style>
-<section class="heros" aria-labelledby="titre">
+<style>
+.payer{background:var(--fond)}
+.payer .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,440px);gap:clamp(24px,5vw,56px);align-items:start}
+.panneau{background:var(--blanc);border:1px solid var(--filet);border-radius:var(--r-l);padding:clamp(22px,3.5vw,34px);box-shadow:var(--ombre-haute)}
+.recap{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:14px;align-items:center;padding-bottom:18px;margin-bottom:18px;border-bottom:1px solid var(--filet)}
+.recap img{border-radius:4px;box-shadow:var(--ombre)}
+.recap b{display:block;line-height:1.3}.recap small{color:var(--texte-2);font-size:13.5px}
+.recap .num{font-weight:800;white-space:nowrap}
+.champ{display:block;margin-bottom:14px}
+.modes{border:0;margin:0 0 16px;display:grid;gap:10px}
+.modes legend{font-weight:700;font-size:14.5px;margin-bottom:8px}
+.mode{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:12px;align-items:center;border:1.5px solid var(--filet);border-radius:var(--r-s);padding:12px 14px;cursor:pointer}
+.mode:has(input:checked){border-color:var(--action);background:var(--fond)}
+.mode input{width:20px;height:20px;accent-color:var(--action)}
+.mode b{display:block;font-size:15px;line-height:1.3}.mode small{display:block;color:var(--texte-2);font-size:13px}
+.mode em{font-style:normal;font-weight:800;white-space:nowrap}
+.champ span{display:block;font-weight:700;font-size:14.5px;margin-bottom:6px}
+.champ input{width:100%;min-height:52px;border:1.5px solid var(--contour);border-radius:var(--r-s);padding:0 16px;font:inherit;font-size:16px;color:var(--texte);background:var(--blanc)}
+.champ input:focus{outline:none;border-color:var(--action);box-shadow:0 0 0 4px rgba(20,80,210,.14)}
+.note{color:var(--texte-2);font-size:14px;margin:4px 0 16px}
+.erreur{color:var(--erreur);font-weight:600;font-size:14.5px;min-height:1.2em;margin-bottom:10px}
+.panneau .btn{width:100%}
+.garanties{list-style:none;display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:16px;color:var(--texte-2);font-size:13.5px}
+.garanties li{display:flex;align-items:center;gap:6px}
+.garanties svg{width:16px;height:16px;color:var(--succes)}
+@media(max-width:820px){.payer .wrap{grid-template-columns:1fr}}
+</style>
+<section class="heros" id="haut" aria-labelledby="titre">
   <div class="wrap">
     <div>
       <span class="pastille"><i></i>Commande prête à être remise</span>
       <h1 id="titre">Prophète Naddy Kalala, votre livre <span class="b">est prêt.</span></h1>
-      <p class="chapeau"><b>Les mouvements prophétiques de Dieu</b> — <i>Depuis l’infiniment grand à l’infiniment petit</i>. Le livre a été entièrement repris, corrigé et mis en page. Il est prêt pour l’imprimerie et pour la lecture sur téléphone.</p>
-      <div class="prix">
-        <div><span class="prix-montant num">25 $ US</span><small>ou 57 500 FC en Mobile Money RDC · paiement sécurisé SasPay</small></div>
-      </div>
-      <div class="actions">
-        <a class="btn btn-principal" href="#paiement">Régler et recevoir mes 8 fichiers</a>
-        <a class="btn btn-clair" href="#travail">Voir le travail réalisé</a>
-      </div>
+      <p class="chapeau"><b>Les mouvements prophétiques de Dieu</b> est entièrement corrigé, mis en page et prêt pour l’imprimerie et le téléphone. Réglez ici en une minute&#8239;: vos 8 fichiers s’ouvrent aussitôt.</p>
+      <div class="mini-livre"><img src="couverture.jpg" alt="Couverture du livre" width="700" height="992"><div><b>140 pages · format A5</b><small>Fichier imprimerie, version numérique, couvertures, fiche pour l’imprimeur</small></div></div>
+      <ul class="atouts">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Paiement sécurisé SasPay : Mobile Money RDC, carte ou crypto</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Téléchargement immédiat dès le paiement confirmé</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Lien renvoyé par e-mail pour retélécharger à tout moment</li>
+      </ul>
+      <a class="voir" href="#travail">Voir le détail du travail réalisé ↓</a>
     </div>
-    <div class="livre" role="img" aria-label="Couverture, quatrième de couverture et une page intérieure du livre">
-      <img class="page" src="page-interieure.jpg" alt="" width="525" height="744">
-      <img class="dos" src="quatrieme.jpg" alt="" width="700" height="992">
-      <img class="couv" src="couverture.jpg" alt="" width="700" height="992">
-      <span class="etiquette">140 pages · format A5 · prêt pour l’imprimerie</span>
+    <div id="paiement">
+<form class="panneau" id="form-paiement" novalidate>
+      <div class="recap"><img src="couverture.jpg" alt="" width="52" height="74"><div><b>Les mouvements prophétiques de Dieu</b><small>Édition complète · 8 fichiers</small></div><span class="num" id="recap-prix">57 500 FC</span></div>
+      <fieldset class="modes"><legend>Moyen de paiement</legend>
+        <label class="mode"><input type="radio" name="mode" value="cdf" checked><span><b>Mobile Money RDC</b><small>Airtel Money, Orange Money, M‑Pesa</small></span><em class="num">57 500 FC</em></label>
+        <label class="mode"><input type="radio" name="mode" value="usd"><span><b>Carte bancaire ou crypto</b><small>Réglé en dollars américains</small></span><em class="num">25 $ US</em></label>
+      </fieldset>
+      <label class="champ"><span>Votre nom</span><input name="nom" autocomplete="name" required minlength="2" maxlength="100" value="Naddy Kalala"></label>
+      <label class="champ"><span>Votre adresse e-mail</span><input name="email" type="email" inputmode="email" autocomplete="email" required maxlength="254" placeholder="vous@exemple.com"></label>
+      <p class="note">Cette adresse sert à vous renvoyer vos fichiers à tout moment.</p>
+      <p class="erreur" role="alert" aria-live="assertive"></p>
+      <button class="btn btn-principal" type="submit"><span>Payer <span id="btn-prix" class="num">57&nbsp;500&nbsp;FC</span> et recevoir mes fichiers</span></button>
+      <ul class="garanties">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Page de paiement SasPay</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Fichiers remis après vérification</li>
+      </ul>
+    </form>
     </div>
   </div>
 </section>
@@ -128,42 +163,92 @@ section{padding:clamp(56px,8vw,96px) 0}
 .chiffre span{display:block;margin-top:8px;color:var(--texte-2);font-size:14.5px;line-height:1.4}
 @media(max-width:820px){.avap{grid-template-columns:1fr}.chiffres{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
+<style>
+.vitrine{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,5vw,56px);align-items:center;margin-bottom:clamp(32px,5vw,56px)}
+.livre{position:relative;height:clamp(340px,40vw,480px)}
+.livre img{position:absolute;border-radius:6px 12px 12px 6px;box-shadow:var(--ombre-haute)}
+.livre .page{width:46%;left:2%;top:14%;transform:rotate(-7deg);border-radius:6px}
+.livre .dos{width:46%;right:0;top:4%;transform:rotate(5deg)}
+.livre .couv{width:52%;left:24%;top:0;z-index:2;box-shadow:0 2px 6px rgba(18,36,58,.1),0 34px 60px rgba(16,63,168,.32)}
+.vitrine .chiffres{grid-template-columns:repeat(2,minmax(0,1fr))}
+.postes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:20px}
+.poste{background:var(--blanc);border:1px solid var(--filet);border-radius:var(--r);padding:22px 22px 24px;box-shadow:var(--ombre)}
+.poste .ico{margin-bottom:14px;width:48px;height:48px;border-radius:14px;background:var(--surface);display:grid;place-items:center;color:var(--action)}
+.poste .ico svg{width:24px;height:24px}
+.poste h3{margin-bottom:10px}
+.poste ul{list-style:none;display:grid;gap:8px}
+.poste li{position:relative;padding-left:18px;color:var(--texte-2);font-size:15px;line-height:1.5}
+.poste li::before{content:"";position:absolute;left:0;top:.62em;width:7px;height:7px;border-radius:2px;background:var(--action)}
+.poste li b{color:var(--texte)}
+.detail-titre{font-size:clamp(20px,2.6vw,26px);margin-top:clamp(36px,5vw,56px)}
+@media(max-width:980px){.postes{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:820px){.vitrine{grid-template-columns:1fr}.livre{max-width:440px;width:100%;margin:0 auto;height:clamp(300px,86vw,420px)}.postes{grid-template-columns:1fr}}
+</style>
 <section class="travail" id="travail" aria-labelledby="t-travail">
   <div class="wrap">
-    <div class="tete">
-      <h2 id="t-travail">Le travail <span class="b">réalisé</span></h2>
-      <p class="chapeau">Du document de départ au livre professionnel, sans rien changer au style ni à la pensée de l’auteur.</p>
+    <div class="vitrine">
+      <div class="livre" role="img" aria-label="Couverture, quatrième de couverture et une page intérieure du livre">
+        <img class="page" src="page-interieure.jpg" alt="" width="525" height="744" loading="lazy">
+        <img class="dos" src="quatrieme.jpg" alt="" width="700" height="992" loading="lazy">
+        <img class="couv" src="couverture.jpg" alt="" width="700" height="992" loading="lazy">
+      </div>
+      <div>
+        <h2 id="t-travail">Le travail <span class="b">réalisé</span></h2>
+        <p class="chapeau" style="margin-top:12px">Un document d’environ 90 pages, avec des fautes, une mise en page désordonnée et une structure à revoir, est devenu un livre professionnel de 140 pages. Le style et la pensée de l’auteur ont été respectés.</p>
+        <div class="chiffres">
+          <div class="chiffre"><b class="num">320+</b><span>corrections</span></div>
+          <div class="chiffre"><b class="num">128</b><span>entrées du sommaire</span></div>
+          <div class="chiffre"><b class="num">140</b><span>pages A5</span></div>
+          <div class="chiffre"><b class="num">8</b><span>fichiers remis</span></div>
+        </div>
+      </div>
     </div>
     <div class="avap">
       <div class="carte avant">
         <h3>Document de départ <small>environ 90 pages</small></h3>
         <ul>
           <li>Fautes d’écriture, de ponctuation et de majuscules</li>
+          <li>Mise en page désordonnée, polices et tailles mélangées</li>
+          <li>Chapitres et titres mal ordonnés, sommaire inexact</li>
+          <li>Couleurs sans harmonie, couverture à revoir</li>
           <li>Document non préparé pour l’imprimerie</li>
-          <li>Couleurs sans harmonie</li>
-          <li>Chapitres et titres mal ordonnés</li>
-          <li>Mise en page désordonnée, surtout au début</li>
         </ul>
       </div>
       <div class="carte apres">
         <h3>Livre final <small>140 pages A5</small></h3>
         <ul>
-          <li>20 chapitres clairement organisés, titres harmonisés</li>
-          <li>Texte relu mot par mot et corrigé, citations bibliques rétablies</li>
-          <li>Page de titre, page de droits d’auteur et page de citation ajoutées</li>
-          <li>Couverture avant redessinée, photo de l’auteur rendue plus nette</li>
-          <li>Fichiers prêts pour l’imprimerie et version pour téléphone</li>
+          <li>Texte corrigé, versets et références rétablis</li>
+          <li>Mise en page régulière, typographie professionnelle</li>
+          <li>20 chapitres ordonnés, sommaire exact et cliquable</li>
+          <li>Couvertures modernes, photo de l’auteur améliorée</li>
+          <li>Fichiers prêts pour l’imprimeur et pour le téléphone</li>
         </ul>
       </div>
     </div>
-    <div class="chiffres">
-      <div class="chiffre"><b class="num">320+</b><span>corrections dans le texte</span></div>
-      <div class="chiffre"><b class="num">128</b><span>entrées du sommaire vérifiées</span></div>
-      <div class="chiffre"><b class="num">140</b><span>pages au format A5</span></div>
-      <div class="chiffre"><b class="num">8</b><span>fichiers remis</span></div>
+    <h3 class="detail-titre">Le détail, poste par poste</h3>
+    <div class="postes">
+      <div class="poste"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 11h8M8 15h5"/></svg></span><h3>Mise en page</h3><ul><li>Format livre <b>A5 (148 × 210 mm)</b> sur toutes les pages, marges régulières</li><li>Texte <b>justifié</b>, interlignage constant, sans lignes trop espacées</li><li>Chaque chapitre ouvre sur une <b>nouvelle page</b>, avec un titre aéré</li><li>En-têtes harmonisés : <b>titre du livre · nom de l’auteur</b></li><li>Numéros de page repris du début à la fin, <b>140 pages</b> au total</li></ul></div>
+      <div class="poste"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7V5h16v2M9 19h6M12 5v14"/></svg></span><h3>Mise en forme</h3><ul><li>Polices harmonisées et <b>hiérarchie claire des titres</b></li><li>Règles typographiques françaises : <b>«&nbsp;guillemets&nbsp;»</b>, espaces avant <b>; : ! ?</b></li><li>Capitales accentuées : <b>PROPHÉTIQUES</b>, <b>À</b>, <b>É</b></li><li>Listes à puces et numérotations uniformisées dans tout le livre</li><li>Versets bibliques présentés de façon homogène</li></ul></div>
+      <div class="poste"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></span><h3>Correction du texte</h3><ul><li><b>Plus de 320 corrections</b> : orthographe, accords, ponctuation, majuscules</li><li>Relecture mot par mot, <b>sans changer le style ni la pensée</b> de l’auteur</li><li>Contrôle final : aucun mot perdu, aucune ligne qui se chevauche</li><li>Page de remerciements mise à jour selon la liste de l’auteur</li></ul></div>
+      <div class="poste"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M3 12h12M3 18h8"/></svg></span><h3>Structure du livre</h3><ul><li><b>20 chapitres</b> remis dans l’ordre, titres et numérotation harmonisés</li><li>Sommaire de <b>128 entrées</b>, chaque numéro de page vérifié</li><li>Pages ajoutées : <b>page de titre, page des droits</b> (© novembre 2026), page de citation</li><li>Version numérique : <b>sommaire cliquable</b> et signets de navigation</li></ul></div>
+      <div class="poste"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M9 7h6M9 11h6"/></svg></span><h3>Couvertures</h3><ul><li>Couverture avant redessinée : <b>typographie moderne</b>, titre mis en valeur</li><li>Mention « Édition » retirée, éditeur : <b>Providence Éditions Prestige</b></li><li>Photo de l’auteur <b>rendue plus nette</b>, visage intact, fond professionnel assorti</li><li>Avant et arrière livrées <b>séparément</b>, avec marge de coupe pour l’imprimeur</li></ul></div>
+      <div class="poste"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M6 14h12v7H6z"/></svg></span><h3>Prêt pour l’imprimerie et le téléphone</h3><ul><li>Polices intégrées et images contrôlées : <b>aucune erreur bloquante</b> à l’impression</li><li>Fichier imprimerie sans couvertures, nombre de pages adapté à l’impression</li><li>Version téléphone allégée (<b>4,2 Mo</b>) avec couvertures incluses</li><li><b>Fiche technique</b> pour l’imprimeur : tout pour imprimer correctement</li></ul></div>
     </div>
   </div>
 </section>
+
+<style>
+.relance{background:var(--signature);color:#fff;text-align:center}
+.relance h2{color:#fff}.relance p{color:rgba(255,255,255,.9);margin:12px auto 24px;max-width:52ch}
+.relance .btn{background:#fff;color:var(--action-fort)}
+.barre{position:fixed;left:0;right:0;bottom:0;z-index:30;background:rgba(255,255,255,.97);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid var(--filet);padding:10px max(16px,env(safe-area-inset-left)) calc(10px + env(safe-area-inset-bottom));display:flex;gap:12px;align-items:center;justify-content:space-between;transform:translateY(110%);transition:transform .25s var(--ease)}
+.barre.vue{transform:none}
+.barre b{display:block;font-size:14.5px;line-height:1.2}.barre small{color:var(--texte-2);font-size:12.5px}
+.barre .btn{min-height:46px;padding:0 20px;font-size:15px;flex:none}
+@media(min-width:861px){.barre{display:none}}
+body.vue-merci .barre{display:none}
+</style>
+
 
 <style>
 .fichiers{background:var(--fond)}
@@ -201,10 +286,18 @@ section{padding:clamp(56px,8vw,96px) 0}
   <div class="wrap">
     <h2 id="t-comment">Comment se passe <span class="b">la remise</span></h2>
     <div class="etapes">
-      <div class="etape"><em>1</em><b>Vous réglez en ligne</b><span>Sur la page sécurisée SasPay : Mobile Money RDC (Airtel, Orange, M-Pesa), carte bancaire ou crypto.</span></div>
+      <div class="etape"><em>1</em><b>Vous réglez en ligne</b><span>Sur la page sécurisée SasPay : Mobile Money RDC (Airtel, Orange, M‑Pesa), carte bancaire ou crypto.</span></div>
       <div class="etape"><em>2</em><b>Le paiement est vérifié</b><span>Notre serveur confirme le règlement auprès de SasPay, en quelques secondes.</span></div>
       <div class="etape"><em>3</em><b>Vous téléchargez vos fichiers</b><span>Les 8 fichiers apparaissent ici. Un e-mail vous renvoie aussi vers cette page.</span></div>
     </div>
+  </div>
+</section>
+
+<section class="relance" aria-labelledby="t-relance">
+  <div class="wrap">
+    <h2 id="t-relance">Votre livre vous attend</h2>
+    <p>Un seul règlement, et les 8 fichiers s’ouvrent ici aussitôt, prêts pour l’imprimeur et pour la lecture.</p>
+    <a class="btn" href="#paiement">Payer et recevoir mes fichiers</a>
   </div>
 </section>
 
@@ -235,31 +328,6 @@ section{padding:clamp(56px,8vw,96px) 0}
 .garanties svg{width:16px;height:16px;color:var(--succes)}
 @media(max-width:820px){.payer .wrap{grid-template-columns:1fr}}
 </style>
-<section class="payer" id="paiement" aria-labelledby="t-payer">
-  <div class="wrap">
-    <div>
-      <h2 id="t-payer">Recevoir <span class="b">mes fichiers</span></h2>
-      <p class="chapeau" style="margin-top:12px">Indiquez votre nom et votre adresse e-mail, puis réglez sur la page sécurisée. Vos fichiers vous sont remis aussitôt le paiement confirmé.</p>
-      <p class="chapeau" style="margin-top:12px">Une question avant de régler ? Écrivez à l’éditeur au <b class="num">+229 01 67 96 00 94</b> (WhatsApp) ou à <b>providenceeditionsprestige@gmail.com</b>.</p>
-    </div>
-    <form class="panneau" id="form-paiement" novalidate>
-      <div class="recap"><img src="couverture.jpg" alt="" width="52" height="74"><div><b>Les mouvements prophétiques de Dieu</b><small>Édition complète · 8 fichiers</small></div><span class="num" id="recap-prix">57 500 FC</span></div>
-      <fieldset class="modes"><legend>Moyen de paiement</legend>
-        <label class="mode"><input type="radio" name="mode" value="cdf" checked><span><b>Mobile Money RDC</b><small>Airtel Money, Orange Money, M-Pesa</small></span><em class="num">57 500 FC</em></label>
-        <label class="mode"><input type="radio" name="mode" value="usd"><span><b>Carte bancaire ou crypto</b><small>Réglé en dollars américains</small></span><em class="num">25 $ US</em></label>
-      </fieldset>
-      <label class="champ"><span>Votre nom</span><input name="nom" autocomplete="name" required minlength="2" maxlength="100" value="Naddy Kalala"></label>
-      <label class="champ"><span>Votre adresse e-mail</span><input name="email" type="email" inputmode="email" autocomplete="email" required maxlength="254" placeholder="vous@exemple.com"></label>
-      <p class="note">Cette adresse sert à vous renvoyer vos fichiers à tout moment.</p>
-      <p class="erreur" role="alert" aria-live="assertive"></p>
-      <button class="btn btn-principal" type="submit">Continuer vers le paiement sécurisé</button>
-      <ul class="garanties">
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Page de paiement SasPay</li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Fichiers remis après vérification</li>
-      </ul>
-    </form>
-  </div>
-</section>
 
 <style>
 .merci{display:none}
@@ -283,6 +351,7 @@ body.vue-merci main-hide,body.vue-merci .masquable{display:none}
 .pied b{color:#fff}
 .pied a{color:#fff}
 </style>
+<div class="barre" id="barre"><span><b>Votre livre est prêt</b><small>57 500 FC · ou 25 $ US</small></span><a class="btn btn-principal" href="#paiement">Payer maintenant</a></div>
 <footer class="pied"><div class="wrap">
   <div><b>Providence Éditions Prestige</b><br>Édition • Qualité • Excellence<br>Godomey Fignonhou, Abomey-Calavi, Bénin</div>
   <div>WhatsApp : <b class="num">+229 01 67 96 00 94</b><br>providenceeditionsprestige@gmail.com<br><a href="https://providenceeditions.github.io/">La librairie en ligne</a></div>
@@ -316,7 +385,7 @@ document.getElementById("liste-fichiers").innerHTML = FICHIERS.map(([i, t, d]) =
   `<div class="fichier"><span class="ico">${IC[i]}</span><div><b>${t}</b><small>${d}</small></div><span class="verrou">${IC.verrou}Après paiement</span></div>`).join("");
 
 const f = document.getElementById("form-paiement"), err = f.querySelector(".erreur"), btn = f.querySelector("button[type=submit]");
-f.addEventListener("change", e => { if (e.target.name === "mode") document.getElementById("recap-prix").textContent = e.target.value === "usd" ? "25 $ US" : "57 500 FC"; });
+f.addEventListener("change", e => { if (e.target.name !== "mode") return; const v = e.target.value === "usd" ? "25 $ US" : "57 500 FC"; document.getElementById("recap-prix").textContent = v; document.getElementById("btn-prix").textContent = v.replace(/ /g, "\u00a0"); });
 try { const m = JSON.parse(localStorage.getItem("pep-client-bat") || "{}"); if (m.email) f.email.value = m.email; if (m.nom) f.nom.value = m.nom; } catch (e) {}
 f.addEventListener("submit", async ev => {
   ev.preventDefault();
@@ -326,15 +395,15 @@ f.addEventListener("submit", async ev => {
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { err.textContent = "Vérifiez votre adresse e-mail."; f.email.focus(); return; }
   if (!EN_LIGNE) { err.textContent = "Aperçu : le paiement s’ouvrira sur la page en ligne de la librairie."; return; }
   try { localStorage.setItem("pep-client-bat", JSON.stringify({ nom, email })); } catch (e) {}
-  btn.setAttribute("aria-busy", "true"); const t0 = btn.textContent; btn.textContent = "Ouverture du paiement sécurisé…";
+  btn.setAttribute("aria-busy", "true"); const t0 = btn.innerHTML; btn.textContent = "Ouverture du paiement sécurisé…";
   try {
     const r = await fetch(API + "/api/paiement", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ offre: OFFRE, mode: f.mode.value, nom, email }) });
     const j = await r.json().catch(() => ({}));
     if (r.ok && /^https:\/\//.test(j.url || "")) { location.assign(j.url); return; }
-    if (r.status === 400 || r.status === 503) { err.textContent = "Le paiement sécurisé de cette commande s’ouvre très prochainement. Merci de réessayer un peu plus tard."; btn.removeAttribute("aria-busy"); btn.textContent = t0; return; }
+    if (r.status === 400 || r.status === 503) { err.textContent = "Le paiement sécurisé de cette commande s’ouvre très prochainement. Merci de réessayer un peu plus tard."; btn.removeAttribute("aria-busy"); btn.innerHTML = t0; return; }
     err.textContent = j.erreur || "Le paiement n’a pas pu s’ouvrir. Réessayez dans un instant.";
   } catch (e) { err.textContent = "Connexion impossible. Vérifiez votre réseau, puis réessayez."; }
-  btn.removeAttribute("aria-busy"); btn.textContent = t0;
+  btn.removeAttribute("aria-busy"); btn.innerHTML = t0;
 });
 
 /* Remise des fichiers : l'état vient toujours du serveur, jamais de l'adresse. */
@@ -370,6 +439,8 @@ function vue() {
   if (m) { clearTimeout(minuterie); suivre(0); window.scrollTo(0, 0); }
 }
 addEventListener("hashchange", vue); vue();
+const barre = document.getElementById("barre");
+if ("IntersectionObserver" in window) new IntersectionObserver(([e]) => barre.classList.toggle("vue", !e.isIntersecting && location.hash !== "#merci")).observe(f);
 }
 </script>
 </body>
