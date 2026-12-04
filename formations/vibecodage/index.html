@@ -313,9 +313,9 @@ body.vue-merci main-hide,body.vue-merci .masquable{display:none}
 
 <section class="video-pub" aria-labelledby="t-video">
   <div class="wrap">
-    <video src="presentation.mp4" poster="presentation.jpg" controls playsinline preload="metadata" aria-label="Présentation de la formation en 35 secondes"></video>
+    <video src="presentation.mp4" poster="presentation.jpg" controls playsinline preload="metadata" aria-label="Présentation de la formation en 45 secondes"></video>
     <div>
-      <h2 id="t-video">Le vibecodage, <span class="b">en 35 secondes</span></h2>
+      <h2 id="t-video">Le vibecodage, <span class="b">en 45 secondes</span></h2>
       <p class="chapeau" style="margin-top:12px">Vous décrivez votre idée en français, l’intelligence artificielle écrit le code, construit l’interface et met l’application en ligne. Votre rôle : concevoir, diriger, vérifier, puis vendre. Cette formation vous donne la méthode complète pour le faire avec un vrai niveau professionnel.</p>
       <div class="cta-ligne"><div><b>Toute la formation pour 5&nbsp;000&nbsp;FCFA</b><span>PDF de 72 pages, accès immédiat après paiement.</span></div><a class="btn btn-principal" href="#paiement">Je commande</a></div>
     </div>
@@ -362,6 +362,33 @@ body.vue-merci main-hide,body.vue-merci .masquable{display:none}
       <div class="poste"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 6-6"/></svg></span><h3>6 · Vivre du vibecodage</h3><ul><li>Les offres qui se vendent et leurs prix</li><li>La <b>méthode complète pour créer son SaaS</b></li><li><b>16 idées d’applications</b> avec leurs prompts</li><li>Le plan d’action de 30 jours</li></ul></div>
     </div>
     <div class="cta-ligne"><div><b>Tout le programme, pour 5&nbsp;000&nbsp;FCFA.</b><span>Payez par Mobile Money, recevez la formation aussitôt.</span></div><a class="btn btn-principal" href="#paiement">Recevoir ma formation</a></div>
+  </div>
+</section>
+
+<style>
+.feuilleter{background:linear-gradient(180deg,#fff,var(--fond))}
+.carrousel{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:8px 4px 22px;margin-top:clamp(22px,4vw,34px);-webkit-overflow-scrolling:touch}
+.carrousel figure{flex:0 0 clamp(220px,62vw,300px);scroll-snap-align:start;margin:0;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.carrousel img{width:100%;border-radius:14px;border:1px solid var(--filet);box-shadow:var(--ombre-haute);pointer-events:none}
+.carrousel figcaption{margin-top:12px;font-weight:700;font-size:15px}
+.carrousel figcaption small{display:block;color:var(--texte-2);font-weight:500;font-size:13.5px;margin-top:2px;line-height:1.45}
+.apercu-note{color:var(--texte-2);font-size:13.5px;display:flex;gap:8px;align-items:center}
+.apercu-note svg{width:16px;height:16px;color:var(--action)}
+</style>
+<section class="feuilleter" aria-labelledby="t-feuilleter">
+  <div class="wrap">
+    <h2 id="t-feuilleter">Feuilletez <span class="b">la formation</span></h2>
+    <p class="chapeau" style="margin-top:12px">Un aperçu de quelques pages. Chaque chapitre est illustré de schémas, d’exemples concrets et de prompts prêts à copier, pour passer de l’idée à l’application publiée.</p>
+    <div class="carrousel" oncontextmenu="return false">
+      <figure><img src="apercu-1.jpg" alt="Sommaire de la formation" width="520" height="736" draggable="false" loading="lazy"><figcaption>Le sommaire<small>22 chapitres en 6 parties, plus 3 annexes</small></figcaption></figure>
+      <figure><img src="apercu-2.jpg" alt="Chapitre sur les langages du web" width="520" height="736" draggable="false" loading="lazy"><figcaption>Les langages du web<small>HTML, CSS, JavaScript, Python, Java : enfin clairs</small></figcaption></figure>
+      <figure><img src="apercu-3.jpg" alt="Chapitre sur les intelligences artificielles" width="520" height="736" draggable="false" loading="lazy"><figcaption>Les IA qui construisent<small>Claude, ChatGPT, Gemini et les autres</small></figcaption></figure>
+      <figure><img src="apercu-4.jpg" alt="Chapitre sur la méthode BÂTIR" width="520" height="736" draggable="false" loading="lazy"><figcaption>La méthode BÂTIR<small>Des prompts précis, des résultats professionnels</small></figcaption></figure>
+      <figure><img src="apercu-5.jpg" alt="Chapitre sur la création d’un SaaS" width="520" height="736" draggable="false" loading="lazy"><figcaption>Créer son SaaS<small>Une application qui rapporte chaque mois</small></figcaption></figure>
+      <figure><img src="apercu-6.jpg" alt="Chapitre des idées d’applications" width="520" height="736" draggable="false" loading="lazy"><figcaption>16 idées d’applications<small>Avec la cible, les revenus et le prompt de départ</small></figcaption></figure>
+    </div>
+    <p class="apercu-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Aperçu réduit et filigrané. La formation complète en haute définition est remise après paiement.</p>
+    <div class="cta-ligne"><div><b>Prêt à créer votre première application&#8239;?</b><span>5&nbsp;000&nbsp;FCFA · PDF de 72 pages · accès immédiat.</span></div><a class="btn btn-principal" href="#paiement">Je veux la formation</a></div>
   </div>
 </section>
 
