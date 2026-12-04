@@ -49,6 +49,14 @@ const PRESTATIONS = {
       "journal": { t: "Journal des corrections", n: "Journal_des_corrections.pdf", m: "application/pdf", drive: "1PnrochjikZ-2Q3MQNjNllfV6had_1yK_" },
     },
   },
+  /* Formation numérique ProvidMarket : vendue 5 000 FCFA par Mobile Money (SasPay), remise immédiate. */
+  "formation-vibecodage": {
+    t: "Vibecodage — la formation complète", page: "/formations/vibecodage/", pays: "BJ",
+    modes: { xof: { p: 5000, devise: "XOF" } },
+    f: {
+      "formation": { t: "Vibecodage — la formation complète (PDF, 72 pages)", n: "Vibecodage_ProvidMarket.pdf", m: "application/pdf", drive: "1Mh9_hI9YhThgeCftjz2FHZ_cx5OCHgNL" },
+    },
+  },
 };
 /* Élément livrable : un livre du catalogue (« 01 ») ou un fichier de prestation (« code/fichier »). */
 function element(i) {
@@ -59,7 +67,7 @@ function element(i) {
 }
 function offre(code, ids, mode) {
   if (PRESTATIONS[code]) {
-    const P = PRESTATIONS[code], M = P.modes[mode] || P.modes.cdf;
+    const P = PRESTATIONS[code], M = P.modes[mode] || Object.values(P.modes)[0];
     return { code, titre: P.t, montant: M.p, devise: M.devise, pays: P.pays, livres: Object.keys(P.f).map(f => code + "/" + f), page: P.page };
   }
   if (LIVRES[code]) return { code, titre: LIVRES[code].t, montant: LIVRES[code].p, devise: "XOF", pays: "BJ", livres: [code] };
