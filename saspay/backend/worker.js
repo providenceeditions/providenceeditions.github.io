@@ -32,7 +32,31 @@ const LOTS = {
   lot10: { t: "La Grande Collection — 10 livres", p: 49000, ids: ["02", "08", "10", "14", "07", "04", "01", "13", "06", "09"] },
   lot4: { t: "La Collection Complémentaire — 4 livres", p: 16000, ids: ["03", "05", "11", "12"] },
 };
+/* Prestations éditoriales payées avant remise (fichiers dans le KV privé sous « prestation/<code>/<fichier> »). */
+const PRESTATIONS = {
+  "bat-mouvements-prophetiques": {
+    t: "Édition du livre « Les mouvements prophétiques de Dieu »", p: 14500, page: "/prestations/mouvements-prophetiques/",
+    f: {
+      "interieur": { t: "Livre pour l'imprimerie (140 pages A5)", n: "Les_mouvements_prophetiques_de_Dieu_A5_interieur_imprimerie_BAT.pdf", m: "application/pdf", drive: "1LShqzop-s3JxwyWF1BmMGAyFqpO0GuCu" },
+      "numerique": { t: "Livre numérique (téléphone et ordinateur)", n: "Les_mouvements_prophetiques_de_Dieu_A5_numerique_BAT.pdf", m: "application/pdf", drive: "1dc8aVsP7CJpOO1uPPmP11WPuWw5d--Uu" },
+      "couverture-avant": { t: "Couverture avant (prête pour l'imprimerie)", n: "Les_mouvements_prophetiques_de_Dieu_1re_de_couverture.pdf", m: "application/pdf", drive: "14uRZ-XRzblSgSRD7EBMYNXz-w1MyBhqV" },
+      "couverture-arriere": { t: "Couverture arrière (prête pour l'imprimerie)", n: "Les_mouvements_prophetiques_de_Dieu_4e_de_couverture.pdf", m: "application/pdf", drive: "1qcRP1e7_6sPjfDcdZzdxDOD-cRJh3QRP" },
+      "fiche-imprimeur": { t: "Fiche technique pour l'imprimeur", n: "Fiche_technique_impression.pdf", m: "application/pdf", drive: "1-ZHD20S554r8fR1jHZ4VV1jsRQ_SIVKI" },
+      "photo-auteur": { t: "Photo de l'auteur améliorée", n: "Photo_auteur_amelioree.jpg", m: "image/jpeg", drive: "1Q5SzVg1sUljzeuIWHwGglQ9500TxXlna" },
+      "rapport": { t: "Rapport de travail éditorial", n: "Rapport_de_travail_editorial.pdf", m: "application/pdf", drive: "14haSGNrCtwvhL_skK8f7W0mUoYstV9ph" },
+      "journal": { t: "Journal des corrections", n: "Journal_des_corrections.pdf", m: "application/pdf", drive: "1PnrochjikZ-2Q3MQNjNllfV6had_1yK_" },
+    },
+  },
+};
+/* Élément livrable : un livre du catalogue (« 01 ») ou un fichier de prestation (« code/fichier »). */
+function element(i) {
+  if (LIVRES[i]) return { t: LIVRES[i].t, cle: "pdf/" + i, n: null, m: "application/pdf" };
+  const [c, f] = String(i).split("/");
+  const P = PRESTATIONS[c], F = P && P.f[f];
+  return F ? { t: F.t, cle: "prestation/" + c + "/" + f, n: F.n, m: F.m, page: P.page } : null;
+}
 function offre(code, ids) {
+  if (PRESTATIONS[code]) return { code, titre: PRESTATIONS[code].t, montant: PRESTATIONS[code].p, livres: Object.keys(PRESTATIONS[code].f).map(f => code + "/" + f), page: PRESTATIONS[code].page };
   if (LIVRES[code]) return { code, titre: LIVRES[code].t, montant: LIVRES[code].p, livres: [code] };
   if (LOTS[code]) return { code, titre: LOTS[code].t, montant: LOTS[code].p, livres: [...LOTS[code].ids] };
   if (code === "panier" && Array.isArray(ids)) {
@@ -147,7 +171,7 @@ async function creerPaiement(req, env) {
   const id = crypto.randomUUID(), a = await acces(env, id);
   await env.DB.prepare("INSERT INTO commandes (id,offre,titre,livres,montant,devise,etat,email,nom,ip,cree_le) VALUES (?,?,?,?,?,'XOF','en_attente',?,?,?,?)")
     .bind(id, o.code, o.titre, JSON.stringify(o.livres), o.montant, email, nom, ipH, Date.now()).run();
-  const retour = new URL(env.FRONTEND_ORIGIN + "/");
+  const retour = new URL(env.FRONTEND_ORIGIN + (o.page || "/"));
   retour.searchParams.set("commande", id); retour.searchParams.set("acces", a); retour.hash = "merci";
   let s;
   try {
@@ -215,28 +239,30 @@ async function etatCommande(req, env, url) {
   try { c = await rapprocher(env, c, false); } catch (e) { return json({ etat: "verification", titre: c.titre }); }
   if (c.etat !== "payee") return json({ etat: c.etat === "abandonnee" ? "abandonnee" : "en_attente", titre: c.titre, montant: c.montant });
   const base = new URL(req.url).origin;
-  const livres = JSON.parse(c.livres).map(i => ({ id: i, titre: LIVRES[i].t, url: `${base}/api/telecharger/${i}?commande=${id}&acces=${a}` }));
+  const livres = JSON.parse(c.livres).map(i => ({ id: i, titre: element(i).t, url: `${base}/api/telecharger/${encodeURIComponent(i)}?commande=${id}&acces=${a}` }));
   return json({ etat: "payee", titre: c.titre, montant: c.montant, livres, email: c.email.replace(/^(.).*(@.*)$/, "$1•••$2"), emailEnvoye: !!c.email_envoye_le });
 }
 
 async function telecharger(env, livre, url) {
+  try { livre = decodeURIComponent(livre); } catch (e) { return json({ erreur: "Accès refusé" }, 403); }
   const id = url.searchParams.get("commande"), a = url.searchParams.get("acces");
-  if (!LIVRES[livre] || !uuidOk(id)) return json({ erreur: "Accès refusé" }, 403);
+  const el = element(livre);
+  if (!el || !uuidOk(id)) return json({ erreur: "Accès refusé" }, 403);
   const c = await lire(env, id);
   if (!(await accesOk(env, c, a)) || c.etat !== "payee" || !JSON.parse(c.livres).includes(livre)) return json({ erreur: "Accès refusé" }, 403);
   if (Date.now() - c.payee_le > 365 * 86400000) return json({ erreur: "Lien expiré : écrivez-nous, nous vous renverrons vos livres." }, 410);
-  const f = await env.LIVRES.getWithMetadata("pdf/" + livre, { type: "stream" });
+  const f = await env.LIVRES.getWithMetadata(el.cle, { type: "stream" });
   if (!f || !f.value) return json({ erreur: "Fichier momentanément indisponible : écrivez-nous." }, 503);
   await env.DB.prepare("UPDATE commandes SET telechargements=COALESCE(telechargements,0)+1 WHERE id=?").bind(id).run();
-  const nom = (LIVRES[livre].t.normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^\w]+/g, "-").replace(/^-|-$/g, "")) + " - Providence Editions Prestige.pdf";
-  return new Response(f.value, { headers: { ...ENTETES, "Content-Type": "application/pdf", "Content-Disposition": `attachment; filename="${nom}"`, ...(f.metadata && f.metadata.taille ? { "Content-Length": String(f.metadata.taille) } : {}) } });
+  const nom = el.n || (el.t.normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^\w]+/g, "-").replace(/^-|-$/g, "")) + " - Providence Editions Prestige.pdf";
+  return new Response(f.value, { headers: { ...ENTETES, "Content-Type": el.m, "Content-Disposition": `attachment; filename="${nom}"`, ...(f.metadata && f.metadata.taille ? { "Content-Length": String(f.metadata.taille) } : {}) } });
 }
 
 /* ---------- E-mail de livraison (Brevo, activé seulement si la clé est enregistrée) ---------- */
 async function envoyerEmail(env, c) {
   if (!env.BREVO_API_KEY || !emailOk(env.EMAIL_SENDER || "") || !c || c.etat !== "payee" || c.email_envoye_le) return false;
-  const a = await acces(env, c.id), lien = `${env.FRONTEND_ORIGIN}/?commande=${c.id}&acces=${a}#merci`;
-  const liste = JSON.parse(c.livres).map(i => `<li style="margin:6px 0">${LIVRES[i].t.replace(/[<>&]/g, "")}</li>`).join("");
+  const a = await acces(env, c.id), lien = `${env.FRONTEND_ORIGIN}${(element(JSON.parse(c.livres)[0]) || {}).page || "/"}?commande=${c.id}&acces=${a}#merci`;
+  const liste = JSON.parse(c.livres).map(i => `<li style="margin:6px 0">${element(i).t.replace(/[<>&]/g, "")}</li>`).join("");
   const html = `<div style="background:#F3F8FF;padding:24px;font-family:'Plus Jakarta Sans',Arial,sans-serif;color:#12243A"><div style="max-width:600px;margin:auto;background:#fff;border:1px solid #D7E4F2;border-radius:20px;padding:28px"><p style="margin:0 0 6px;font-weight:800;color:#1450D2;letter-spacing:.06em;font-size:12px">PROVIDENCE ÉDITIONS PRESTIGE</p><h1 style="font-size:22px;margin:0 0 12px">Merci, votre paiement est confirmé.</h1><p>Vos ouvrages :</p><ul>${liste}</ul><p style="margin:22px 0"><a href="${lien}" style="background:linear-gradient(180deg,#1450D2,#103FA8);color:#fff;text-decoration:none;font-weight:700;padding:14px 24px;border-radius:999px;display:inline-block">Télécharger mes ouvrages</a></p><p style="font-size:13px;color:#4C6178">Conservez cet e-mail : ce lien personnel vous permet de récupérer vos livres à tout moment. Référence : ${c.id.slice(0, 8).toUpperCase()}. Assistance : providenceeditionsprestige@gmail.com</p></div></div>`;
   const r = await fetch("https://api.brevo.com/v3/smtp/email", { method: "POST", headers: { "api-key": env.BREVO_API_KEY, "Content-Type": "application/json" },
     body: JSON.stringify({ sender: { name: "Providence Éditions Prestige", email: env.EMAIL_SENDER }, to: [{ email: c.email, name: c.nom }], subject: "Vos livres — Providence Éditions Prestige", htmlContent: html, textContent: `Merci, votre paiement est confirmé. Téléchargez vos ouvrages : ${lien}` }) });
@@ -269,7 +295,7 @@ async function envoisEnAttente(req, env) {
   for (const c of r.results || []) {
     const a = await acces(env, c.id);
     liste.push({ id: c.id, ref: c.id.slice(0, 8).toUpperCase(), nom: c.nom, email: c.email, offre: c.titre, montant: c.montant,
-      livres: JSON.parse(c.livres).map(i => LIVRES[i].t), lien: `${env.FRONTEND_ORIGIN}/?commande=${c.id}&acces=${a}#merci` });
+      livres: JSON.parse(c.livres).map(i => element(i).t), lien: `${env.FRONTEND_ORIGIN}${(element(JSON.parse(c.livres)[0]) || {}).page || "/"}?commande=${c.id}&acces=${a}#merci` });
   }
   return json({ commandes: liste });
 }
@@ -282,8 +308,23 @@ async function envoiFait(req, env) {
 }
 
 /* ---------- Import privé des PDF depuis Google Drive (ouvert seulement pendant l'installation) ---------- */
+async function importerPrestation(env, code) {
+  const P = PRESTATIONS[code]; if (!P) return json({ erreur: "prestation" }, 400);
+  const res = [];
+  for (const [k, F] of Object.entries(P.f)) {
+    const r = await fetch(`https://drive.usercontent.google.com/download?id=${F.drive}&export=download&confirm=t`);
+    if (!r.ok) { res.push({ fichier: k, erreur: "drive-" + r.status }); continue; }
+    const b = await r.arrayBuffer();
+    if ((r.headers.get("content-type") || "").includes("text/html")) { res.push({ fichier: k, erreur: "fichier non partagé" }); continue; }
+    if (b.byteLength > 25 * 1024 * 1024) { res.push({ fichier: k, erreur: "trop volumineux" }); continue; }
+    await env.LIVRES.put("prestation/" + code + "/" + k, b, { metadata: { taille: b.byteLength, sha256: hex(await crypto.subtle.digest("SHA-256", b)), importe: new Date().toISOString() } });
+    res.push({ fichier: k, taille: b.byteLength });
+  }
+  return json({ prestation: code, fichiers: res });
+}
 async function importer(env, livre) {
   if (env.IMPORT_OUVERT !== "oui") return json({ erreur: "fermé" }, 404);
+  if (PRESTATIONS[livre]) return importerPrestation(env, livre);
   if (!LIVRES[livre]) return json({ erreur: "livre" }, 400);
   const r = await fetch(`https://drive.usercontent.google.com/download?id=${LIVRES[livre].drive}&export=download&confirm=t`);
   if (!r.ok) return json({ livre, erreur: "drive-" + r.status }, 502);
