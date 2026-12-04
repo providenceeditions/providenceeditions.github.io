@@ -92,7 +92,7 @@ section{padding:clamp(56px,8vw,96px) 0}
       <h1 id="titre">Prophète Naddy Kalala, votre livre <span class="b">est prêt.</span></h1>
       <p class="chapeau"><b>Les mouvements prophétiques de Dieu</b> — <i>Depuis l’infiniment grand à l’infiniment petit</i>. Le livre a été entièrement repris, corrigé et mis en page. Il est prêt pour l’imprimerie et pour la lecture sur téléphone.</p>
       <div class="prix">
-        <div><span class="prix-montant num">25 $ US</span><small>soit 14 500 FCFA, réglés en ligne en toute sécurité</small></div>
+        <div><span class="prix-montant num">25 $ US</span><small>ou 57 500 FC en Mobile Money RDC · paiement sécurisé SasPay</small></div>
       </div>
       <div class="actions">
         <a class="btn btn-principal" href="#paiement">Régler et recevoir mes 8 fichiers</a>
@@ -201,7 +201,7 @@ section{padding:clamp(56px,8vw,96px) 0}
   <div class="wrap">
     <h2 id="t-comment">Comment se passe <span class="b">la remise</span></h2>
     <div class="etapes">
-      <div class="etape"><em>1</em><b>Vous réglez en ligne</b><span>Sur la page sécurisée SasPay, avec les moyens de paiement qui vous y sont proposés.</span></div>
+      <div class="etape"><em>1</em><b>Vous réglez en ligne</b><span>Sur la page sécurisée SasPay : Mobile Money RDC (Airtel, Orange, M-Pesa), carte bancaire ou crypto.</span></div>
       <div class="etape"><em>2</em><b>Le paiement est vérifié</b><span>Notre serveur confirme le règlement auprès de SasPay, en quelques secondes.</span></div>
       <div class="etape"><em>3</em><b>Vous téléchargez vos fichiers</b><span>Les 8 fichiers apparaissent ici. Un e-mail vous renvoie aussi vers cette page.</span></div>
     </div>
@@ -217,6 +217,13 @@ section{padding:clamp(56px,8vw,96px) 0}
 .recap b{display:block;line-height:1.3}.recap small{color:var(--texte-2);font-size:13.5px}
 .recap .num{font-weight:800;white-space:nowrap}
 .champ{display:block;margin-bottom:14px}
+.modes{border:0;margin:0 0 16px;display:grid;gap:10px}
+.modes legend{font-weight:700;font-size:14.5px;margin-bottom:8px}
+.mode{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:12px;align-items:center;border:1.5px solid var(--filet);border-radius:var(--r-s);padding:12px 14px;cursor:pointer}
+.mode:has(input:checked){border-color:var(--action);background:var(--fond)}
+.mode input{width:20px;height:20px;accent-color:var(--action)}
+.mode b{display:block;font-size:15px;line-height:1.3}.mode small{display:block;color:var(--texte-2);font-size:13px}
+.mode em{font-style:normal;font-weight:800;white-space:nowrap}
 .champ span{display:block;font-weight:700;font-size:14.5px;margin-bottom:6px}
 .champ input{width:100%;min-height:52px;border:1.5px solid var(--contour);border-radius:var(--r-s);padding:0 16px;font:inherit;font-size:16px;color:var(--texte);background:var(--blanc)}
 .champ input:focus{outline:none;border-color:var(--action);box-shadow:0 0 0 4px rgba(20,80,210,.14)}
@@ -236,7 +243,11 @@ section{padding:clamp(56px,8vw,96px) 0}
       <p class="chapeau" style="margin-top:12px">Une question avant de régler ? Écrivez à l’éditeur au <b class="num">+229 01 67 96 00 94</b> (WhatsApp) ou à <b>providenceeditionsprestige@gmail.com</b>.</p>
     </div>
     <form class="panneau" id="form-paiement" novalidate>
-      <div class="recap"><img src="couverture.jpg" alt="" width="52" height="74"><div><b>Les mouvements prophétiques de Dieu</b><small>Édition complète · 8 fichiers</small></div><span class="num">14 500 FCFA</span></div>
+      <div class="recap"><img src="couverture.jpg" alt="" width="52" height="74"><div><b>Les mouvements prophétiques de Dieu</b><small>Édition complète · 8 fichiers</small></div><span class="num" id="recap-prix">57 500 FC</span></div>
+      <fieldset class="modes"><legend>Moyen de paiement</legend>
+        <label class="mode"><input type="radio" name="mode" value="cdf" checked><span><b>Mobile Money RDC</b><small>Airtel Money, Orange Money, M-Pesa</small></span><em class="num">57 500 FC</em></label>
+        <label class="mode"><input type="radio" name="mode" value="usd"><span><b>Carte bancaire ou crypto</b><small>Réglé en dollars américains</small></span><em class="num">25 $ US</em></label>
+      </fieldset>
       <label class="champ"><span>Votre nom</span><input name="nom" autocomplete="name" required minlength="2" maxlength="100" value="Naddy Kalala"></label>
       <label class="champ"><span>Votre adresse e-mail</span><input name="email" type="email" inputmode="email" autocomplete="email" required maxlength="254" placeholder="vous@exemple.com"></label>
       <p class="note">Cette adresse sert à vous renvoyer vos fichiers à tout moment.</p>
@@ -304,7 +315,8 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;"
 document.getElementById("liste-fichiers").innerHTML = FICHIERS.map(([i, t, d]) =>
   `<div class="fichier"><span class="ico">${IC[i]}</span><div><b>${t}</b><small>${d}</small></div><span class="verrou">${IC.verrou}Après paiement</span></div>`).join("");
 
-const f = document.getElementById("form-paiement"), err = f.querySelector(".erreur"), btn = f.querySelector("button");
+const f = document.getElementById("form-paiement"), err = f.querySelector(".erreur"), btn = f.querySelector("button[type=submit]");
+f.addEventListener("change", e => { if (e.target.name === "mode") document.getElementById("recap-prix").textContent = e.target.value === "usd" ? "25 $ US" : "57 500 FC"; });
 try { const m = JSON.parse(localStorage.getItem("pep-client-bat") || "{}"); if (m.email) f.email.value = m.email; if (m.nom) f.nom.value = m.nom; } catch (e) {}
 f.addEventListener("submit", async ev => {
   ev.preventDefault();
@@ -316,23 +328,14 @@ f.addEventListener("submit", async ev => {
   try { localStorage.setItem("pep-client-bat", JSON.stringify({ nom, email })); } catch (e) {}
   btn.setAttribute("aria-busy", "true"); const t0 = btn.textContent; btn.textContent = "Ouverture du paiement sécurisé…";
   try {
-    const r = await fetch(API + "/api/paiement", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ offre: OFFRE, nom, email }) });
+    const r = await fetch(API + "/api/paiement", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ offre: OFFRE, mode: f.mode.value, nom, email }) });
     const j = await r.json().catch(() => ({}));
     if (r.ok && /^https:\/\//.test(j.url || "")) { location.assign(j.url); return; }
-    if (r.status === 400 || r.status === 503) { accompagne(nom, email); btn.removeAttribute("aria-busy"); btn.textContent = t0; return; }
+    if (r.status === 400 || r.status === 503) { err.textContent = "Le paiement sécurisé de cette commande s’ouvre très prochainement. Merci de réessayer un peu plus tard."; btn.removeAttribute("aria-busy"); btn.textContent = t0; return; }
     err.textContent = j.erreur || "Le paiement n’a pas pu s’ouvrir. Réessayez dans un instant.";
   } catch (e) { err.textContent = "Connexion impossible. Vérifiez votre réseau, puis réessayez."; }
   btn.removeAttribute("aria-busy"); btn.textContent = t0;
 });
-/* Tant que le paiement direct de cette commande n'est pas ouvert sur le serveur, règlement accompagné par l'éditeur. */
-function accompagne(nom, email) {
-  const msg = `Bonjour Providence Éditions Prestige, je suis ${nom} (${email}). Je souhaite régler l'édition du livre « Les mouvements prophétiques de Dieu » (25 $ US, soit 14 500 FCFA) et recevoir mes 8 fichiers.`;
-  const lien = "https://wa.me/2290167960094?text=" + encodeURIComponent(msg);
-  btn.hidden = true;
-  err.innerHTML = `<span style="color:var(--texte)">Le règlement se fait avec l’accompagnement de l’éditeur : il vous indique le moyen de paiement adapté à votre pays, puis vous remet vos fichiers dès réception.</span>
-    <a class="btn btn-principal" style="margin-top:12px;width:100%" href="${lien}" target="_blank" rel="noopener">Régler avec l’éditeur sur WhatsApp</a>
-    <span style="display:block;margin-top:8px;color:var(--texte-2);font-weight:500">WhatsApp : +229 01 67 96 00 94</span>`;
-}
 
 /* Remise des fichiers : l'état vient toujours du serveur, jamais de l'adresse. */
 const z = document.getElementById("zone-merci");

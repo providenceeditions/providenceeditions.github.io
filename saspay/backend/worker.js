@@ -35,7 +35,9 @@ const LOTS = {
 /* Prestations éditoriales payées avant remise (fichiers dans le KV privé sous « prestation/<code>/<fichier> »). */
 const PRESTATIONS = {
   "bat-mouvements-prophetiques": {
-    t: "Édition du livre « Les mouvements prophétiques de Dieu »", p: 14500, page: "/prestations/mouvements-prophetiques/",
+    t: "Édition du livre « Les mouvements prophétiques de Dieu »", page: "/prestations/mouvements-prophetiques/", pays: "CD",
+    /* Client en RDC : Mobile Money RDC (Airtel, Orange, M-Pesa) en francs congolais ; carte et crypto en dollars. */
+    modes: { usd: { p: 25, devise: "USD" }, cdf: { p: 57500, devise: "CDF" } },
     f: {
       "interieur": { t: "Livre pour l'imprimerie (140 pages A5)", n: "Les_mouvements_prophetiques_de_Dieu_A5_interieur_imprimerie_BAT.pdf", m: "application/pdf", drive: "1LShqzop-s3JxwyWF1BmMGAyFqpO0GuCu" },
       "numerique": { t: "Livre numérique (téléphone et ordinateur)", n: "Les_mouvements_prophetiques_de_Dieu_A5_numerique_BAT.pdf", m: "application/pdf", drive: "1dc8aVsP7CJpOO1uPPmP11WPuWw5d--Uu" },
@@ -55,15 +57,18 @@ function element(i) {
   const P = PRESTATIONS[c], F = P && P.f[f];
   return F ? { t: F.t, cle: "prestation/" + c + "/" + f, n: F.n, m: F.m, page: P.page } : null;
 }
-function offre(code, ids) {
-  if (PRESTATIONS[code]) return { code, titre: PRESTATIONS[code].t, montant: PRESTATIONS[code].p, livres: Object.keys(PRESTATIONS[code].f).map(f => code + "/" + f), page: PRESTATIONS[code].page };
-  if (LIVRES[code]) return { code, titre: LIVRES[code].t, montant: LIVRES[code].p, livres: [code] };
-  if (LOTS[code]) return { code, titre: LOTS[code].t, montant: LOTS[code].p, livres: [...LOTS[code].ids] };
+function offre(code, ids, mode) {
+  if (PRESTATIONS[code]) {
+    const P = PRESTATIONS[code], M = P.modes[mode] || P.modes.cdf;
+    return { code, titre: P.t, montant: M.p, devise: M.devise, pays: P.pays, livres: Object.keys(P.f).map(f => code + "/" + f), page: P.page };
+  }
+  if (LIVRES[code]) return { code, titre: LIVRES[code].t, montant: LIVRES[code].p, devise: "XOF", pays: "BJ", livres: [code] };
+  if (LOTS[code]) return { code, titre: LOTS[code].t, montant: LOTS[code].p, devise: "XOF", pays: "BJ", livres: [...LOTS[code].ids] };
   if (code === "panier" && Array.isArray(ids)) {
     const u = [...new Set(ids.map(String))];
     if (u.length < 1 || u.length > 14 || u.some(i => !LIVRES[i])) throw new Error("panier");
     if (u.length === 1) return offre(u[0]);
-    return { code: "panier", titre: u.length + " ouvrages", montant: u.reduce((s, i) => s + LIVRES[i].p, 0), livres: u.sort() };
+    return { code: "panier", titre: u.length + " ouvrages", montant: u.reduce((s, i) => s + LIVRES[i].p, 0), devise: "XOF", pays: "BJ", livres: u.sort() };
   }
   throw new Error("offre");
 }
@@ -122,7 +127,7 @@ async function verifier(env, cmd) {
   if (!st || st.status !== "PAID" || st.transaction_status !== "SUCCESS") return { paye: false, statut: st && st.status };
   if (st.id && String(st.id) !== cmd.session_id) return { paye: false };
   const det = await api(env, `/checkout-sessions/${s}/`);
-  if (!det || det.currency !== "XOF" || !memeMontant(det.amount, cmd.montant)) return { paye: false, anomalie: "montant" };
+  if (!det || det.currency !== (cmd.devise || "XOF") || !memeMontant(det.amount, cmd.montant)) return { paye: false, anomalie: "montant" };
   if (det.metadata && det.metadata.commande && det.metadata.commande !== cmd.id) return { paye: false, anomalie: "commande" };
   let tx = null;
   if (st.transaction_id && idFournisseurOk(String(st.transaction_id))) {
@@ -159,24 +164,24 @@ async function creerPaiement(req, env) {
   const email = b && typeof b.email === "string" ? b.email.trim().toLowerCase() : "";
   if (nom.length < 2 || nom.length > 100 || /[<>]/.test(nom)) return json({ erreur: "Indiquez votre nom (2 à 100 caractères)." }, 400);
   if (!emailOk(email)) return json({ erreur: "Adresse e-mail invalide." }, 400);
-  let o; try { o = offre(String(b.offre || ""), b.ids); } catch (e) { return json({ erreur: "Ouvrage ou collection inconnu." }, 400); }
+  let o; try { o = offre(String(b.offre || ""), b.ids, String(b.mode || "")); } catch (e) { return json({ erreur: "Ouvrage ou collection inconnu." }, 400); }
   const ip = req.headers.get("CF-Connecting-IP") || "";
   const ipH = (await hmac("ip", ip)).slice(0, 16);
   const n = await env.DB.prepare("SELECT COUNT(*) AS n FROM commandes WHERE ip=? AND cree_le>?").bind(ipH, Date.now() - 600000).first();
   if (n && n.n >= 8) return json({ erreur: "Trop de tentatives. Réessayez dans quelques minutes." }, 429);
   /* Double clic : réutiliser une commande identique, non payée, créée il y a moins de 2 minutes. */
-  const deja = await env.DB.prepare("SELECT * FROM commandes WHERE email=? AND offre=? AND livres=? AND etat='en_attente' AND cree_le>? AND url_paiement IS NOT NULL ORDER BY cree_le DESC LIMIT 1")
-    .bind(email, o.code, JSON.stringify(o.livres), Date.now() - 120000).first();
+  const deja = await env.DB.prepare("SELECT * FROM commandes WHERE email=? AND offre=? AND livres=? AND devise=? AND etat='en_attente' AND cree_le>? AND url_paiement IS NOT NULL ORDER BY cree_le DESC LIMIT 1")
+    .bind(email, o.code, JSON.stringify(o.livres), o.devise, Date.now() - 120000).first();
   if (deja) return json({ url: deja.url_paiement, commande: deja.id });
   const id = crypto.randomUUID(), a = await acces(env, id);
-  await env.DB.prepare("INSERT INTO commandes (id,offre,titre,livres,montant,devise,etat,email,nom,ip,cree_le) VALUES (?,?,?,?,?,'XOF','en_attente',?,?,?,?)")
-    .bind(id, o.code, o.titre, JSON.stringify(o.livres), o.montant, email, nom, ipH, Date.now()).run();
+  await env.DB.prepare("INSERT INTO commandes (id,offre,titre,livres,montant,devise,etat,email,nom,ip,cree_le) VALUES (?,?,?,?,?,?,'en_attente',?,?,?,?)")
+    .bind(id, o.code, o.titre, JSON.stringify(o.livres), o.montant, o.devise, email, nom, ipH, Date.now()).run();
   const retour = new URL(env.FRONTEND_ORIGIN + (o.page || "/"));
   retour.searchParams.set("commande", id); retour.searchParams.set("acces", a); retour.hash = "merci";
   let s;
   try {
     s = await api(env, "/checkout-sessions/", { method: "POST", body: JSON.stringify({
-      amount: montantTexte(o.montant), currency: "XOF", country: "BJ",
+      amount: montantTexte(o.montant), currency: o.devise, country: o.pays,
       description: "Providence Éditions Prestige — " + o.titre,
       customer_email: email, customer_name: nom, return_url: retour.toString(),
       metadata: { commande: id, offre: o.code },
