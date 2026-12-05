@@ -245,6 +245,16 @@ body.vue-merci main-hide,body.vue-merci .masquable{display:none}
 .pied b{color:#fff}
 .pied a{color:#fff}
 </style>
+<script>
+/* Pixel Meta : mesure des visites et des ventes pour améliorer les publicités Facebook. */
+window.PIXEL_META = "1631978484805735";
+if (window.PIXEL_META) {
+  !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init', window.PIXEL_META); fbq('track', 'PageView');
+  if (location.hash !== "#merci") fbq('track', 'ViewContent', { content_name: 'Vibecodage', content_ids: ['formation-vibecodage'], content_type: 'product', value: 5000, currency: 'XOF' });
+}
+window.pixel = function(){ try { if (window.fbq) fbq.apply(null, arguments); } catch(e) {} };
+</script>
 </head>
 <body>
 <style>
@@ -501,6 +511,7 @@ f.addEventListener("submit", async ev => {
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { err.textContent = "Vérifiez votre adresse e-mail."; f.email.focus(); return; }
   if (!EN_LIGNE) { err.textContent = "Aperçu : le paiement s’ouvrira sur la page en ligne de la librairie."; return; }
   try { localStorage.setItem("pep-client-vibecodage", JSON.stringify({ nom, email })); } catch (e) {}
+  pixel("track", "InitiateCheckout", { content_ids: ["formation-vibecodage"], content_type: "product", value: 5000, currency: "XOF", num_items: 1 });
   btn.setAttribute("aria-busy", "true"); const t0 = btn.innerHTML; btn.textContent = "Ouverture du paiement sécurisé…";
   try {
     const r = await fetch(API + "/api/paiement", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ offre: OFFRE, mode: f.mode.value, nom, email }) });
@@ -524,6 +535,7 @@ async function suivre(n) {
   let j;
   try { const r = await fetch(`${API}/api/commande?commande=${encodeURIComponent(p.c)}&acces=${p.a}`); j = await r.json(); if (!r.ok) j = { etat: "refus", erreur: j.erreur }; } catch (e) { j = { etat: "reseau" }; }
   if (j.etat === "payee") {
+    try { const k = "pep-achat-" + p.c; if (!localStorage.getItem(k)) { pixel("track", "Purchase", { content_ids: ["formation-vibecodage"], content_type: "product", value: 5000, currency: "XOF" }, { eventID: p.c }); localStorage.setItem(k, "1"); } } catch (e) {}
     z.innerHTML = `<span class="pastille"><i></i>Paiement confirmé</span>
       <h1 tabindex="-1">Merci. Votre formation <span class="b">vous attend.</span></h1>
       <p class="chapeau">${esc(j.titre)} — référence ${esc(p.c.slice(0, 8).toUpperCase())}</p>
