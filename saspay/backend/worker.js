@@ -26,6 +26,7 @@ const LIVRES = {
   "12": { t: "Les Porteurs Mobiles de la Divinité", p: 7500, drive: "19cU_0R7QIgTNmXsm-sLFpSUzPwYBVq4Z" },
   "13": { t: "Oint pour exercer un ministère de la Parole", p: 7500, drive: "1ULhtGo7GCpNWPKOS20EEpr1jC3KAnwRQ" },
   "14": { t: "Le Modèle biblique des cinq Ministères dans l'Église contemporaine", p: 5000, drive: "18bHBHig0UpTPeFl8f2cWv3ZR_-hjGzot" },
+  "15": { t: "Le Mystère des corps dans les trois dimensions de l’homme", p: 4000 },
 };
 /* Collections : mêmes prix que le site (data/config.json → lotsCalcules : 65 000 réparti au prorata). */
 const LOTS = {
@@ -74,7 +75,7 @@ function offre(code, ids, mode) {
   if (LOTS[code]) return { code, titre: LOTS[code].t, montant: LOTS[code].p, devise: "XOF", pays: "BJ", livres: [...LOTS[code].ids] };
   if (code === "panier" && Array.isArray(ids)) {
     const u = [...new Set(ids.map(String))];
-    if (u.length < 1 || u.length > 14 || u.some(i => !LIVRES[i])) throw new Error("panier");
+    if (u.length < 1 || u.length > Object.keys(LIVRES).length || u.some(i => !LIVRES[i])) throw new Error("panier");
     if (u.length === 1) return offre(u[0]);
     return { code: "panier", titre: u.length + " ouvrages", montant: u.reduce((s, i) => s + LIVRES[i].p, 0), devise: "XOF", pays: "BJ", livres: u.sort() };
   }
@@ -173,6 +174,7 @@ async function creerPaiement(req, env) {
   if (nom.length < 2 || nom.length > 100 || /[<>]/.test(nom)) return json({ erreur: "Indiquez votre nom (2 à 100 caractères)." }, 400);
   if (!emailOk(email)) return json({ erreur: "Adresse e-mail invalide." }, 400);
   let o; try { o = offre(String(b.offre || ""), b.ids, String(b.mode || "")); } catch (e) { return json({ erreur: "Ouvrage ou collection inconnu." }, 400); }
+  if (o.livres.includes("15") && !(await env.LIVRES.list({ prefix: "pdf/15", limit: 1 })).keys.some(k => k.name === "pdf/15")) return json({ erreur: "Cet ouvrage est momentanément indisponible. Aucun paiement n’a été engagé." }, 503);
   const ip = req.headers.get("CF-Connecting-IP") || "";
   const ipH = (await hmac("ip", ip)).slice(0, 16);
   const n = await env.DB.prepare("SELECT COUNT(*) AS n FROM commandes WHERE ip=? AND cree_le>?").bind(ipH, Date.now() - 600000).first();
@@ -338,7 +340,7 @@ async function importerPrestation(env, code) {
 async function importer(env, livre) {
   if (env.IMPORT_OUVERT !== "oui") return json({ erreur: "fermé" }, 404);
   if (PRESTATIONS[livre]) return importerPrestation(env, livre);
-  if (!LIVRES[livre]) return json({ erreur: "livre" }, 400);
+  if (!LIVRES[livre]?.drive) return json({ erreur: "livre" }, 400);
   const r = await fetch(`https://drive.usercontent.google.com/download?id=${LIVRES[livre].drive}&export=download&confirm=t`);
   if (!r.ok) return json({ livre, erreur: "drive-" + r.status }, 502);
   const b = await r.arrayBuffer();

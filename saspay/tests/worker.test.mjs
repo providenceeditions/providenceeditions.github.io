@@ -101,3 +101,20 @@ test("envois Gmail : jeton Google valide accepté, faux jeton / mauvaise adresse
   assert.equal((await (await lister(t)).json()).commandes.length, 0);
   globalThis.fetch = avant;
 });
+
+test("nouveau livre à 4000 XOF ; collections et tarifs inchangés", () => {
+  assert.deepEqual(offre("15").livres, ["15"]);
+  assert.equal(offre("15").montant, 4000);
+  assert.equal(offre("panier", ["01", "15"]).montant, 12000);
+  assert.equal(offre("lot10").montant, 49000);
+  assert.equal(offre("lot4").montant, 16000);
+  assert.ok(!offre("lot10").livres.includes("15") && !offre("lot4").livres.includes("15"));
+});
+test("nouveau livre : ne demande pas de paiement si le PDF privé manque", async () => {
+  const e = env(); const form = { offre: "15", nom: "Awa Test", email: "awa@exemple.com" };
+  const [absent] = await payer(e, form);
+  assert.equal(absent, 503); assert.equal(FAUX.appels, undefined);
+  await e.LIVRES.put("pdf/15", "%PDF-test");
+  const [present] = await payer(e, form);
+  assert.equal(present, 200); assert.equal(FAUX.corps.amount, "4000.00");
+});
