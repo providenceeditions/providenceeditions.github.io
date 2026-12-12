@@ -905,5 +905,54 @@
    "discernement",
    "saine doctrine"
   ]
+ },
+ {
+  "id": "15",
+  "slug": "mystere-des-corps",
+  "titre": "Le Mystère des corps dans les trois dimensions de l’homme",
+  "sous": "L’esprit, l’âme et le corps à la lumière des Écritures",
+  "auteurs": [
+   "Docteur B. Silas Gbavou"
+  ],
+  "pages": 220,
+  "format": "A4",
+  "copyright": "Novembre 2026",
+  "theme": "Royaume & Rédemption",
+  "description": [
+   "Une étude biblique et doctrinale des trois dimensions de l’homme : l’esprit, l’âme et le corps. L’ouvrage examine le séjour des morts, la portée de l’œuvre de la croix et le changement du corps à la dernière trompette.",
+   "L’édition numérique réunit 3 parties, 17 chapitres, des tableaux et schémas explicatifs, 24 illustrations, un lexique interactif et un sommaire cliquable."
+  ],
+  "cles": [
+   "L’âme, le séjour des morts et les régions invisibles de la terre",
+   "La délivrance des morts par l’œuvre de la croix et le sein d’Abraham",
+   "Le changement des corps à la dernière trompette et le revêtement de la gloire"
+  ],
+  "couverture": "couvertures/15-mystere-des-corps.jpg",
+  "prix": 4000,
+  "devise": "FCFA",
+  "lienPaiement": "",
+  "isbn": null,
+  "disponible": true,
+  "chapitres": [
+   "L’âme, le séjour des morts et les régions invisibles de la terre",
+   "La délivrance des morts par l’œuvre de la croix et le sein d’Abraham",
+   "Le changement des corps à la dernière trompette et le revêtement de la gloire"
+  ],
+  "pour": "Lecteurs chrétiens, enseignants bibliques et étudiants des Écritures.",
+  "date": null,
+  "video": "",
+  "sommaireType": "parties",
+  "extrait": "",
+  "verifie": {
+   "source": "PDF de 220 pages fourni par l’auteur",
+   "pdfEditionVendue": true
+  },
+  "motsCles": [
+   "esprit âme corps",
+   "étude biblique",
+   "destinée de l’homme",
+   "résurrection"
+  ],
+  "horsCollection": true
  }
 ]

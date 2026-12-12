@@ -74,7 +74,8 @@ function nettoyer() {
   if (retires.length) sauver();
 }
 function sauver() { stock.ecrire("localStorage", "pep-panier", panier); majCompteur(); }
-const nbArticles = () => panier.collection ? LIVRES.length : panier.ids.length;
+const livresCollection = () => LIVRES.filter(l => !l.horsCollection);
+const nbArticles = () => panier.collection ? livresCollection().length : panier.ids.length;
 function majCompteur(bump) {
   const n = nbArticles();
   ["nb-haut", "nb-bas"].forEach(id => {
@@ -176,7 +177,7 @@ const numAssistance = () => CFG.vente.whatsappAssistance || CFG.vente.whatsappCo
 const lienAssistance = sujet => wa(numAssistance(), "Bonjour Docteur B. Silas Gbavou, " + (sujet || "j'ai une question concernant mon paiement."));
 const assistance = sujet => `<p class="assistance"><span class="pico whatsapp">${IC.whatsapp}</span><span>Une question sur votre paiement ou votre livre ? <a href="${esc(lienAssistance(sujet))}" target="_blank" rel="noopener" data-sortie="assistance">Écrivez directement à l'auteur sur WhatsApp</a>.</span></p>`;
 
-function articles() { return panier.collection ? LIVRES : panier.ids.map(id => LIVRES.find(l => l.id === id)).filter(Boolean); }
+function articles() { return panier.collection ? livresCollection() : panier.ids.map(id => LIVRES.find(l => l.id === id)).filter(Boolean); }
 function totalConnu() {
   if (panier.collection) return CFG.vente.prixCollection || null;
   const a = articles(); if (!a.length || a.some(l => !l.prix)) return null;
@@ -270,6 +271,7 @@ function carteVideo(x) {
       ${coll ? `<img class="cv-couv" src="${esc(CFG.vente.collectionVisuel || mini(LIVRES[0]))}" alt="" width="56" height="56" loading="lazy">` : `<a href="#livre-${l.slug}" class="cv-couv-lien" tabindex="-1" aria-hidden="true"><img class="cv-couv" src="${mini(l)}" alt="" width="56" height="79" loading="lazy"></a>`}
       <div class="cv-texte">
         <h3>${esc(x.titre)}</h3>
+        ${x.description ? `<p class="cv-description">${esc(x.description)}</p>` : ""}
         <p class="cv-livre">${coll ? esc(titreLivre) : `<a href="#livre-${l.slug}">${esc(l.titre)}</a>`}</p>
         ${prix ? `<p class="cv-prix num">${px(prix)}</p>` : ""}
       </div>
@@ -352,7 +354,7 @@ function lotsCalcules() {
   const E = CFG.vente.ensemble || {}, base = CFG.vente.lots || [];
   if (!base.length) return { lots: [], total: 0, ensemble: 0 };
   const pris = new Set(base.flatMap(L => L.ids));
-  const lots = base.map((L, i) => ({ ...L, livres: [...L.ids, ...(i === base.length - 1 ? LIVRES.filter(l => !pris.has(l.id)).map(l => l.id) : [])].map(id => LIVRES.find(l => l.id === id)).filter(Boolean) })).filter(L => L.livres.length);
+  const lots = base.map((L, i) => ({ ...L, livres: [...L.ids, ...(i === base.length - 1 ? livresCollection().filter(l => !pris.has(l.id)).map(l => l.id) : [])].map(id => LIVRES.find(l => l.id === id)).filter(Boolean) })).filter(L => L.livres.length);
   lots.forEach(L => { L.valeur = L.livres.reduce((s, l) => s + (l.prix || 0), 0); });
   const total = lots.reduce((s, L) => s + L.valeur, 0), pas = E.arrondi || 500;
   const ensemble = total === E.totalReference ? E.prix : Math.round(total * E.prix / E.totalReference / pas) * pas;
@@ -370,7 +372,7 @@ function blocCollection() {
       <p style="margin:14px 0 6px">Pour les leaders, les écoles bibliques et les groupes d'étude qui veulent recevoir l'enseignement dans sa cohérence.</p>
       ${tot > fin ? `<div class="offre-ensemble">
         <span class="oe-sur">Tarif d'ensemble</span>
-        <p class="oe-prix num">Les ${LIVRES.length} ouvrages : ${px(fin)} <span class="oe-avant">au lieu de <del>${px(tot)}</del></span></p>
+        <p class="oe-prix num">Les ${livresCollection().length} ouvrages : ${px(fin)} <span class="oe-avant">au lieu de <del>${px(tot)}</del></span></p>
         <p class="oe-texte">Ce tarif préférentiel s'applique à l'acquisition des collections et se répartit entre elles au prorata de leur valeur. Notre démarche n'étant pas commerciale, il ne s'agit pas d'une promotion, mais d'une faveur accordée à ceux qui reçoivent l'enseignement dans son ensemble.</p>
       </div>` : ""}
       <div class="prix-collection">${selecteurDevise("devises-clair")}</div>
@@ -619,7 +621,7 @@ function propositionCollection(reco) {
   return `<div class="aide-plus">
     <p class="aide-plus-titre">Pour aller plus loin</p>
     ${ligneLot}
-    <div class="aide-offre"><div><b>La collection complète</b><span>Les ${LIVRES.length} ouvrages du Docteur B. Silas Gbavou pour ${px(ensemble)} au lieu de ${px(total)}${somme ? ` (les ouvrages conseillés ci-dessus valent à eux seuls ${px(somme)})` : ""}.</span></div><button type="button" class="btn btn-principal btn-petit" data-procurer="collection">Choisir la collection</button></div>
+    <div class="aide-offre"><div><b>La collection complète</b><span>Les ${livresCollection().length} ouvrages du Docteur B. Silas Gbavou pour ${px(ensemble)} au lieu de ${px(total)}${somme ? ` (les ouvrages conseillés ci-dessus valent à eux seuls ${px(somme)})` : ""}.</span></div><button type="button" class="btn btn-principal btn-petit" data-procurer="collection">Choisir la collection</button></div>
   </div>`;
 }
 function ficheConseil(l, rang) {
@@ -912,7 +914,7 @@ function pageCommande() {
       <div class="panneau">
         <div class="panneau-tete"><h2>Vos livres <span class="num" style="color:var(--texte-2);font-weight:700">(${nbArticles()})</span></h2>${selecteurDevise("devises-petit")}</div>
         ${panier.collection
-          ? `<div class="art"><img src="${mini(LIVRES[0])}" alt="" width="52" height="74"><div><b>Collection complète — ${LIVRES.length} livres</b><small>PDF · ${CFG.vente.prixCollection ? px(CFG.vente.prixCollection) : "prix sur demande"}</small></div><button class="retirer" type="button" data-vider aria-label="Retirer la collection">${IC.croix}</button></div>`
+          ? `<div class="art"><img src="${mini(LIVRES[0])}" alt="" width="52" height="74"><div><b>Collection complète — ${livresCollection().length} livres</b><small>PDF · ${CFG.vente.prixCollection ? px(CFG.vente.prixCollection) : "prix sur demande"}</small></div><button class="retirer" type="button" data-vider aria-label="Retirer la collection">${IC.croix}</button></div>`
           : a.map(l => `<div class="art"><img src="${mini(l)}" alt="" width="52" height="74"><div><b>${esc(l.titre)}</b><small>${l.prix ? px(l.prix) : "Prix sur demande"}</small></div><button class="retirer" type="button" data-retirer="${l.id}" aria-label="Retirer ${esc(l.titre)}">${IC.croix}</button></div>`).join("")}
         <div class="total"><span>Total</span>${t ? `<span class="num">${px(t)}</span>` : `<span class="inconnu">Sur demande</span>`}</div>
         ${infoDevise()}

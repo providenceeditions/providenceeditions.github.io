@@ -260,6 +260,15 @@
     "type": "Présentation",
     "titre": "Présentation officielle de l'ouvrage",
     "format": "vertical"
+   },
+   {
+    "livre": "mystere-des-corps",
+    "fichier": "videos/mystere-des-corps-presentation.mp4",
+    "affiche": "videos/mystere-des-corps-presentation.jpg",
+    "type": "Présentation",
+    "titre": "Présentation officielle de l’ouvrage",
+   "description": "Une vidéo pour découvrir les trois dimensions de l’homme, les grands thèmes bibliques de l’ouvrage et son édition illustrée : 17 chapitres, tableaux, schémas et lexique interactif.",
+    "format": "vertical"
    }
   ],
   "deviseAffichee": "FCFA",
