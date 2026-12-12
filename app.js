@@ -1403,7 +1403,7 @@ const surDefilement = () => entete && entete.classList.toggle("defile", scrollY 
 window.addEventListener("scroll", surDefilement, { passive: true }); surDefilement();
 
 /* ---------- Chargement ---------- */
-vue.innerHTML = `<p class="chargement">Chargement de la bibliothèque…</p>`;
+if (!vue.querySelector(".catalogue-statique, .livre-statique")) vue.innerHTML = `<p class="chargement">Chargement de la bibliothèque…</p>`;
 Promise.all([fetch("data/livres.json?v=20261126b", { cache: "no-cache" }).then(r => r.json()), fetch("data/config.json?v=20261126b", { cache: "no-cache" }).then(r => r.json())])
   .then(([l, c]) => {
     /* Tolérance aux fiches saisies depuis la plateforme de gestion */
@@ -1436,7 +1436,7 @@ Promise.all([fetch("data/livres.json?v=20261126b", { cache: "no-cache" }).then(r
     nettoyer(); majCompteur(); router();
     majDevise(false); if (devise === "USD") actualiserTaux();
   })
-  .catch(() => { vue.innerHTML = `<p class="chargement">La bibliothèque n'a pas pu se charger. Rechargez la page.</p>`; });
+  .catch(() => { const message = `<p class="chargement" role="status">Les fonctions interactives n’ont pas pu se charger. Rechargez la page pour accéder au paiement.</p>`; if (vue.querySelector(".catalogue-statique, .livre-statique")) vue.insertAdjacentHTML("afterbegin", message); else vue.innerHTML = message; });
 })();
 
 /* Haut de page : anneau de progression de lecture */

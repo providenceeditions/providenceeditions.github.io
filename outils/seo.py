@@ -4,7 +4,7 @@
 Met à jour, à partir de data/livres.json et data/config.json :
   - le bloc SEO de index.html (canonical, robots, Open Graph, X/Twitter) ;
   - les données structurées JSON-LD (Organization, Person, WebSite, ItemList de Book + Offer) ;
-  - le catalogue <noscript> (lu seulement par les robots et les navigateurs sans JavaScript) ;
+  - le catalogue et les fiches en HTML, utilisables avant ou sans JavaScript ;
   - sitemap.xml (page canonique + couvertures pour Google Images).
 
 Lancé à la main ou par l'action GitHub « Référencement » à chaque modification des données.
@@ -166,30 +166,29 @@ def main():
     graphe = {"@context": "https://schema.org", "@graph": [organisation, personne, site, catalogue]}
     ld = '<script type="application/ld+json" id="ld-site">' + json.dumps(graphe, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/") + "</script>"
 
-    # ---- 3. Catalogue lisible sans JavaScript ----
-    lignes = ['<noscript>', '<section class="catalogue-statique">',
-              '<h1>Les livres du Docteur B. Silas Gbavou — Providence Éditions Prestige</h1>',
-              f'<p>{html.escape(desc_site)}</p>', '<ul>']
+    # ---- 3. Catalogue initial : liens et contenu accessibles sans JavaScript ----
+    lignes = ['<section class="catalogue-statique wrap">',
+              '<h1>Les livres du Docteur B. Silas Gbavou</h1>',
+              f'<p>{html.escape(desc_site)}</p>']
+    themes = {}
     for l in livres:
-        desc = l.get("description") or []
-        desc = desc[0] if isinstance(desc, list) and desc else desc
-        prix = f'{int(l["prix"]):,}'.replace(",", " ") + " FCFA" if l.get("prix") else ""
-        lien = l.get("lienPaiement", "")
-        lignes.append("<li><article>")
-        lignes.append(f'<h2>{html.escape(texte(l["titre"]))}</h2>')
-        if l.get("sous"):
-            lignes.append(f'<p>{html.escape(texte(l["sous"]))}</p>')
-        lignes.append(f'<p>{html.escape(", ".join(a for a in (l.get("auteurs") or []) if a) or "Docteur B. Silas Gbavou")} · Livre numérique PDF{(" · " + str(l["pages"]) + " pages") if l.get("pages") else ""}{(" · " + prix) if prix else ""}</p>')
-        if desc:
-            lignes.append(f'<p>{html.escape(coupe(desc, 400))}</p>')
-        chap = [texte(c) for c in (l.get("chapitres") or []) if texte(c)]
-        if chap:
-            lignes.append("<p>Au fil des pages : " + html.escape(" ; ".join(chap)) + ".</p>")
-        if str(lien).startswith("https://"):
-            # Le lien de paiement reste masqué : on renvoie vers la fiche du livre sur la librairie.
-            lignes.append(f'<p><a href="{html.escape(url_livre(base, l))}">Découvrir et se procurer « {html.escape(texte(l["titre"]))} »</a></p>')
-        lignes.append("</article></li>")
-    lignes += ["</ul>", "</section>", "</noscript>"]
+        themes.setdefault(texte(l.get("theme")) or "Autres ouvrages", []).append(l)
+    for theme, ouvrages in themes.items():
+        lignes += ['<section>', f'<h2>{html.escape(theme)}</h2>', '<ul>']
+        for l in ouvrages:
+            titre = html.escape(texte(l["titre"]))
+            desc = l.get("description") or []
+            desc = desc[0] if isinstance(desc, list) and desc else desc
+            prix = f'{int(l["prix"]):,}'.replace(",", " ") + " FCFA" if l.get("prix") else ""
+            lignes.append(f'<li><article><h3><a href="{html.escape(url_livre(base, l))}">{titre}</a></h3>')
+            if l.get("sous"):
+                lignes.append(f'<p>{html.escape(texte(l["sous"]))}</p>')
+            lignes.append(f'<p>Livre numérique PDF{(" · " + prix) if prix else ""}</p>')
+            if desc:
+                lignes.append(f'<p>{html.escape(coupe(desc, 360))}</p>')
+            lignes.append("</article></li>")
+        lignes += ["</ul>", "</section>"]
+    lignes.append("</section>")
     noscript = "\n".join(lignes)
 
     # ---- Écriture de index.html ----
@@ -247,7 +246,8 @@ def pages_livres(gabarit, base, livres, organisation, personne, desc_site):
         auteurs = [a for a in (l.get("auteurs") or []) if a] or [personne["name"]]
         desc = l.get("description") or []
         d0 = desc[0] if isinstance(desc, list) and desc else (desc or "")
-        meta_desc = coupe(f"{titre} — livre PDF de {', '.join(auteurs)}. {texte(d0)}", 158)
+        sous = texte(l.get("sous"))
+        meta_desc = coupe(f"{sous + '. ' if sous else ''}{texte(d0)}", 155) if (sous or d0) else coupe(f"Livre PDF de {', '.join(auteurs)} : {titre}.", 155)
         titre_page = f"{titre} — {auteurs[0]} | Livre PDF, Providence Éditions Prestige"
         image = absolu(base, l.get("couverture") or "")
         page = gabarit
@@ -294,7 +294,9 @@ def pages_livres(gabarit, base, livres, organisation, personne, desc_site):
         ld = '<script type="application/ld+json" id="ld-site">' + json.dumps(graphe, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/") + "</script>"
         page = remplacer(page, "JSONLD", ld)
         # Contenu lisible sans JavaScript : la fiche du livre
-        bloc = ["<noscript>", '<article class="livre-statique">', f"<h1>{html.escape(titre)}</h1>"]
+        bloc = ['<article class="livre-statique wrap">', f"<h1>{html.escape(titre)}</h1>"]
+        if image:
+            bloc.append(f'<p><img src="{html.escape(image)}" width="160" alt="Couverture de {html.escape(titre)}"></p>')
         if l.get("sous"):
             bloc.append(f"<p>{html.escape(texte(l['sous']))}</p>")
         prix = f'{int(l["prix"]):,}'.replace(",", " ") + " FCFA" if l.get("prix") else ""
@@ -311,7 +313,13 @@ def pages_livres(gabarit, base, livres, organisation, personne, desc_site):
         if l.get("pour"):
             bloc.append(f"<p>Pour qui ? {html.escape(texte(l['pour']))}</p>")
         bloc.append(f'<p><a href="{html.escape(base)}">Voir tous les livres de la librairie</a></p>')
-        bloc += ["</article>", "</noscript>"]
+        proches = [x for x in livres if x.get("slug") != slug and x.get("theme") == l.get("theme")][:3]
+        if proches:
+            bloc.append("<h2>Dans la même rubrique</h2><ul>")
+            for x in proches:
+                bloc.append(f'<li><a href="{html.escape(url_livre(base, x))}">{html.escape(texte(x["titre"]))}</a></li>')
+            bloc.append("</ul>")
+        bloc.append("</article>")
         page = remplacer(page, "NOSCRIPT", "\n".join(bloc))
         # Ouvre directement la fiche du livre dans l'application (même design que la librairie)
         page = page.replace('<script src="app.js', f'<script>if(!location.hash)history.replaceState(null,"",location.pathname+location.search+"#livre-{slug}")</script>\n<script src="app.js', 1)
