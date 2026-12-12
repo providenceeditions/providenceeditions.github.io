@@ -1122,6 +1122,7 @@ function ouvrirAchat(o) {
     <label class="champ"><span>Votre adresse e-mail</span><input name="email" type="email" inputmode="email" autocomplete="email" required maxlength="254" value="${esc(m.email || "")}"></label>
     <p class="achat-note">Vos livres vous sont remis dès la confirmation du paiement. Cette adresse sert à vous les retrouver en cas de besoin.</p>
     <p class="achat-erreur" role="alert" aria-live="assertive"></p>
+    <p class="achat-statut" role="status" aria-live="polite" hidden></p>
     <button class="btn btn-principal btn-large" type="submit">Continuer vers le paiement sécurisé</button>
     <ul class="garanties"><li>Mobile Money, en FCFA</li><li>Page de paiement sécurisée SasPay</li></ul>
   </form>`;
@@ -1131,21 +1132,43 @@ function ouvrirAchat(o) {
   return true;
 }
 async function envoyerAchat(f) {
-  const b = $("button[type=submit]", f), err = $(".achat-erreur", f);
-  if (b.getAttribute("aria-busy") === "true") return;
-  const nom = f.nom.value.trim(), email = f.email.value.trim();
+  const b = $("button[type=submit]", f), err = $(".achat-erreur", f), statut = $(".achat-statut", f);
+  if (b.disabled) return;
+  const nom = f.elements.namedItem("nom").value.trim(), email = f.elements.namedItem("email").value.trim();
   err.textContent = "";
-  if (nom.length < 2) { err.textContent = "Indiquez votre nom."; f.nom.focus(); return; }
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { err.textContent = "Vérifiez votre adresse e-mail."; f.email.focus(); return; }
+  if (nom.length < 2) { err.textContent = "Indiquez votre nom."; f.elements.namedItem("nom").focus(); return; }
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { err.textContent = "Vérifiez votre adresse e-mail."; f.elements.namedItem("email").focus(); return; }
   try { localStorage.setItem("pep-acheteur", JSON.stringify({ nom, email })); } catch (e) {}
-  b.setAttribute("aria-busy", "true"); const t0 = b.textContent; b.textContent = "Ouverture du paiement sécurisé…";
+  const libelle = b.textContent;
+  b.disabled = true; b.setAttribute("aria-busy", "true"); b.textContent = "Préparation du paiement…";
+  const annoncer = texte => { statut.textContent = texte; statut.hidden = !texte; };
+  annoncer("Connexion à SasPay. La page de paiement va s’ouvrir automatiquement.");
+  const lent = setTimeout(() => annoncer("SasPay met un peu plus de temps à répondre. Il n’est pas nécessaire de cliquer de nouveau."), 3500);
+  const controle = new AbortController();
+  const limite = setTimeout(() => controle.abort(), 30000);
+  let redirection = false;
+  const retablir = () => { b.disabled = false; b.removeAttribute("aria-busy"); b.textContent = libelle; annoncer(""); };
   try {
-    const r = await fetch(API_SASPAY() + "/api/paiement", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...JSON.parse(f.dataset.offre), nom, email }) });
+    const r = await fetch(API_SASPAY() + "/api/paiement", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...JSON.parse(f.dataset.offre), nom, email }), signal: controle.signal });
     const j = await r.json().catch(() => ({}));
-    if (r.ok && /^https:\/\//.test(j.url || "")) { mesure("sortie", { canal: "saspay" }); location.assign(j.url); return; }
-    err.textContent = j.erreur || "Le paiement n'a pas pu s'ouvrir. Réessayez dans un instant.";
-  } catch (e) { err.textContent = "Connexion impossible. Vérifiez votre réseau, puis réessayez."; }
-  b.removeAttribute("aria-busy"); b.textContent = t0;
+    if (controle.signal.aborted) throw new Error("Délai dépassé");
+    if (!f.isConnected || !f.closest("dialog[open]")) return;
+    let lien; try { lien = new URL(j.url); } catch (e) {}
+    if (r.ok && lien?.protocol === "https:" && (lien.hostname === "saspay.me" || lien.hostname.endsWith(".saspay.me"))) {
+      annoncer("Ouverture de la page sécurisée SasPay…");
+      try { mesure("sortie", { canal: "saspay" }); } catch (e) {}
+      location.assign(lien.href);
+      redirection = true;
+      window.addEventListener("pageshow", retablir, { once: true });
+      return;
+    }
+    err.textContent = j.erreur || "Le paiement n’a pas pu s’ouvrir. Réessayez dans un instant.";
+  } catch (e) {
+    err.textContent = controle.signal.aborted ? "SasPay ne répond pas pour le moment. Aucun montant n’a été débité. Vous pouvez réessayer." : "Connexion impossible. Vérifiez votre réseau, puis réessayez.";
+  } finally {
+    clearTimeout(lent); clearTimeout(limite);
+    if (!redirection) retablir();
+  }
 }
 /* Page de remise des livres (retour de SasPay) : l'état vient du serveur, jamais de l'adresse. */
 function paramsCommande() { const p = new URLSearchParams(location.search); const c = p.get("commande"), a = p.get("acces"); return /^[0-9a-f-]{36}$/i.test(c || "") && /^[a-f0-9]{64}$/.test(a || "") ? { c, a } : null; }
