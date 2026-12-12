@@ -203,13 +203,13 @@ const livre3d = (l, grand, o) => { o = o || {};
 function carte(l, titreNiveau) {
   const h = titreNiveau || "h3";
   return `<article class="carte">
-    <a class="couv" href="#livre-${l.slug}" tabindex="-1" aria-hidden="true"><img src="${mini(l)}" alt="" loading="lazy" width="420" height="595">${(CFG.vente.videos || []).some(v => v.livre === l.slug) ? `<span class="badge-carte-video">${IC_LECTURE}Vidéo</span>` : ""}</a>
+    <a class="couv" href="${esc(cheminLivre(l))}" tabindex="-1" aria-hidden="true"><img src="${mini(l)}" alt="" loading="lazy" width="420" height="595">${(CFG.vente.videos || []).some(v => v.livre === l.slug) ? `<span class="badge-carte-video">${IC_LECTURE}Vidéo</span>` : ""}</a>
     <span class="theme">${esc(l.theme)}</span>
-    <${h}><a href="#livre-${l.slug}">${esc(l.titre)}</a></${h}>
+    <${h}><a href="${esc(cheminLivre(l))}">${esc(l.titre)}</a></${h}>
     <span class="auteurs">${esc(auteursTxt(l))}</span>
     ${prixLigne(l)}
     <div class="boutons">
-      <a class="btn btn-capsule btn-petit" href="#livre-${l.slug}">Découvrir<span class="sr"> ${esc(l.titre)}</span></a>
+      <a class="btn btn-capsule btn-petit" href="${esc(cheminLivre(l))}">Découvrir<span class="sr"> ${esc(l.titre)}</span></a>
       <button class="btn btn-principal btn-petit" type="button" data-procurer="${l.id}">Se procurer<span class="sr"> (acheter ${esc(l.titre)})</span></button>
     </div>
   </article>`;
@@ -268,15 +268,15 @@ function carteVideo(x) {
       </div>
     </div>
     <div class="cv-corps">
-      ${coll ? `<img class="cv-couv" src="${esc(CFG.vente.collectionVisuel || mini(LIVRES[0]))}" alt="" width="56" height="56" loading="lazy">` : `<a href="#livre-${l.slug}" class="cv-couv-lien" tabindex="-1" aria-hidden="true"><img class="cv-couv" src="${mini(l)}" alt="" width="56" height="79" loading="lazy"></a>`}
+      ${coll ? `<img class="cv-couv" src="${esc(CFG.vente.collectionVisuel || mini(LIVRES[0]))}" alt="" width="56" height="56" loading="lazy">` : `<a href="${esc(cheminLivre(l))}" class="cv-couv-lien" tabindex="-1" aria-hidden="true"><img class="cv-couv" src="${mini(l)}" alt="" width="56" height="79" loading="lazy"></a>`}
       <div class="cv-texte">
         <h3>${esc(x.titre)}</h3>
         ${x.description ? `<p class="cv-description">${esc(x.description)}</p>` : ""}
-        <p class="cv-livre">${coll ? esc(titreLivre) : `<a href="#livre-${l.slug}">${esc(l.titre)}</a>`}</p>
+        <p class="cv-livre">${coll ? esc(titreLivre) : `<a href="${esc(cheminLivre(l))}">${esc(l.titre)}</a>`}</p>
         ${prix ? `<p class="cv-prix num">${px(prix)}</p>` : ""}
       </div>
     </div>
-    <div class="cv-actions">${appel}${coll ? `<a class="btn btn-capsule btn-petit" href="#catalogue">Voir les ouvrages</a>` : `<a class="btn btn-capsule btn-petit" href="#livre-${l.slug}">Découvrir</a>`}</div>
+    <div class="cv-actions">${appel}${coll ? `<a class="btn btn-capsule btn-petit" href="#catalogue">Voir les ouvrages</a>` : `<a class="btn btn-capsule btn-petit" href="${esc(cheminLivre(l))}">Découvrir</a>`}</div>
   </article>`;
 }
 /* Bande de vidéos : compacte, défilement horizontal, ouverture dans un lecteur */
@@ -303,7 +303,7 @@ function bandeVideos() {
 function bandeOuvrages() {
   return `<section class="bande-ouvrages" aria-labelledby="bo-titre"><div class="wrap">
     <div class="bv-tete"><span class="bv-pastille bo-pastille"><i></i>La librairie</span><h2 id="bo-titre">Les ouvrages <span class="b">à découvrir</span></h2><a class="bv-tout" href="#catalogue">Tout le catalogue</a></div>
-    <div class="bo-rail" role="list" data-defileur="ouvrages" data-sens="1" data-vitesse="30">${LIVRES.map(l => `<a class="bo-item" role="listitem" href="#livre-${l.slug}" draggable="false">
+    <div class="bo-rail" role="list" data-defileur="ouvrages" data-sens="1" data-vitesse="30">${LIVRES.map(l => `<a class="bo-item" role="listitem" href="${esc(cheminLivre(l))}" draggable="false">
         <span class="bo-couv"><img src="${mini(l)}" alt="" loading="lazy" width="420" height="595" draggable="false">${(CFG.vente.videos || []).some(v => v.livre === l.slug && v.fichier) ? `<span class="badge-carte-video">${IC_LECTURE}Vidéo</span>` : ""}</span>
         <span class="bo-theme">${esc(l.theme)}</span>
         <span class="bo-nom">${esc(l.titre)}</span>
@@ -317,9 +317,9 @@ function listeOuvrages() {
   return `<div class="liste-ouvrages">
     <div class="lo-tete"><span class="bv-pastille"><i></i>La librairie</span><h2>Choisissez <span class="b">votre ouvrage</span></h2><p>Touchez « Se procurer » pour acquérir un livre, ou « Découvrir » pour lire sa présentation.</p></div>
     <div class="lo-liste">${LIVRES.map(l => `<article class="lo-item">
-      <a href="#livre-${l.slug}" class="lo-couv" tabindex="-1" aria-hidden="true"><img src="${mini(l)}" alt="" width="64" height="91" loading="lazy"></a>
+      <a href="${esc(cheminLivre(l))}" class="lo-couv" tabindex="-1" aria-hidden="true"><img src="${mini(l)}" alt="" width="64" height="91" loading="lazy"></a>
       <div class="lo-texte"><span class="lo-theme">${esc(l.theme)}</span><h3>${esc(l.titre)}</h3><p>${esc(resume(l))}</p>
-        <div class="lo-bas">${l.prix ? `<b class="num">${px(l.prix)}</b>` : ""}<div class="lo-actions"><button class="btn btn-principal btn-petit" type="button" data-procurer="${l.id}">Se procurer<span class="sr"> ${esc(l.titre)}</span></button><a class="btn btn-capsule btn-petit" href="#livre-${l.slug}">Découvrir</a></div></div>
+        <div class="lo-bas">${l.prix ? `<b class="num">${px(l.prix)}</b>` : ""}<div class="lo-actions"><button class="btn btn-principal btn-petit" type="button" data-procurer="${l.id}">Se procurer<span class="sr"> ${esc(l.titre)}</span></button><a class="btn btn-capsule btn-petit" href="${esc(cheminLivre(l))}">Découvrir</a></div></div>
       </div></article>`).join("")}</div>
     <button class="btn btn-capsule btn-petit lo-retour" type="button" data-lecture="${(CFG.vente.videos || []).findIndex(v => v.livre === "collection")}">Revoir la vidéo</button>
   </div>`;
@@ -627,14 +627,14 @@ function propositionCollection(reco) {
 function ficheConseil(l, rang) {
   const cles = (l.cles || []).slice(0, rang ? 2 : 3);
   return `<li class="aide-livre${rang ? "" : " aide-premier"}">
-    <a class="aide-couv" href="#livre-${l.slug}" aria-label="Découvrir ${esc(l.titre)}"><img src="${mini(l)}" alt="" width="420" height="595" loading="lazy"></a>
+    <a class="aide-couv" href="${esc(cheminLivre(l))}" aria-label="Découvrir ${esc(l.titre)}"><img src="${mini(l)}" alt="" width="420" height="595" loading="lazy"></a>
     <div class="aide-corps">
       <small>${rang ? "Lecture complémentaire" : "Ouvrage recommandé"}</small>
-      <b><a href="#livre-${l.slug}">${esc(l.titre)}</a></b>
+      <b><a href="${esc(cheminLivre(l))}">${esc(l.titre)}</a></b>
       ${l.pour ? `<p class="aide-pour"><span>Pour qui :</span> ${esc(l.pour)}</p>` : ""}
       ${cles.length ? `<p class="aide-trouve">Vous y découvrirez :</p><ul>${cles.map(c => `<li>${esc(c)}</li>`).join("")}</ul>` : ""}
       <div class="aide-pied"><span class="num">${l.pages ? l.pages + " pages · PDF" : "PDF"}${l.prix ? " · " : ""}</span>${l.prix ? px(l.prix) : ""}</div>
-      <div class="aide-actions"><button type="button" class="btn btn-principal btn-petit" data-procurer="${l.id}">Se procurer ce livre</button><a class="btn btn-capsule btn-petit" href="#livre-${l.slug}">Voir le livre</a></div>
+      <div class="aide-actions"><button type="button" class="btn btn-principal btn-petit" data-procurer="${l.id}">Se procurer ce livre</button><a class="btn btn-capsule btn-petit" href="${esc(cheminLivre(l))}">Voir le livre</a></div>
     </div></li>`;
 }
 function reponseAssistant() {
@@ -706,11 +706,13 @@ function pageCatalogue() {
   <section style="padding-top:0"><div class="wrap">${blocCollection()}</div></section>
   <section style="padding-top:0"><div class="wrap">${noteEditeur()}</div></section>`;
 }
+const cheminLivre = l => "livres/" + encodeURIComponent(l.slug) + "/";
+const lienLivre = l => new URL(cheminLivre(l), CFG.vente.urlCanonique || document.baseURI).href;
 function pageLivre(l) {
   const autres = LIVRES.filter(x => x.theme === l.theme && x.id !== l.id).concat(LIVRES.filter(x => x.theme !== l.theme)).slice(0, 3);
   const infos = [(l.pages ? l.pages + " pages" : null), l.format ? "Format " + l.format : null, "PDF", l.copyright ? "© " + l.copyright : null, l.date, l.isbn ? "ISBN " + l.isbn : null].filter(Boolean);
   const vid = (CFG.vente.videos || []).find(v => v.livre === l.slug && v.fichier);
-  const urlLivre = (CFG.vente.urlCanonique || CFG.vente.urlSite || "") + "#livre-" + l.slug;
+  const urlLivre = lienLivre(l);
   const titreSommaire = l.sommaireType === "parties" ? "Les grandes parties" : "Au fil des chapitres";
   return `<section class="fiche"><div class="wrap">
     <nav class="fil" aria-label="Fil d'Ariane"><a href="#catalogue">Les livres</a> › ${esc(l.theme)}</nav>
@@ -746,9 +748,10 @@ function pageLivre(l) {
         <div class="bloc"><h2>Partager ce livre</h2><div class="partage">
           <a class="btn-reseau wa" target="_blank" rel="noopener" data-sortie="partage" href="https://wa.me/?text=${encodeURIComponent(l.titre + " — " + auteursTxt(l) + "\n" + urlLivre)}"><span class="pico whatsapp">${IC.wa}</span><span><small>Partager sur</small>WhatsApp</span></a>
           <a class="btn-reseau fb" target="_blank" rel="noopener" data-sortie="partage" href="https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(urlLivre)}"><span class="pico facebook">${IC.facebook}</span><span><small>Partager sur</small>Facebook</span></a>
-        </div></div>
+          <button type="button" class="btn btn-capsule btn-petit" data-copier-livre="${esc(urlLivre)}">Copier le lien</button>
+        </div><p data-lien-livre-manuel hidden><a href="${esc(urlLivre)}">${esc(urlLivre)}</a></p></div>
         <div class="bloc"><h2>Vous aimerez aussi</h2><div class="reco">
-          ${autres.map(x => `<a href="#livre-${x.slug}"><img src="${mini(x)}" alt="" loading="lazy" width="420" height="595"><span>${esc(x.titre)}</span></a>`).join("")}
+          ${autres.map(x => `<a href="${esc(cheminLivre(x))}"><img src="${mini(x)}" alt="" loading="lazy" width="420" height="595"><span>${esc(x.titre)}</span></a>`).join("")}
         </div></div>
       </div>
     </div>
@@ -1022,7 +1025,7 @@ function donneesStructurees(l) {
   if (l.pages) d.numberOfPages = l.pages;
   if (l.isbn) d.isbn = l.isbn;
   if ((l.motsCles || []).length) d.keywords = l.motsCles.join(", ");
-  if (l.prix) d.offers = { "@type": "Offer", price: l.prix, priceCurrency: CFG.vente.devise || "XOF", ...(/^https:/.test(l.lienPaiement || "") ? { url: (CFG.vente.urlCanonique || "") + "#livre-" + l.slug, availability: "https://schema.org/InStock" } : {}) };
+  if (l.prix) d.offers = { "@type": "Offer", price: l.prix, priceCurrency: CFG.vente.devise || "XOF", ...(/^https:/.test(l.lienPaiement || "") ? { url: lienLivre(l), availability: "https://schema.org/InStock" } : {}) };
   s.textContent = JSON.stringify(d); document.head.appendChild(s);
 }
 
@@ -1306,6 +1309,13 @@ reduit.addEventListener && reduit.addEventListener("change", () => { if (router.
 
 /* ---------- Actions ---------- */
 document.addEventListener("click", e => {
+  const copie = e.target.closest("[data-copier-livre]");
+  if (copie) {
+    const afficher = () => { const lien = $("[data-lien-livre-manuel]", copie.closest(".bloc")); if (lien) { lien.hidden = false; $("a", lien)?.focus(); } };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(copie.dataset.copierLivre).then(() => toast("Lien du livre copié"), afficher);
+    else afficher();
+    return;
+  }
   const s = e.target.closest("[data-sortie]");
   if (s) mesure("sortie", { canal: s.dataset.sortie });
   const ev = e.target.closest("[data-evitement]");
@@ -1413,6 +1423,16 @@ Promise.all([fetch("data/livres.json?v=20261126b", { cache: "no-cache" }).then(r
     if ((CFG.vente.videos || []).some(v => v.fichier)) document.getElementById("nav-videos").hidden = false;
     $("#pied-contacts").innerHTML = CFG.contacts.map(x => `<a href="${esc(x.lien)}" ${x.type === "email" ? "" : 'target="_blank" rel="noopener"'} data-sortie="${x.type}"><span class="pico ${x.type}">${IC[x.type] || ""}</span><span><small>${esc(x.label)}</small>${esc(x.type === "facebook" ? "Page Facebook" : x.valeur)}</span></a>`).join("");
     const pe = document.getElementById("pied-editeur"); if (pe) pe.innerHTML = piedEditeur();
+    const ancienSlug = location.hash.startsWith("#livre-") ? location.hash.slice(7) : "";
+    const ancienLivre = LIVRES.find(x => x.slug === ancienSlug);
+    if (ancienLivre) {
+      const destination = new URL(cheminLivre(ancienLivre), document.baseURI);
+      if (destination.origin === location.origin && destination.pathname !== location.pathname) {
+        destination.search = location.search;
+        location.replace(destination.href);
+        return;
+      }
+    }
     nettoyer(); majCompteur(); router();
     majDevise(false); if (devise === "USD") actualiserTaux();
   })
