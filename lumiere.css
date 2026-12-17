@@ -63,6 +63,10 @@ section.centre p{text-align:center}
 .mvt .btn-lum{animation:lu-respire 2.6s ease-in-out infinite}
 .btn-appel{min-height:60px;font-size:17px}
 .mvt .btn-appel{animation:lu-appel 5.2s ease-in-out infinite}
+/* Prix en FCFA à côté de l'euro ou du dollar : toujours lisible sur fond bleu */
+.btn-principal .px,.btn-principal .px-ref,.btn-principal .px-eq,.btn-wa .px-ref,.video-fin .px-ref,.video-fin .px-eq,.entete-offre .px-ref{color:#fff;opacity:1}
+.px-ref{letter-spacing:0;font-size:max(.64em,12.5px)}
+.btn .px-ref,.btn .px-eq{font-weight:700;font-size:.86em}
 .btn-capsule{box-shadow:inset 0 0 0 1px #fff,0 8px 20px rgba(18,36,58,.09)}
 .btn[aria-busy="true"]{opacity:1}.btn[aria-busy="true"]::before{animation-duration:1.1s}
 .btn:disabled{opacity:.6}.btn[aria-busy="true"]:disabled{opacity:.92}
