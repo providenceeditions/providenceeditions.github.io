@@ -472,6 +472,16 @@ details[open]>p{animation:ouvre .5s var(--doux)}
 .merci .panneau>:nth-child(2){animation-delay:.12s}.merci .panneau>:nth-child(n+3){animation-delay:.24s}
 .merci .panneau>.roue{animation:tour 1s linear infinite}
 
+/* Bloc « Lancer votre propre SaaS » : miroir vert glace */
+.gain.fort{position:relative;isolation:isolate;overflow:hidden;color:#14233B;background:linear-gradient(150deg,rgba(236,253,247,.82),rgba(190,240,224,.62) 48%,rgba(222,250,241,.78));-webkit-backdrop-filter:blur(20px) saturate(1.35);backdrop-filter:blur(20px) saturate(1.35);padding:27px 25px;box-shadow:0 0 0 1px rgba(70,180,150,.30),0 22px 48px rgba(22,120,96,.16),0 4px 12px rgba(22,120,96,.07),inset 0 1px 0 rgba(255,255,255,.95),inset 0 -18px 40px rgba(255,255,255,.38)}
+.gain.fort::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;pointer-events:none;background:linear-gradient(118deg,transparent 0 11%,rgba(255,255,255,.62) 11.2%,rgba(255,255,255,.16) 27%,transparent 27.2% 33%,rgba(255,255,255,.36) 33.2%,rgba(255,255,255,.08) 39%,transparent 39.2%),radial-gradient(75% 60% at 100% 0,rgba(94,214,180,.50),transparent 72%),radial-gradient(70% 55% at 0 100%,rgba(120,226,214,.46),transparent 74%),radial-gradient(45% 38% at 88% 96%,rgba(255,255,255,.75),transparent 75%)}
+.gain.fort::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:2px;pointer-events:none;background:linear-gradient(140deg,#fff 0%,rgba(125,220,194,.85) 24%,rgba(255,255,255,.95) 46%,rgba(88,200,170,.7) 70%,#fff 100%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+.gain.fort b{color:#0046E0}
+.gain.fort span{color:#24364F}
+.gain.fort .prix{color:var(--action);line-height:1.2}
+.gain.fort em{color:#0046E0;background:rgba(255,255,255,.72);box-shadow:inset 0 0 0 1px rgba(255,255,255,.95),0 2px 8px rgba(22,120,96,.10)}
+@media(hover:hover){.gain.fort:hover{box-shadow:0 0 0 1px rgba(70,180,150,.30),0 30px 60px rgba(22,120,96,.22),inset 0 1px 0 rgba(255,255,255,.95),inset 0 -18px 40px rgba(255,255,255,.38)}}
+
 /* Parcours secondaire : sans adresse e-mail */
 .sans-mail{margin-top:12px;border-radius:20px;background:rgba(255,255,255,.58);border:1px solid rgba(255,255,255,.9);box-shadow:0 0 0 1px rgba(16,30,66,.06);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);overflow:hidden}
 .sm-titre{display:flex;align-items:center;gap:10px;width:100%;min-height:48px;padding:8px 16px;border:0;background:none;font:inherit;font-size:14.5px;font-weight:600;color:var(--texte-2);text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
