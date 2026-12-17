@@ -200,17 +200,18 @@ const livre3d = (l, grand, o) => { o = o || {};
   const src = o.tailles ? ` srcset="${mini(l)} 420w, ${l.couverture} 800w" sizes="${o.tailles}"` : "";
   const chargement = o.paresseux || !grand ? 'loading="lazy"' : (o.priorite ? 'fetchpriority="high"' : "");
   return `<div class="livre3d"><div class="vol"><div class="dos"></div><div class="pages"></div><div class="face"><img src="${grand ? l.couverture : mini(l)}"${src} alt="Couverture du livre ${esc(l.titre)}" width="${grand ? 800 : 420}" height="${grand ? 1133 : 595}" ${chargement}></div></div></div>`; };
+const FLECHE = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>`;
 function carte(l, titreNiveau) {
-  const h = titreNiveau || "h3";
+  const h = titreNiveau || "h3", video = (CFG.vente.videos || []).findIndex(v => v.livre === l.slug && v.fichier);
   return `<article class="carte">
-    <a class="couv" href="${esc(cheminLivre(l))}" tabindex="-1" aria-hidden="true"><img src="${mini(l)}" alt="" loading="lazy" width="420" height="595">${(CFG.vente.videos || []).some(v => v.livre === l.slug) ? `<span class="badge-carte-video">${IC_LECTURE}Vidéo</span>` : ""}</a>
+    <a class="couv" href="${esc(cheminLivre(l))}" tabindex="-1" aria-hidden="true"><img src="${mini(l)}" alt="" loading="lazy" width="420" height="595"></a>
     <span class="theme">${esc(l.theme)}</span>
     <${h}><a href="${esc(cheminLivre(l))}">${esc(l.titre)}</a></${h}>
     <span class="auteurs">${esc(auteursTxt(l))}</span>
-    ${prixLigne(l)}
+    <div class="ligne-prix">${prixLigne(l)}${video >= 0 ? `<button class="voir-video" type="button" data-lecture="${video}">${IC_LECTURE}Vidéo<span class="sr"> du livre ${esc(l.titre)}</span></button>` : ""}</div>
     <div class="boutons">
-      <a class="btn btn-capsule btn-petit" href="${esc(cheminLivre(l))}">Découvrir<span class="sr"> ${esc(l.titre)}</span></a>
       <button class="btn btn-principal btn-petit" type="button" data-procurer="${l.id}">Se procurer<span class="sr"> (acheter ${esc(l.titre)})</span></button>
+      <a class="btn btn-capsule btn-petit btn-voir" href="${esc(cheminLivre(l))}"><span>Découvrir</span><span class="sr"> ${esc(l.titre)}</span>${FLECHE}</a>
     </div>
   </article>`;
 }
@@ -240,12 +241,20 @@ function contacts() {
   </article>`).join("")}</div>`;
 }
 const contactWA = () => CFG.contacts.find(c => c.type === "whatsapp") || { valeur: "", lien: "https://wa.me/" + CFG.vente.whatsappCommandes };
+const trait = d => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+const PICTO = {
+  choisir: trait('<circle cx="11" cy="11" r="7"/><path d="m20.5 20.5-4.5-4.5"/>'),
+  procurer: trait('<path d="M6 8h12l-1 12.5H7z"/><path d="M9 8a3 3 0 0 1 6 0"/>'),
+  regler: trait('<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 10h18"/><path d="M7 15h4"/>'),
+  recevoir: trait('<path d="M12 4v11"/><path d="m7.5 11 4.5 4.5 4.5-4.5"/><path d="M5 20h14"/>'),
+  telephone: trait('<rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M11 18.5h2"/>')
+};
 const etapes = () => `<ol class="etapes">
   ${[["Choisir", "Un livre, plusieurs, ou toute la collection."],
-     ["Se procurer", "Touchez « Se procurer » : la page de paiement sécurisée s'ouvre."],
+     ["Se procurer", "Touchez « Se procurer » : la page de paiement sécurisée s'ouvre."],
      ["Régler", "Par Mobile Money ou carte bancaire, en toute sécurité."],
      ["Recevoir", "Le PDF vous est remis automatiquement, prêt à lire."]]
-    .map((e, i) => `<li class="etape revele"><div class="ruban"><b>${deux(i + 1)}</b>Étape</div><h3>${e[0]}</h3><p>${e[1]}</p></li>`).join("")}
+    .map((e, i) => `<li class="etape"><div class="ruban"><b>${deux(i + 1)}</b>Étape<span class="et-ico">${[PICTO.choisir, PICTO.procurer, PICTO.regler, PICTO.recevoir][i]}</span></div><h3>${e[0]}</h3><p>${e[1]}</p></li>`).join("")}
 </ol>`;
 const IC_LECTURE = `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.9l10.4-6.5a1 1 0 0 0 0-1.8L9.5 4.6A1 1 0 0 0 8 5.5Z"/></svg>`;
 function carteVideo(x) {
@@ -304,7 +313,7 @@ function bandeOuvrages() {
   return `<section class="bande-ouvrages" aria-labelledby="bo-titre"><div class="wrap">
     <div class="bv-tete"><span class="bv-pastille bo-pastille"><i></i>La librairie</span><h2 id="bo-titre">Les ouvrages <span class="b">à découvrir</span></h2><a class="bv-tout" href="#catalogue">Tout le catalogue</a></div>
     <div class="bo-rail" role="list" data-defileur="ouvrages" data-sens="1" data-vitesse="30">${LIVRES.map(l => `<a class="bo-item" role="listitem" href="${esc(cheminLivre(l))}" draggable="false">
-        <span class="bo-couv"><img src="${mini(l)}" alt="" loading="lazy" width="420" height="595" draggable="false">${(CFG.vente.videos || []).some(v => v.livre === l.slug && v.fichier) ? `<span class="badge-carte-video">${IC_LECTURE}Vidéo</span>` : ""}</span>
+        <span class="bo-couv"><img src="${mini(l)}" alt="" loading="lazy" width="420" height="595" draggable="false"></span>
         <span class="bo-theme">${esc(l.theme)}</span>
         <span class="bo-nom">${esc(l.titre)}</span>
         ${l.prix ? `<span class="bo-prix num">${px(l.prix)}</span>` : ""}
@@ -377,11 +386,11 @@ function blocCollection() {
       </div>` : ""}
       <div class="prix-collection">${selecteurDevise("devises-clair")}</div>
       ${infoDevise()}
-      <div class="lots">${lots.map(L => { return `<article class="lot">
+      <div class="lots">${lots.map(L => { return `<article class="lot${L === lots[0] ? " glace" : ""}">
         <div class="lot-tete"><div><b>${esc(L.nom)}</b><small>${L.livres.length} ouvrages en PDF</small></div><div class="lot-prix-bloc"><p class="lot-prix num">${px(L.prix)}</p>${L.valeur > L.prix ? `<p class="lot-avant num">au lieu de <del>${px(L.valeur)}</del></p>` : ""}</div></div>
         <div class="lot-couvs" aria-hidden="true">${L.livres.map(l => `<img src="${mini(l)}" alt="" loading="lazy" width="42" height="60">`).join("")}</div>
-        <p class="lot-liste">${L.livres.map(l => esc(l.titre)).join(" · ")}</p>
-        <button class="btn btn-capsule btn-eclat btn-petit" type="button" data-procurer="${L.id}">Se procurer cette collection</button>
+        <p class="lot-liste">${L.livres.map(l => esc(l.titre)).join("\u00a0· ")}</p>
+        <button class="btn btn-principal btn-petit" type="button" data-procurer="${L.id}">Se procurer cette collection</button>
       </article>`; }).join("")}</div>
     </div>
     <div class="mur" aria-hidden="true">${LIVRES.map(l => `<img src="${mini(l)}" alt="" loading="lazy" width="420" height="595">`).join("")}</div>
@@ -404,22 +413,12 @@ function pageAccueil() {
   const pages = LIVRES.reduce((s, l) => s + (l.pages || 0), 0).toLocaleString("fr-FR").replace(/ | /g, " ");
   return `
   <section class="hero"><div class="wrap hero-grille">
-    <div>
-      <span class="pastille-info" data-enter><i></i>Librairie numérique • Providence Éditions Prestige</span>
-      <h1 data-enter="2" tabindex="-1">Une librairie de référence pour <span class="b">approfondir les Écritures</span></h1>
-      <p class="hero-lead" data-enter="3">Explorez l'univers littéraire et doctrinal du <span style="white-space:nowrap">Docteur B. Silas Gbavou</span>.</p>
-      <div class="hero-texte" data-enter="3">
-        <p>Découvrez une collection d'ouvrages consacrés à l'intelligence des Saintes Écritures, à la profondeur des mystères bibliques et à l'édification spirituelle.</p>
-        <p>À travers des enseignements spirituels et prophétiques structurés, des études doctrinales approfondies et une approche rigoureuse de la Parole de Dieu, chaque ouvrage vous invite à progresser dans la connaissance des vérités de la Parole de Dieu.</p>
-        <p class="hero-acces">Accédez à nos ouvrages numériques en quelques instants, où que vous soyez dans le monde.</p>
-      </div>
-      <ul class="atouts" data-enter="3"><li>Ouvrages numériques accessibles immédiatement en PDF</li><li>Paiement sécurisé par Mobile Money ou carte bancaire</li></ul>
-      <div class="actions" data-enter="4">
-        <a class="btn btn-principal btn-eclat" href="#tous-les-ouvrages" data-defile="tous-les-ouvrages">Découvrir la collection</a>
-        <a class="btn btn-capsule" href="#parcours" data-defile="parcours">Comment acquérir un livre</a>
-      </div>
+    <div class="h-titre">
+      <span class="pastille-info"><i></i>Librairie numérique • Providence Éditions Prestige</span>
+      <h1 tabindex="-1">Une librairie de référence pour <span class="b">approfondir les Écritures</span></h1>
+      <p class="hero-lead">Explorez l'univers littéraire et doctrinal du <span style="white-space:nowrap">Docteur B. Silas Gbavou</span>.</p>
     </div>
-    <div class="vitrine" aria-hidden="true"><div class="vt-lumiere"></div>
+    <div class="vitrine" aria-hidden="true"><span class="puce p1"><i></i>${LIVRES.length} livres PDF</span><span class="puce p2"><i></i>${THEMES.length} grands thèmes</span>
       <div class="vt-scene">
         <svg class="vt-socle" viewBox="0 0 600 120" preserveAspectRatio="none">
           <defs>
@@ -435,9 +434,28 @@ function pageAccueil() {
       </div>
       <p class="vt-signature"><span>Providence Éditions Prestige</span></p>
     </div>
+    <div class="h-acte"><div class="actions">
+      <a class="btn btn-principal btn-appel" href="#tous-les-ouvrages" data-defile="tous-les-ouvrages">Découvrir la collection</a>
+      <a class="btn btn-capsule" href="#parcours" data-defile="parcours">Comment acquérir un livre</a>
+    </div></div>
   </div></section>
 
+  <section class="atouts-bande" aria-label="Ce que la librairie vous offre"><div class="wrap"><ul>
+    <li><span class="pe-ico">${IC.livreOuvert}</span>${LIVRES.length} ouvrages d'enseignement</li>
+    <li><span class="pe-ico">${PICTO.recevoir}</span>Accès immédiat en PDF</li>
+    <li><span class="pe-ico">${PICTO.regler}</span>Mobile Money ou carte bancaire</li>
+    <li><span class="pe-ico">${PICTO.telephone}</span>Où que vous soyez dans le monde</li>
+  </ul></div></section>
+
   ${bandeOuvrages()}
+
+  <section class="manifeste"><div class="wrap">
+    <p class="mf-grand">Découvrez une collection d'ouvrages consacrés à l'intelligence des Saintes Écritures, à la profondeur des mystères bibliques et à l'édification spirituelle.</p>
+    <p class="mf-texte">À travers des enseignements spirituels et prophétiques structurés, des études doctrinales approfondies et une approche rigoureuse de la Parole de Dieu, chaque ouvrage vous invite à progresser dans la connaissance des vérités de la Parole de Dieu.</p>
+  </div></section>
+
+  <section style="padding-top:0"><div class="wrap">${blocAssistant()}</div></section>
+
   ${bandeVideos()}
 
   <section style="padding-top:clamp(28px,4vw,48px)"><div class="wrap">
@@ -449,10 +467,6 @@ function pageAccueil() {
     <div class="section-tete"><div><span class="pastille-info"><i></i>Parcours de commande</span><h2 style="margin-top:14px">Acquérir un livre en <span class="b">quatre étapes</span></h2><p class="chapeau">Paiement sécurisé par Mobile Money ou carte bancaire. Une question ? L'auteur vous répond directement sur WhatsApp.</p></div></div>
     ${etapes()}
   </div></section>
-
-  ${(CFG.vente.videos || []).some(v => v.fichier) ? `<section><div class="wrap">
-    <div class="section-tete"><div><span class="pastille-info"><i></i>En vidéo</span><h2 style="margin-top:14px">Les ouvrages <span class="b">présentés en vidéo</span></h2><p class="chapeau">Découvrez l'esprit de chaque livre en quelques instants, puis acquérez-le directement.</p></div><a class="btn btn-capsule btn-petit" href="#videos">Toutes les vidéos</a></div>
-    ${blocVideos(x => /^Pr/.test(x.type) && x.livre !== "collection", 3)}</div></section>` : ""}
 
   <section><div class="wrap">
     <div class="section-tete" id="tous-les-ouvrages"><div><span class="pastille-info"><i></i>La librairie</span><h2 style="margin-top:14px">Tous les <span class="b">ouvrages</span></h2><p class="chapeau">L'ensemble des livres du Docteur B. Silas Gbavou, réunis en ${THEMES.length} grands thèmes. Choisissez, acquérez, lisez aussitôt.</p></div><a class="btn btn-principal btn-petit" href="#catalogue">Parcourir et filtrer</a></div>
@@ -729,7 +743,7 @@ function pageLivre(l) {
           <div class="corps">
             <div class="prix-bloc">${l.prix ? `<p class="prix-ligne num">${px(l.prix)}</p>` : `<p class="prix-ligne inconnu">Prix sur demande</p>`}${selecteurDevise("devises-petit")}</div>
             ${infoDevise()}
-            <button class="btn btn-principal btn-large btn-eclat" type="button" data-procurer="${l.id}">Se procurer ce livre</button>
+            <button class="btn btn-principal btn-large btn-appel" type="button" data-procurer="${l.id}">Se procurer ce livre</button>
             <button class="btn btn-capsule btn-large" type="button" data-ajouter="${l.id}">Ajouter à ma sélection</button>
             ${l.extrait ? `<a class="btn btn-contour btn-large" href="${esc(l.extrait)}" target="_blank" rel="noopener" data-sortie="extrait">Lire un extrait</a>` : ""}
             <ul class="garanties"><li>Paiement sécurisé : Mobile Money ou carte bancaire</li><li>PDF remis automatiquement après l'achat</li><li>Lecture sur téléphone, tablette ou ordinateur</li></ul>
@@ -755,7 +769,15 @@ function pageLivre(l) {
         </div></div>
       </div>
     </div>
-  </div></section>`;
+  </div></section>
+  ${l.prix ? `<div class="barre-achat" data-barre-achat><div><small>Livre numérique PDF</small><b class="num">${px(l.prix)}</b></div><button class="btn btn-principal" type="button" data-procurer="${l.id}">Se procurer</button></div>` : ""}`;
+}
+/* Barre d'achat (téléphone) : visible tant que le bouton de l'offre ne l'est pas */
+let ioAchat = null;
+function barreAchat() {
+  ioAchat && ioAchat.disconnect(); const b = $("[data-barre-achat]"), o = $(".offre [data-procurer]");
+  if (!b || !o || !("IntersectionObserver" in window)) return;
+  ioAchat = new IntersectionObserver(([e]) => b.classList.toggle("vue", !e.isIntersecting), { rootMargin: "0px 0px -90px 0px" }); ioAchat.observe(o);
 }
 function pageVideos() {
   return `<section style="padding-top:clamp(28px,4vw,48px)"><div class="wrap">
@@ -883,10 +905,10 @@ function pageConfidentialite() {
     <h2>Sur votre appareil</h2>
     <ul>
       <li>La liste des livres de votre sélection et la devise d'affichage choisie restent dans votre navigateur.</li>
-      <li>Le site n'a pas de base de données : il ne reçoit ni votre nom, ni votre numéro, ni votre e-mail.</li>
+      <li>L'adresse e-mail ou le numéro WhatsApp saisi pour un achat y reste aussi, pour vous éviter de le retaper.</li>
     </ul>
     <h2>Quand vous réglez</h2>
-    <p>Le règlement s'effectue sur notre page de paiement sécurisée, qui traite seule vos données de paiement : ce site n'en reçoit aucune. Elle vous demande vos nom, e-mail et téléphone, utilisés uniquement pour vous remettre le livre et vous envoyer la confirmation. Si vous écrivez sur WhatsApp, vous envoyez vous-même votre message.</p>
+    <p>Le règlement s'effectue sur notre page de paiement sécurisée, qui traite seule vos données de paiement : ce site n'en reçoit aucune. Avant de l'ouvrir, nous vous demandons une adresse e-mail ou, si vous n'en avez pas, un numéro WhatsApp. Cette coordonnée accompagne votre commande et sert uniquement à vous remettre le livre et à vous le retrouver. Si vous écrivez sur WhatsApp, vous envoyez vous-même votre message.</p>
     <h2>Équivalences de devises</h2>
     <p>Pour afficher une équivalence en dollars, le site peut consulter un service public de taux de change. Aucune donnée personnelle n'est transmise.</p>
     <h2>Mesure d'audience</h2>
@@ -1054,6 +1076,8 @@ function router() {
   observer();
   if (h === "merci") suivreMerci(0);
   defileurs();
+  barreAchat();
+  if (window.Lumiere) Lumiere.page();
 }
 let io = null;
 function observer() {
@@ -1063,6 +1087,15 @@ function observer() {
   io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("vu"); io.unobserve(e.target); } }), { rootMargin: "0px 0px -8% 0px" });
   $$(".revele:not(.vu)").forEach(el => io.observe(el));
 }
+
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-sans-mail]"); if (!b) return;
+  const f = b.closest("form"), t = f.classList.toggle("par-tel"), n = $(".achat-note", f);
+  $(".ch-mail", f).hidden = t; $(".ch-tel", f).hidden = !t; b.setAttribute("aria-pressed", t);
+  $("span", b).textContent = t ? "Utiliser plutôt une adresse e-mail" : "Vous n'avez pas d'adresse e-mail ?";
+  n.textContent = t ? n.dataset.tel : n.dataset.mail; $(".achat-erreur", f).textContent = "";
+  const c = f.elements.namedItem(t ? "tel" : "email"); c.focus(); if (t) c.setSelectionRange(99, 99);
+});
 
 /* ---------- Ouverture discrète des pages de paiement ---------- */
 function ouvrir(url, canal) {
@@ -1121,27 +1154,36 @@ function ouvrirAchat(o) {
     <span class="pastille-info"><i></i>Acquisition</span>
     <h2>Recevoir <span class="b">mon ouvrage</span></h2>
     <div class="achat-recap"><img src="${mini(o.couv)}" alt="" width="52" height="74"><div><b>${esc(o.titre)}</b><small>${esc(o.detail)}</small></div><span class="num">${px(o.montant)}</span></div>
-    <label class="champ"><span>Votre nom</span><input name="nom" autocomplete="name" required minlength="2" maxlength="100" value="${esc(m.nom || "")}"></label>
-    <label class="champ"><span>Votre adresse e-mail</span><input name="email" type="email" inputmode="email" autocomplete="email" required maxlength="254" value="${esc(m.email || "")}"></label>
-    <p class="achat-note">Vos livres vous sont remis dès la confirmation du paiement. Cette adresse sert à vous les retrouver en cas de besoin.</p>
+    <label class="champ ch-mail"><span>Votre adresse e-mail</span><input name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" enterkeyhint="go" maxlength="254" placeholder="vous@exemple.com" value="${esc(m.email || "")}"></label>
+    <label class="champ ch-tel" hidden><span>Votre numéro WhatsApp</span><input name="tel" type="tel" inputmode="tel" autocomplete="tel" enterkeyhint="go" maxlength="22" value="${esc(m.wa ? "+" + m.wa : "+229 ")}"></label>
+    <p class="achat-note" data-mail="Vos livres vous sont remis dès la confirmation du paiement. Cette adresse sert à vous les retrouver en cas de besoin." data-tel="Vos livres s'ouvrent sur cette page dès la confirmation du paiement, et vous pourrez garder le lien dans votre WhatsApp.">Vos livres vous sont remis dès la confirmation du paiement. Cette adresse sert à vous les retrouver en cas de besoin.</p>
     <p class="achat-erreur" role="alert" aria-live="assertive"></p>
     <p class="achat-statut" role="status" aria-live="polite" hidden></p>
-    <button class="btn btn-principal btn-large" type="submit">Continuer vers le paiement sécurisé</button>
+    <button class="btn btn-principal btn-large btn-appel" type="submit">Continuer vers le paiement</button>
+    <button class="sans-mail" type="button" data-sans-mail aria-pressed="false">${IC.wa}<span>Vous n'avez pas d'adresse e-mail ?</span>${FLECHE}</button>
     <ul class="garanties"><li>Mobile Money, en FCFA</li><li>Page de paiement sécurisée SasPay</li></ul>
   </form>`;
   try { d.showModal(); } catch (e) { d.setAttribute("open", ""); }
-  const champ = $(m.nom ? (m.email ? "button[type=submit]" : "input[name=email]") : "input[name=nom]", d); champ && champ.focus();
+  const champ = $(m.email ? "button[type=submit]" : "input[name=email]", d); champ && champ.focus();
   mesure("debut_achat", { offre: o.offre, canal: "saspay" });
   return true;
 }
 async function envoyerAchat(f) {
   const b = $("button[type=submit]", f), err = $(".achat-erreur", f), statut = $(".achat-statut", f);
   if (b.disabled) return;
-  const nom = f.elements.namedItem("nom").value.trim(), email = f.elements.namedItem("email").value.trim();
   err.textContent = "";
-  if (nom.length < 2) { err.textContent = "Indiquez votre nom."; f.elements.namedItem("nom").focus(); return; }
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { err.textContent = "Vérifiez votre adresse e-mail."; f.elements.namedItem("email").focus(); return; }
-  try { localStorage.setItem("pep-acheteur", JSON.stringify({ nom, email })); } catch (e) {}
+  let nom = "cher lecteur", email = f.elements.namedItem("email").value.trim(), memoire;
+  if (f.classList.contains("par-tel")) {
+    /* Sans e-mail : la commande part vers la boîte de la maison, marquée du numéro WhatsApp de l'acheteur. */
+    let n = f.elements.namedItem("tel").value.replace(/[\s().-]/g, "").replace(/^(\+|00)/, "");
+    if (/^01\d{8}$/.test(n)) n = "229" + n;
+    if (!/^[1-9]\d{9,14}$/.test(n) || (n.startsWith("229") && !/^22901\d{8}$/.test(n))) { err.textContent = "Vérifiez votre numéro, avec l'indicatif. Exemple : +229 01 00 00 00 00."; f.elements.namedItem("tel").focus(); return; }
+    nom = "Client WhatsApp +" + n; email = "providenceeditionsprestige+wa" + n + "@gmail.com"; memoire = { wa: n };
+  } else {
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { err.textContent = "Vérifiez votre adresse e-mail."; f.elements.namedItem("email").focus(); return; }
+    memoire = { email };
+  }
+  try { localStorage.setItem("pep-acheteur", JSON.stringify(memoire)); } catch (e) {}
   const libelle = b.textContent;
   b.disabled = true; b.setAttribute("aria-busy", "true"); b.textContent = "Préparation du paiement…";
   const annoncer = texte => { statut.textContent = texte; statut.hidden = !texte; };
@@ -1183,6 +1225,7 @@ function pageMerci() {
   </div></section>`;
 }
 let suiviMerci = 0;
+const numeroAcheteur = () => { try { return String(JSON.parse(localStorage.getItem("pep-acheteur") || "{}").wa || "").replace(/\D/g, ""); } catch (e) { return ""; } };
 async function suivreMerci(essai) {
   const p = paramsCommande(), z = $("#merci"); if (!p || !z || location.hash !== "#merci") return;
   clearTimeout(suiviMerci);
@@ -1195,7 +1238,8 @@ async function suivreMerci(essai) {
       <h1 tabindex="-1">Merci. Vos ouvrages <span class="b">vous attendent</span></h1>
       <p class="chapeau">${esc(j.titre)} — référence ${esc(p.c.slice(0, 8).toUpperCase())}</p>
       <div class="merci-livres">${j.livres.map(x => { const l = LIVRES.find(b => b.id === x.id); return `<div class="art"><img src="${l ? mini(l) : ""}" alt="" width="52" height="74"><div><b>${esc(x.titre)}</b><small>PDF</small></div><a class="btn btn-principal btn-petit" href="${esc(x.url)}" download>Télécharger mon livre</a></div>`; }).join("")}</div>
-      <div class="info">${IC.info}<span>${j.emailEnvoye ? `Un e-mail avec vos liens a été envoyé à ${esc(j.email)}.` : "Gardez cette page dans vos favoris : son adresse vous permet de retélécharger vos livres à tout moment."}</span></div>
+      ${numeroAcheteur() ? `<p style="margin:6px 0"><a class="btn btn-capsule btn-large" target="_blank" rel="noopener" href="https://wa.me/${numeroAcheteur()}?text=${encodeURIComponent("Mes livres (Providence Éditions Prestige), lien personnel à garder : " + location.href)}">${IC.wa}Garder le lien dans WhatsApp</a></p>` : ""}
+      <div class="info">${IC.info}<span>${j.emailEnvoye && !numeroAcheteur() ? `Un e-mail avec vos liens a été envoyé à ${esc(j.email)}.` : "Gardez cette page dans vos favoris : son adresse vous permet de retélécharger vos livres à tout moment."}</span></div>
       ${assistance("j'ai une question au sujet de ma commande " + p.c.slice(0, 8).toUpperCase() + ".")}`;
     return;
   }

@@ -7,6 +7,7 @@ Providence Éditions Prestige — JSE La Providence (Bénin)
 |---|---|
 | `index.html` | Structure de la boutique (une seule page, plusieurs vues) |
 | `style.css` | Charte Providence : orange #FD7602, bleu #1483B8, jaune #FDC60C, ivoire #F9F6EF, noir chaud #231E1A, Cormorant Garamond + Manrope |
+| `lumiere.css`, `lumiere.js`, `polices/` | Identité animée (verre, lumière, boutons, titres), chargée après `style.css` ; purement visuelle |
 | `app.js` | Fonctionnement : catalogue, fiches, panier, commande, confirmation |
 | `data/livres.json` | **Fiches des 14 livres** (données tirées du catalogue ChatGPT) |
 | `data/config.json` | **Réglages** : auteur, éditeur, WhatsApp, Mobile Money, prix de la collection, liens de paiement |
