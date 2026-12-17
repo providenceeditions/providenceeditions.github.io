@@ -3,39 +3,40 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Vibecodage — Créez des applications qui rapportent, sans savoir coder · Providence Éditions Prestige</title>
-<meta name="description" content="La formation complète pour créer des applications et des sites ultra-modernes avec l'intelligence artificielle, les vendre aux entreprises et lancer votre SaaS. PDF de 72 pages, 5 000 FCFA, accès immédiat.">
+<title>VIBECODAGE — Créez votre première application avec l’IA · ProvidMarket</title>
+<meta name="description" content="Vous n’avez jamais codé ? L’IA code pour vous. Formation pratique ProvidMarket : PDF de 72 pages, 22 chapitres, 3 projets guidés, 40 prompts. 5 000 FCFA, accès immédiat.">
 <meta property="og:type" content="product">
-<meta property="og:title" content="Vibecodage — Créez des applications qui rapportent, sans savoir coder">
-<meta property="og:description" content="La formation complète : méthode, outils IA, 3 projets guidés, méthode SaaS, 40 prompts. 5 000 FCFA, accès immédiat.">
-<meta property="og:image" content="https://providenceeditions.github.io/formations/vibecodage/presentation.jpg">
+<meta property="og:site_name" content="ProvidMarket">
+<meta property="og:title" content="Vous n’avez jamais codé ? L’IA code pour vous.">
+<meta property="og:description" content="VIBECODAGE, la formation ProvidMarket pour créer votre première application. PDF de 72 pages, 5 000 FCFA, accès immédiat.">
+<meta property="og:image" content="https://providenceeditions.github.io/formations/vibecodage/partage.jpg">
 <meta property="og:url" content="https://providenceeditions.github.io/formations/vibecodage/">
-<link rel="icon" href="../../images/logo-p.png">
+<link rel="icon" type="image/png" href="icone-providmarket.png">
+<link rel="apple-touch-icon" href="icone-providmarket.png">
+<meta name="theme-color" content="#ffffff">
+<link rel="preload" as="image" href="accueil.webp" type="image/webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
-/* VOICE : sobre, confiant, éditorial — une remise de livre, pas une publicité.
-   IDEA : le bon à tirer posé sur la table de l'éditeur, prêt à être remis.
-   PICTURE : la couverture et la 4e du livre, en volume, avec une page intérieure.
-   COLOUR and TYPE : charte bleu et blanc de la librairie, Plus Jakarta Sans seule.
-   LAYOUT : héros, travail réalisé, fichiers, paiement, remise. */
+/* Identité ProvidMarket : blanc dominant, bleu électrique, touches orange et jaune. Titres Space Grotesk, textes Inter. */
 :root{
-  --blanc:#fff;--fond:#F3F8FF;--surface:#EAF3FC;--texte:#12243A;--texte-2:#4C6178;
-  --action:#1450D2;--action-fort:#103FA8;--cyan:#08A4D6;--jaune:#F3C623;--filet:#D7E4F2;
-  --contour:#6F87A3;--succes:#17773F;--erreur:#B42318;
+  --blanc:#fff;--fond:#FAFAF8;--surface:#E8F0FF;--texte:#171717;--texte-2:#555F70;
+  --action:#0755FF;--action-fort:#0046E0;--cyan:#287BFF;--jaune:#FFC928;--orange:#FF8500;--filet:#E4E7EC;
+  --contour:#8791A1;--succes:#17773F;--erreur:#B42318;
   --signature:linear-gradient(115deg,var(--action-fort) 0%,var(--action) 55%,var(--cyan) 100%);
   --r-s:12px;--r:20px;--r-l:28px;--pill:999px;
-  --ombre:0 1px 2px rgba(18,36,58,.05),0 10px 28px rgba(20,80,210,.08);
-  --ombre-haute:0 2px 6px rgba(18,36,58,.06),0 22px 48px rgba(20,80,210,.16);
+  --ombre:0 1px 2px rgba(16,30,66,.05),0 10px 28px rgba(7,85,255,.08);
+  --ombre-haute:0 2px 6px rgba(16,30,66,.06),0 22px 48px rgba(7,85,255,.16);
   --ease:cubic-bezier(.23,1,.32,1);
 }
 *{box-sizing:border-box;margin:0;padding:0;min-width:0}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{font-family:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--blanc);color:var(--texte);font-size:16.5px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:clip}
+body{font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--blanc);color:var(--texte);font-size:16.5px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:clip}
 img{display:block;max-width:100%;height:auto}
 .wrap{max-width:1160px;margin:0 auto;padding:0 max(20px,env(safe-area-inset-left))}
-h1,h2,h3{font-weight:800;line-height:1.1;letter-spacing:-.025em;text-wrap:balance}
+h1,h2,h3,.chiffre b,.gain b,.gain .prix{font-family:"Space Grotesk",Inter,sans-serif}
+h1,h2,h3{font-weight:700;line-height:1.08;letter-spacing:-.035em;text-wrap:balance}
 h1{font-size:clamp(32px,5.6vw,56px)}h2{font-size:clamp(26px,4vw,40px)}h3{font-size:18px;letter-spacing:-.015em}
 .b{color:var(--action)}
 .chapeau{color:var(--texte-2);font-size:clamp(16.5px,1.6vw,18.5px);max-width:58ch;line-height:1.65}
@@ -44,8 +45,8 @@ section{padding:clamp(56px,8vw,96px) 0}
 .pastille{display:inline-flex;align-items:center;gap:8px;background:var(--surface);color:var(--action-fort);font-weight:700;font-size:13.5px;padding:7px 14px;border-radius:var(--pill)}
 .pastille i{width:8px;height:8px;border-radius:50%;background:var(--succes);box-shadow:0 0 0 4px rgba(23,119,63,.15)}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:var(--pill);font:inherit;font-weight:700;font-size:16.5px;text-decoration:none;border:0;cursor:pointer;transition:transform .14s var(--ease),box-shadow .2s var(--ease)}
-.btn-principal{background:linear-gradient(180deg,var(--action),var(--action-fort));color:#fff;box-shadow:0 10px 24px rgba(20,80,210,.28)}
-.btn-principal:hover{transform:translateY(-1px);box-shadow:0 14px 30px rgba(20,80,210,.34)}
+.btn-principal{background:linear-gradient(180deg,var(--action),var(--action-fort));color:#fff;box-shadow:0 10px 24px rgba(7,85,255,.28)}
+.btn-principal:hover{transform:translateY(-1px);box-shadow:0 14px 30px rgba(7,85,255,.34)}
 .btn-principal:active{transform:scale(.98)}
 .btn-clair{background:var(--blanc);color:var(--action-fort);border:1.5px solid var(--filet)}
 .btn[aria-busy=true]{opacity:.75;pointer-events:none}
@@ -53,7 +54,7 @@ section{padding:clamp(56px,8vw,96px) 0}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 <style>
-.entete{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.88);backdrop-filter:saturate(1.4) blur(12px);-webkit-backdrop-filter:saturate(1.4) blur(12px);border-bottom:1px solid var(--filet)}
+.entete{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:saturate(1.4) blur(12px);-webkit-backdrop-filter:saturate(1.4) blur(12px);border-bottom:1px solid var(--filet)}
 .entete .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:72px}
 .marque{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--texte)}
 .marque img{width:44px;height:auto}
@@ -64,7 +65,7 @@ section{padding:clamp(56px,8vw,96px) 0}
 </style>
 <style>
 .heros{background:var(--fond);padding-top:clamp(28px,5vw,64px);position:relative;overflow:hidden}
-.heros::before{content:"";position:absolute;inset:auto -10% -40% 35%;height:80%;background:radial-gradient(closest-side,rgba(8,164,214,.16),transparent);pointer-events:none}
+.heros::before{content:"";position:absolute;inset:auto -10% -40% 35%;height:80%;background:radial-gradient(closest-side,rgba(40,123,255,.16),transparent);pointer-events:none}
 .heros .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,440px);gap:clamp(24px,5vw,60px);align-items:start;position:relative}
 .heros h1{margin:16px 0 14px;font-size:clamp(30px,5vw,52px)}
 .mini-livre{display:flex;gap:14px;align-items:center;margin:22px 0 0}
@@ -95,7 +96,7 @@ section{padding:clamp(56px,8vw,96px) 0}
 .mode em{font-style:normal;font-weight:800;white-space:nowrap}
 .champ span{display:block;font-weight:700;font-size:14.5px;margin-bottom:6px}
 .champ input{width:100%;min-height:52px;border:1.5px solid var(--contour);border-radius:var(--r-s);padding:0 16px;font:inherit;font-size:16px;color:var(--texte);background:var(--blanc)}
-.champ input:focus{outline:none;border-color:var(--action);box-shadow:0 0 0 4px rgba(20,80,210,.14)}
+.champ input:focus{outline:none;border-color:var(--action);box-shadow:0 0 0 4px rgba(7,85,255,.14)}
 .note{color:var(--texte-2);font-size:14px;margin:4px 0 16px}
 .erreur{color:var(--erreur);font-weight:600;font-size:14.5px;min-height:1.2em;margin-bottom:10px}
 .panneau .btn{width:100%}
@@ -130,7 +131,7 @@ section{padding:clamp(56px,8vw,96px) 0}
 .livre img{position:absolute;border-radius:6px 12px 12px 6px;box-shadow:var(--ombre-haute)}
 .livre .page{width:46%;left:2%;top:14%;transform:rotate(-7deg);border-radius:6px}
 .livre .dos{width:46%;right:0;top:4%;transform:rotate(5deg)}
-.livre .couv{width:52%;left:24%;top:0;z-index:2;box-shadow:0 2px 6px rgba(18,36,58,.1),0 34px 60px rgba(16,63,168,.32)}
+.livre .couv{width:52%;left:24%;top:0;z-index:2;box-shadow:0 2px 6px rgba(16,30,66,.1),0 34px 60px rgba(7,60,190,.32)}
 .vitrine .chiffres{grid-template-columns:repeat(2,minmax(0,1fr))}
 .postes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:20px}
 .poste{background:var(--blanc);border:1px solid var(--filet);border-radius:var(--r);padding:22px 22px 24px;box-shadow:var(--ombre)}
@@ -216,7 +217,7 @@ body.vue-merci .barre{display:none}
 .mode em{font-style:normal;font-weight:800;white-space:nowrap}
 .champ span{display:block;font-weight:700;font-size:14.5px;margin-bottom:6px}
 .champ input{width:100%;min-height:52px;border:1.5px solid var(--contour);border-radius:var(--r-s);padding:0 16px;font:inherit;font-size:16px;color:var(--texte);background:var(--blanc)}
-.champ input:focus{outline:none;border-color:var(--action);box-shadow:0 0 0 4px rgba(20,80,210,.14)}
+.champ input:focus{outline:none;border-color:var(--action);box-shadow:0 0 0 4px rgba(7,85,255,.14)}
 .note{color:var(--texte-2);font-size:14px;margin:4px 0 16px}
 .erreur{color:var(--erreur);font-weight:600;font-size:14.5px;min-height:1.2em;margin-bottom:10px}
 .panneau .btn{width:100%}
@@ -282,44 +283,269 @@ window.pixel = function(){ try { if (window.fbq) fbq.apply(null, arguments); } c
 @media(max-width:860px){.video-pub .wrap{grid-template-columns:1fr}.video-pub video{max-width:420px;margin:0 auto;display:block}.gains{grid-template-columns:1fr}.pourqui{grid-template-columns:1fr}}
 </style>
 
+<style>
+/* ---- Accueil ProvidMarket ---- */
+.marque img{width:auto;height:42px}
+.entete .wrap{min-height:68px}
+.heros{background:radial-gradient(900px 520px at 82% 18%,rgba(40,123,255,.13),transparent 70%),#fff;padding:clamp(20px,4vw,52px) 0 clamp(36px,5vw,64px)}
+.heros::before{display:none}
+.heros .wrap{grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);grid-template-areas:"titre visuel" "achat visuel";column-gap:clamp(28px,5vw,68px);row-gap:22px;align-items:start}
+.h-titre{grid-area:titre}.h-visuel{grid-area:visuel;position:relative;align-self:center}.h-achat{grid-area:achat;scroll-margin-top:84px}
+.heros h1{margin:14px 0 12px;font-size:clamp(35px,4.2vw,55px);line-height:1}
+.heros h1 .b{display:block}
+.heros .chapeau{font-size:clamp(16.5px,1.5vw,19px);line-height:1.5}
+.h-visuel img{width:100%;border-radius:32px;box-shadow:0 30px 70px rgba(16,30,66,.16)}
+.heros .panneau{padding:20px;border-radius:26px}
+.recap{grid-template-columns:46px minmax(0,1fr) auto;padding-bottom:14px;margin-bottom:14px}
+.recap .num{font-family:"Space Grotesk",Inter,sans-serif;font-size:25px;letter-spacing:-.04em}
+.recap b{font-size:16px}
+.champ{margin-bottom:6px}
+.champ small{display:block;color:var(--texte-2);font-size:13px;margin-top:7px;line-height:1.4}
+.heros .erreur{margin:0 0 6px;min-height:0}
+.heros .panneau .btn{min-height:58px;font-size:17px;border-radius:18px}
+.btn{border-radius:18px}
+.garanties{margin-top:12px;justify-content:center}
+.atouts-bande{border-block:1px solid var(--filet);padding:20px 0;background:#fff}
+.atouts-bande ul{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px 22px}
+.atouts-bande li{display:flex;align-items:center;gap:12px;font-weight:600;font-size:15px;line-height:1.3}
+.atouts-bande .ico{flex:none;width:42px;height:42px;border-radius:13px}
+.atouts-bande li:nth-child(2) .ico,.poste:nth-child(3n+2) .ico{background:#FFF1E0;color:#B85C00}
+.atouts-bande li:nth-child(3) .ico,.poste:nth-child(3n) .ico{background:#FFF6D9;color:#8A6200}
+.atouts-bande li:nth-child(4) .ico{background:#E4F7EE;color:#0F7A51}
+/* ---- Deuxième vidéo ---- */
+.video-deux{background:#fff}
+.video-deux .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,370px);gap:clamp(26px,6vw,84px);align-items:center}
+.video-deux video{display:block;width:100%;aspect-ratio:9/16;border-radius:30px;background:#fff;box-shadow:0 0 0 1px var(--filet),0 34px 80px rgba(16,30,66,.18)}
+.video-deux ul{list-style:none;display:grid;gap:12px;margin:22px 0 26px}
+.video-deux li{display:flex;gap:12px;align-items:flex-start;font-weight:500}
+.video-deux li svg{flex:none;width:24px;height:24px;padding:4px;border-radius:50%;background:var(--surface);color:var(--action);margin-top:1px}
+.v-achat{display:none}
+/* ---- Présentation ProvidMarket ---- */
+.provid{background:var(--fond)}
+.provid .cadre{background:#fff;border:1px solid var(--filet);border-radius:34px;padding:clamp(24px,5vw,56px);box-shadow:var(--ombre);display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,5vw,60px);align-items:center}
+.provid .cadre>div>img{width:min(100%,330px);margin-bottom:22px}
+.provid ul{list-style:none;display:grid;gap:18px}
+.provid li{display:flex;gap:14px}.provid .ico{flex:none;width:44px;height:44px}
+.provid li b{display:block;font-size:16.5px}.provid li span:not(.ico){color:var(--texte-2);font-size:15px;line-height:1.5}
+.lien-wa{color:#0F7A51;font-weight:700}
+.relance{background:var(--action)}
+.relance .btn{color:var(--action-fort)}
+.pied{background:#fff;color:var(--texte-2);border-top:1px solid var(--filet)}
+.pied b,.pied a{color:var(--texte)}
+.pied img{width:220px;margin-bottom:14px}
+.pied small{display:block;margin-top:10px;font-size:13px}
+.pied details{flex-basis:100%;border-top:1px solid var(--filet);padding-top:16px}
+.pied summary{cursor:pointer;font-weight:600;color:var(--texte)}
+.pied details p{margin-top:10px;max-width:80ch}
+.barre .btn{border-radius:15px}
+.barre.saisie{transform:translateY(110%)}
+@media(max-width:860px){
+ .heros .wrap{grid-template-columns:1fr;grid-template-areas:"titre" "visuel" "achat";row-gap:16px}
+ .heros .pastille{display:none}.heros h1{margin:0 0 8px;font-size:clamp(30px,9.1vw,46px)}
+ .heros{padding-top:16px}.heros .panneau{padding:16px}
+ .recap{grid-template-columns:minmax(0,1fr) auto;padding-bottom:10px;margin-bottom:10px}.recap img{display:none}.recap b{font-size:15px;white-space:nowrap}.recap small i{display:none}.recap .num{font-size:21px;white-space:nowrap}
+ .heros .panneau .btn{font-size:15.5px;padding-inline:10px;white-space:nowrap}
+ .heros .chapeau{font-size:16px}
+ .h-visuel img{border-radius:24px;aspect-ratio:1/.78;object-fit:cover;object-position:50% 20%}
+ .atouts-bande ul{grid-template-columns:repeat(2,minmax(0,1fr))}.atouts-bande li{font-size:14px;gap:10px}
+ .video-deux .wrap{grid-template-columns:1fr}.video-deux video{max-width:340px;margin:0 auto}
+ .video-deux .v-texte .btn{display:none}.v-achat{display:block;max-width:340px;margin:18px auto 0}.v-achat .btn{width:100%}
+ .video-deux ul{margin-bottom:0}
+ .provid .cadre{grid-template-columns:1fr;border-radius:26px}
+}
+@media(max-width:560px){.marque img{height:35px}.entete .btn{border-radius:14px}section{padding:52px 0}.pied{padding-bottom:calc(100px + env(safe-area-inset-bottom))}}
+</style>
+<style>
+/* ================= MOTION DESIGN ProvidMarket =================
+   Tout bouge par transform / opacité pour rester fluide sur un téléphone modeste.
+   Si le visiteur a coupé les animations de son téléphone, la page reste complète et fixe. */
+@property --ang{syntax:"<angle>";inherits:false;initial-value:0deg}
+:root{--doux:cubic-bezier(.16,1,.3,1);--ressort:cubic-bezier(.34,1.45,.5,1)}
+
+/* 1. Ouverture */
+.ouverture{display:none}
+.mvt .ouverture{display:block;position:fixed;inset:0;z-index:90;pointer-events:none;overflow:hidden;animation:ouv-fin 0s 1.75s forwards}
+.ouverture i,.ouverture div{position:absolute;inset:0}
+.ouverture i{animation:ouv-monte .75s cubic-bezier(.76,0,.24,1) 1s both}
+.ouverture i:nth-child(1){background:var(--jaune);animation-delay:1s}
+.ouverture i:nth-child(2){background:var(--orange);animation-delay:.94s}
+.ouverture i:nth-child(3){background:var(--action);animation-delay:.88s}
+.ouverture div{background:#fff;display:grid;place-content:center;justify-items:center;gap:22px;animation:ouv-monte .75s cubic-bezier(.76,0,.24,1) .8s both}
+.ouverture img{width:min(64vw,300px);height:auto;animation:ouv-logo .7s var(--ressort) both}
+.ouverture b{display:block;width:120px;height:4px;border-radius:9px;background:linear-gradient(90deg,var(--action),var(--jaune),var(--orange));transform-origin:0 50%;animation:ouv-trait .7s var(--doux) .12s both}
+@keyframes ouv-monte{to{transform:translateY(-101%)}}
+@keyframes ouv-logo{from{opacity:0;transform:scale(.7) translateY(16px)}}
+@keyframes ouv-trait{from{transform:scaleX(0)}}
+@keyframes ouv-fin{to{visibility:hidden}}
+
+/* 2. Lumière vivante derrière le verre */
+.heros,.video-deux,.relance,.merci{position:relative;isolation:isolate;overflow:hidden}
+.heros{background:#fff}
+.aurore{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.aurore i{position:absolute;width:min(90vw,680px);aspect-ratio:1;border-radius:50%;will-change:transform}
+.aurore i:nth-child(1){left:-18%;top:34%;background:radial-gradient(closest-side,rgba(7,85,255,.30),transparent);animation:derive1 13s ease-in-out infinite alternate}
+.aurore i:nth-child(2){right:-22%;top:-6%;background:radial-gradient(closest-side,rgba(64,190,255,.36),transparent);animation:derive2 16s ease-in-out infinite alternate}
+.aurore i:nth-child(3){right:-12%;bottom:-16%;background:radial-gradient(closest-side,rgba(255,201,40,.36),transparent);animation:derive3 14s ease-in-out infinite alternate}
+.aurore i:nth-child(4){left:12%;bottom:-26%;background:radial-gradient(closest-side,rgba(255,133,0,.22),transparent);animation:derive1 18s ease-in-out infinite alternate-reverse}
+.aurore u{position:absolute;left:-60%;top:-20%;width:34%;height:150%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.75),transparent);transform:rotate(24deg);animation:rayon 9s ease-in-out 2.4s infinite}
+@keyframes derive1{to{transform:translate(34%,-20%) scale(1.18)}}
+@keyframes derive2{to{transform:translate(-30%,24%) scale(1.12)}}
+@keyframes derive3{to{transform:translate(-26%,-28%) scale(1.2)}}
+@keyframes rayon{0%{translate:0}55%,100%{translate:620% 0}}
+.heros .panneau,.merci .panneau{background:rgba(255,255,255,.74);border:1px solid rgba(255,255,255,.95);-webkit-backdrop-filter:blur(22px) saturate(1.5);backdrop-filter:blur(22px) saturate(1.5);box-shadow:0 0 0 1px rgba(16,30,66,.06),0 26px 60px rgba(16,30,66,.14)}
+.heros .panneau{position:relative}
+.heros .panneau::after{content:"";position:absolute;inset:-3px;border-radius:29px;padding:3px;background:conic-gradient(from var(--ang),transparent 0 62%,var(--action) 76%,var(--jaune) 88%,var(--orange) 96%,transparent);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);pointer-events:none;animation:tourne 5s linear infinite;opacity:.9}
+@keyframes tourne{to{--ang:360deg}}
+.vise .panneau{animation:vise .9s var(--doux)}
+@keyframes vise{35%{transform:scale(1.025);box-shadow:0 0 0 8px rgba(255,201,40,.4),0 30px 70px rgba(7,85,255,.3)}}
+
+/* 3. Image d'accueil : flotte, avec deux pastilles de verre */
+.h-visuel picture{display:block;animation:flotte 6.5s ease-in-out infinite alternate}
+@keyframes flotte{from{transform:translateY(5px) rotate(-.35deg)}to{transform:translateY(-8px) rotate(.35deg)}}
+.puce{position:absolute;z-index:2;display:flex;align-items:center;gap:8px;padding:9px 14px;border-radius:99px;font-weight:700;font-size:14px;background:rgba(255,255,255,.8);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 0 0 1px rgba(255,255,255,.9),0 12px 28px rgba(16,30,66,.18)}
+.puce i{width:9px;height:9px;border-radius:50%;background:var(--orange);animation:bat 1.8s ease-in-out infinite}
+.puce.p1{left:-8px;top:16px;animation:flotte2 4.6s ease-in-out infinite alternate}
+.puce.p2{right:-12px;top:34px;animation:flotte2 5.4s ease-in-out -2s infinite alternate}
+.puce.p2 i{background:var(--action)}
+@keyframes flotte2{from{transform:translateY(-7px)}to{transform:translateY(8px)}}
+@keyframes bat{50%{transform:scale(1.5);opacity:.55}}
+
+/* 4. Boutons */
+.btn{position:relative;overflow:hidden;isolation:isolate;-webkit-tap-highlight-color:transparent;transition:transform .35s var(--ressort),box-shadow .3s}
+.btn-principal,.relance .btn{color:#fff;border:2.5px solid transparent;
+ background:linear-gradient(100deg,#0046E0,#0755FF 30%,#1E86FF 50%,#0755FF 70%,#0046E0) 0 0/220% 100% padding-box,conic-gradient(from var(--ang),#0755FF 0 55%,#FFC928 72%,#FF8500 84%,#0755FF 96%) border-box;
+ animation:tourne 3.2s linear infinite,coule 4s linear infinite,respire 2.6s ease-in-out infinite}
+@keyframes coule{to{background-position:-220% 0,0 0}}
+@keyframes respire{0%,100%{box-shadow:0 8px 22px rgba(7,85,255,.30),0 0 0 0 rgba(7,85,255,.34)}55%{box-shadow:0 14px 34px rgba(7,85,255,.44),0 0 0 9px rgba(7,85,255,0)}}
+.btn::before{content:"";position:absolute;z-index:-1;top:-40%;bottom:-40%;left:0;width:34%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);transform:translateX(-160%) skewX(-20deg);animation:reflet 3.4s var(--doux) infinite}
+@keyframes reflet{0%,30%{transform:translateX(-160%) skewX(-20deg)}75%,100%{transform:translateX(430%) skewX(-20deg)}}
+.btn::after{content:"";position:absolute;z-index:-1;left:var(--x,50%);top:var(--y,50%);width:20px;height:20px;margin:-10px;border-radius:50%;background:rgba(255,255,255,.6);opacity:0;pointer-events:none}
+.btn.clic::after{animation:onde .7s ease-out}
+@keyframes onde{from{opacity:1;transform:scale(0)}to{opacity:0;transform:scale(42)}}
+.btn:hover{transform:translateY(-3px) scale(1.015)}
+.btn:active,.btn.clic{transform:scale(.955)}
+.btn .fl{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:#fff;color:var(--action);animation:pousse 1.5s ease-in-out infinite}
+.btn .fl svg{width:17px;height:17px}
+.entete .btn .fl{display:none}
+@keyframes pousse{50%{transform:translateX(5px)}}
+.heros .panneau .btn{min-height:62px;font-size:18px;animation:tourne 3.2s linear infinite,coule 4s linear infinite,respire 2.6s ease-in-out infinite,appel 5.2s ease-in-out 3.4s infinite}
+@keyframes appel{0%,84%,100%{scale:1;rotate:0deg}87%{scale:1.035;rotate:-.7deg}90%{scale:1.035;rotate:.7deg}93%{scale:1.035;rotate:-.4deg}96%{scale:1.02;rotate:0deg}}
+.btn[aria-busy=true]{opacity:1}
+.btn[aria-busy=true]::before{animation-duration:1s}
+.btn.nait{animation:nait .85s var(--doux) both}
+@keyframes nait{0%{opacity:0;clip-path:inset(0 46% round 99px);transform:scale(.6)}35%{opacity:1;clip-path:inset(0 43% round 99px);transform:scale(1.06)}100%{clip-path:inset(0 0% round 18px);transform:none}}
+
+/* 5. Textes */
+.lt{opacity:0}.lt.on{opacity:1;animation:lettre .28s var(--doux)}
+@keyframes lettre{from{transform:translateY(.22em);color:var(--orange)}}
+.mot{display:inline-block;white-space:nowrap}.lt{display:inline-block}
+.curseur{display:inline-block;width:.07em;height:.84em;margin:0 -.07em -.06em 0;border-radius:2px;background:var(--orange);animation:cligne .7s steps(1) infinite}
+@keyframes cligne{50%{opacity:0}}
+.masque{display:inline-block;overflow:hidden;vertical-align:bottom;padding:.1em .04em .2em;margin:-.1em -.04em -.2em}
+.masque>span{display:inline-block;transform:translateY(125%) rotate(7deg);transform-origin:0 100%;transition:transform .95s var(--doux);transition-delay:calc(var(--i)*70ms)}
+.vu .masque>span{transform:none}
+h1 .b,h2 .b{color:var(--action)}
+
+/* 6. Apparition des blocs au défilement */
+[data-a]{opacity:0;transition:opacity .7s ease,translate .95s var(--doux),scale .95s var(--doux),rotate .95s var(--doux),clip-path 1.1s var(--doux);transition-delay:calc(var(--d,0)*85ms)}
+[data-a=haut]{translate:0 54px;scale:.95}
+[data-a=gauche]{translate:-60px 0;rotate:-2.5deg}
+[data-a=droite]{translate:60px 0;rotate:2.5deg}
+[data-a=zoom]{scale:.7}
+[data-a=rideau]{opacity:1;clip-path:inset(0 0 100% 0 round 32px);scale:1.08}
+[data-a].on{opacity:1;translate:0 0;scale:1;rotate:0deg}
+[data-a=rideau].on{clip-path:inset(0 0 0% 0 round 32px)}
+.ico svg{overflow:visible}
+.ico svg [pathLength]{stroke-dasharray:1;stroke-dashoffset:0}
+.ico.trace svg [pathLength]{animation:trace 1.1s ease-out both .25s}
+@keyframes trace{from{stroke-dashoffset:1}}
+.progres{position:fixed;left:0;top:0;height:4px;width:100%;z-index:60;background:linear-gradient(90deg,var(--action),var(--jaune),var(--orange));transform:scaleX(0);transform-origin:0 50%}
+details[open]>p{animation:ouvre .5s var(--doux)}
+@keyframes ouvre{from{opacity:0;transform:translateY(-12px)}}
+.poste,.gain{transition:transform .4s var(--doux),box-shadow .3s}
+@media(hover:hover){.poste:hover,.gain:hover{transform:translateY(-8px);box-shadow:0 26px 54px rgba(16,30,66,.15)}}
+.poste:active,.gain:active{transform:scale(.98)}
+.video-deux video{animation:halo 4s ease-in-out infinite}
+@keyframes halo{0%,100%{box-shadow:0 0 0 1px var(--filet),0 30px 70px rgba(7,85,255,.16)}50%{box-shadow:0 0 0 1px var(--filet),0 34px 90px rgba(255,160,0,.34)}}
+.merci{scroll-margin-top:90px}
+.merci .panneau>*{animation:ouvre .7s var(--doux) both}
+.merci .panneau>:nth-child(2){animation-delay:.12s}.merci .panneau>:nth-child(n+3){animation-delay:.24s}
+.merci .panneau>.roue{animation:tour 1s linear infinite}
+
+/* Parcours secondaire : sans adresse e-mail */
+.sans-mail{margin-top:12px;border-radius:20px;background:rgba(255,255,255,.58);border:1px solid rgba(255,255,255,.9);box-shadow:0 0 0 1px rgba(16,30,66,.06);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);overflow:hidden}
+.sm-titre{display:flex;align-items:center;gap:10px;width:100%;min-height:48px;padding:8px 16px;border:0;background:none;font:inherit;font-size:14.5px;font-weight:600;color:var(--texte-2);text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.sm-titre:focus-visible{outline:3px solid rgba(7,85,255,.4);outline-offset:-3px;border-radius:20px}
+.sm-titre>span:nth-child(2){flex:1}
+.sm-ico{display:grid;place-items:center;color:#12804F}.sm-ico svg{width:21px;height:21px}
+.sm-chev{width:19px;height:19px;transition:transform .45s var(--doux)}
+.sans-mail.ouvert .sm-chev{transform:rotate(180deg)}
+.sm-corps{display:grid;grid-template-rows:0fr;opacity:0;visibility:hidden;transition:grid-template-rows .5s var(--doux),opacity .35s,visibility 0s .5s}
+.sm-corps>div{overflow:hidden;min-height:0}
+.sans-mail.ouvert .sm-corps{grid-template-rows:1fr;opacity:1;visibility:visible;transition:grid-template-rows .5s var(--doux),opacity .45s .08s}
+.sm-in{padding:4px 16px 16px}
+.sm-in .erreur{margin:0 0 8px;min-height:0}
+.sm-in .btn{width:100%;min-height:50px;font-size:15.5px;background:#fff;color:var(--action-fort);border:1.5px solid rgba(7,85,255,.35)}
+.sm-in .btn::before{display:none}.sm-in .btn::after{background:rgba(7,85,255,.25)}
+
+/* 7. Appel final : blanc lumineux, verre */
+.relance{background:#fff;color:var(--texte)}
+.relance h2{color:var(--texte)}.relance p{color:var(--texte-2)}
+@media(max-width:860px){
+ .h-visuel picture{animation-duration:5.5s}
+ .puce{font-size:12.5px;padding:7px 12px}.puce.p1{left:-6px;top:12px}.puce.p2{right:-6px;top:auto;bottom:12px}
+ .heros .panneau .btn{min-height:60px;font-size:16.5px;padding-inline:10px;gap:9px}
+ .heros .panneau .btn .fl{width:27px;height:27px}
+ .barre .btn{padding:0 14px;gap:8px}.barre .btn .fl{width:25px;height:25px}
+ [data-a=gauche]{translate:-34px 0}[data-a=droite]{translate:34px 0}
+}
+@media(prefers-reduced-motion:reduce){.ouverture,.progres{display:none!important}}
+</style>
+<script>if("IntersectionObserver"in window&&!matchMedia("(prefers-reduced-motion:reduce)").matches&&location.hash!=="#merci")document.documentElement.classList.add("mvt");</script>
+<div class="ouverture" aria-hidden="true"><i></i><i></i><i></i><div><img src="logo-providmarket.png" alt="" width="760" height="198"><b></b></div></div>
 <header class="entete"><div class="wrap">
-  <a class="marque" href="https://providenceeditions.github.io/"><img src="../../images/logo-p.png" alt="" width="44" height="51"><span><b>Providence Éditions Prestige</b><small>ProvidMarket · Formations</small></span></a>
-  <a class="btn btn-principal" href="#paiement">Commander</a>
+  <a class="marque" href="#haut" aria-label="ProvidMarket, formations et produits numériques"><img src="logo-providmarket.png" alt="ProvidMarket — Formations et produits numériques" width="760" height="198"></a>
+  <a class="btn btn-principal" href="#paiement">Acheter</a>
 </div></header>
 
 <section class="heros" id="haut" aria-labelledby="titre">
   <div class="wrap">
-    <div>
-      <span class="pastille"><i></i>Nouvelle formation · Édition 2026</span>
-      <h1 id="titre">Créez des applications qui rapportent, <span class="b">sans savoir coder.</span></h1>
-      <p class="chapeau">Le <b>vibecodage</b> vous permet de construire des sites, des applications et des SaaS en décrivant simplement ce que vous voulez à l’intelligence artificielle. Cette formation complète vous apprend à le faire, puis à <b>en vivre</b> : en vendant des applications aux entreprises et en lançant votre propre application à abonnements.</p>
-      <div class="mini-livre"><img src="couverture.jpg" alt="Couverture de la formation Vibecodage" width="760" height="1075"><div><b>72 pages · 22 chapitres · PDF</b><small>Méthode, outils, 3 projets guidés, méthode SaaS, 40 prompts, 16 idées d’applications</small></div></div>
-      <ul class="atouts">
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Paiement sécurisé SasPay : Mobile Money, en FCFA</li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Téléchargement immédiat dès le paiement confirmé</li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Lisible sur téléphone et ordinateur</li>
-      </ul>
-      <a class="voir" href="#programme">Voir le programme complet ↓</a>
+    <div class="h-titre">
+      <span class="pastille"><i></i>Formation ProvidMarket · Édition 2026</span>
+      <h1 id="titre">Vous n’avez jamais codé&#8239;? <span class="b">L’IA code pour vous.</span></h1>
+      <p class="chapeau">Apprenez à créer votre première application, pas à pas, avec ChatGPT et Claude.</p>
     </div>
-    <div id="paiement">
+    <div class="h-visuel"><span class="puce p1" aria-hidden="true"><i></i>22 chapitres</span><span class="puce p2" aria-hidden="true"><i></i>40 prompts</span><picture><source srcset="accueil.webp" type="image/webp"><img src="accueil.jpg" alt="Le guide VIBECODAGE, formation PDF de 72 pages, et l’exemple d’une application ProvidMarket sur un téléphone" width="1200" height="1144" fetchpriority="high"></picture></div>
+    <div class="h-achat" id="paiement">
 <form class="panneau" id="form-paiement" novalidate>
-      <div class="recap"><img src="couverture.jpg" alt="" width="52" height="74"><div><b>Vibecodage — la formation complète</b><small>PDF · 72 pages · accès immédiat</small></div><span class="num" id="recap-prix">5 000 FCFA</span></div>
-      <fieldset class="modes"><legend>Moyen de paiement</legend>
-        <label class="mode"><input type="radio" name="mode" value="xof" checked><span><b>Mobile Money</b><small>Réglé en FCFA sur la page sécurisée SasPay</small></span><em class="num">5 000 FCFA</em></label>
-      </fieldset>
-      <label class="champ"><span>Votre nom</span><input name="nom" autocomplete="name" required minlength="2" maxlength="100"></label>
-      <label class="champ"><span>Votre adresse e-mail</span><input name="email" type="email" inputmode="email" autocomplete="email" required maxlength="254" placeholder="vous@exemple.com"></label>
-      <p class="note">Cette adresse sert à vous renvoyer votre formation à tout moment.</p>
+      <div class="recap"><img src="couverture.jpg" alt="" width="46" height="65"><div><b>Formation VIBECODAGE</b><small>PDF · 72 pages<i style="font-style:normal"> · accès immédiat</i></small></div><span class="num" id="recap-prix">5&nbsp;000&nbsp;FCFA</span></div>
+      <input type="hidden" name="mode" value="xof">
+      <label class="champ"><span>Où envoyer votre formation&#8239;?</span><input name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" enterkeyhint="go" required maxlength="254" placeholder="Votre adresse e-mail"><small>Pour recevoir et retélécharger votre PDF.</small></label>
       <p class="erreur" role="alert" aria-live="assertive"></p>
-      <button class="btn btn-principal" type="submit"><span>Payer <span id="btn-prix" class="num">5&nbsp;000&nbsp;FCFA</span> et recevoir ma formation</span></button>
+      <button class="btn btn-principal" type="submit"><span>Payer la formation · <span id="btn-prix" class="num">5&nbsp;000&nbsp;FCFA</span></span></button>
       <ul class="garanties">
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Page de paiement SasPay</li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Formation remise aussitôt</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2.5"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Paiement sécurisé SasPay</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 18h2"/></svg>Mobile Money</li>
       </ul>
+    </form>
+    <form class="sans-mail" id="form-whatsapp" novalidate>
+      <button class="sm-titre" type="button" aria-expanded="false" aria-controls="sm-corps"><span class="sm-ico"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.700 6.700 0 0 1-3.300-2.900c-.3-.4.2-.4.700-1.300.1-.2 0-.3 0-.4l-.8-1.900c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.300-.2.300-.9.900-.9 2.200s.9 2.500 1.100 2.700c.1.2 1.900 2.800 4.500 3.900 1.700.7 2.300.8 3.100.6.500-.1 1.500-.6 1.700-1.200.2-.6.2-1.100.2-1.200-.1-.1-.3-.2-.5-.300z"/></svg></span><span>Vous n’avez pas d’adresse e-mail&#8239;?</span><svg class="sm-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+      <div class="sm-corps" id="sm-corps" inert><div><div class="sm-in">
+        <label class="champ"><span>Votre numéro WhatsApp</span><input name="tel" type="tel" inputmode="tel" autocomplete="tel" maxlength="22" value="+229 " enterkeyhint="go" required><small>Le PDF s’ouvre sur cette page dès le paiement confirmé, et vous pourrez garder le lien dans votre WhatsApp.</small></label>
+        <p class="erreur" role="alert" aria-live="assertive"></p>
+        <button class="btn btn-clair" type="submit"><span>Continuer sans e-mail</span></button>
+      </div></div></div>
     </form>
     </div>
   </div>
 </section>
+
+<section class="atouts-bande" aria-label="Ce qui est inclus"><div class="wrap"><ul>
+  <li><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h14v16H6a2 2 0 0 0-2 2z"/><path d="M4 19a2 2 0 0 0 2 2h14"/></svg></span>72 pages, 22 chapitres</li>
+  <li><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 4 10 5-10 5L2 9z"/><path d="M6 11.5V16c3.5 3 8.5 3 12 0v-4.5M22 9v6"/></svg></span>3 projets guidés</li>
+  <li><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 21h16"/></svg></span>Téléchargement immédiat</li>
+  <li><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.6-5.2A8.5 8.5 0 1 1 21 12z"/></svg></span>Aide sur WhatsApp</li>
+</ul></div></section>
 
 <section class="video-pub" aria-labelledby="t-video">
   <div class="wrap">
@@ -327,7 +553,7 @@ window.pixel = function(){ try { if (window.fbq) fbq.apply(null, arguments); } c
     <div>
       <h2 id="t-video">Le vibecodage, <span class="b">en 45 secondes</span></h2>
       <p class="chapeau" style="margin-top:12px">Vous décrivez votre idée en français, l’intelligence artificielle écrit le code, construit l’interface et met l’application en ligne. Votre rôle : concevoir, diriger, vérifier, puis vendre. Cette formation vous donne la méthode complète pour le faire avec un vrai niveau professionnel.</p>
-      <div class="cta-ligne"><div><b>Toute la formation pour 5&nbsp;000&nbsp;FCFA</b><span>PDF de 72 pages, accès immédiat après paiement.</span></div><a class="btn btn-principal" href="#paiement">Je commande</a></div>
+      <div class="cta-ligne"><div><b>Toute la formation pour 5&nbsp;000&nbsp;FCFA</b><span>PDF de 72 pages, accès immédiat après paiement.</span></div><a class="btn btn-principal" href="#paiement">Acheter la formation</a></div>
     </div>
   </div>
 </section>
@@ -371,7 +597,7 @@ window.pixel = function(){ try { if (window.fbq) fbq.apply(null, arguments); } c
       <div class="poste"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span><h3>5 · Publier en sécurité</h3><ul><li>Résoudre les erreurs avec méthode</li><li>Nom de domaine, hébergement, Google</li><li>Protéger les données de vos clients</li></ul></div>
       <div class="poste"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 6-6"/></svg></span><h3>6 · Vivre du vibecodage</h3><ul><li>Les offres qui se vendent et leurs prix</li><li>La <b>méthode complète pour créer son SaaS</b></li><li><b>16 idées d’applications</b> avec leurs prompts</li><li>Le plan d’action de 30 jours</li></ul></div>
     </div>
-    <div class="cta-ligne"><div><b>Tout le programme, pour 5&nbsp;000&nbsp;FCFA.</b><span>Payez par Mobile Money, recevez la formation aussitôt.</span></div><a class="btn btn-principal" href="#paiement">Recevoir ma formation</a></div>
+    <div class="cta-ligne"><div><b>Tout le programme, pour 5&nbsp;000&nbsp;FCFA.</b><span>Payez par Mobile Money, recevez la formation aussitôt.</span></div><a class="btn btn-principal" href="#paiement">Acheter la formation</a></div>
   </div>
 </section>
 
@@ -398,7 +624,24 @@ window.pixel = function(){ try { if (window.fbq) fbq.apply(null, arguments); } c
       <figure><img src="apercu-6.jpg" alt="Chapitre des idées d’applications" width="520" height="736" draggable="false" loading="lazy"><figcaption>16 idées d’applications<small>Avec la cible, les revenus et le prompt de départ</small></figcaption></figure>
     </div>
     <p class="apercu-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Aperçu réduit et filigrané. La formation complète en haute définition est remise après paiement.</p>
-    <div class="cta-ligne"><div><b>Prêt à créer votre première application&#8239;?</b><span>5&nbsp;000&nbsp;FCFA · PDF de 72 pages · accès immédiat.</span></div><a class="btn btn-principal" href="#paiement">Je veux la formation</a></div>
+    <div class="cta-ligne"><div><b>Prêt à créer votre première application&#8239;?</b><span>5&nbsp;000&nbsp;FCFA · PDF de 72 pages · accès immédiat.</span></div><a class="btn btn-principal" href="#paiement">Acheter la formation</a></div>
+  </div>
+</section>
+
+<section class="video-deux" aria-labelledby="t-video2">
+  <div class="wrap">
+    <div class="v-texte">
+      <h2 id="t-video2">Voyez ce que vous allez <span class="b">apprendre à créer</span></h2>
+      <p class="chapeau" style="margin-top:12px">Sites web, applications, PWA installables, SaaS&#8239;: en 50 secondes, suivez le chemin complet, de l’idée à l’application en ligne.</p>
+      <ul>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Vous décrivez votre idée en français</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>L’IA écrit le code et construit l’interface</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Vous testez, vous corrigez, vous publiez</li>
+      </ul>
+      <a class="btn btn-principal" href="#paiement">Acheter la formation · 5&nbsp;000&nbsp;FCFA</a>
+    </div>
+    <div><video src="decouverte-50s.mp4" poster="decouverte-50s.jpg" controls playsinline preload="none" aria-label="Découvrir VIBECODAGE en 50 secondes"></video>
+    <div class="v-achat"><a class="btn btn-principal" href="#paiement">Acheter la formation · 5&nbsp;000&nbsp;FCFA</a></div></div>
   </div>
 </section>
 
@@ -413,6 +656,19 @@ window.pixel = function(){ try { if (window.fbq) fbq.apply(null, arguments); } c
     </div>
     <div class="secteurs" aria-label="Exemples de secteurs"><span>Écoles</span><span>Pharmacies</span><span>Restaurants</span><span>Cliniques</span><span>Boutiques</span><span>Salons de beauté</span><span>Immobilier</span><span>Églises et associations</span><span>Auto-écoles</span><span>Livraison</span><span>Événements</span><span>Agriculture</span></div>
   </div>
+</section>
+
+<section class="provid" id="providmarket" aria-labelledby="t-provid">
+  <div class="wrap"><div class="cadre">
+    <div><img src="logo-providmarket.png" alt="" width="760" height="198" loading="lazy">
+      <h2 id="t-provid">Des formations numériques, <span class="b">claires et pratiques</span></h2>
+      <p class="chapeau" style="margin-top:12px">ProvidMarket conçoit des formations et des produits numériques en français, pour apprendre à utiliser l’intelligence artificielle et en faire une vraie compétence.</p></div>
+    <ul>
+      <li><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 4 10 5-10 5L2 9z"/><path d="M6 11.5V16c3.5 3 8.5 3 12 0v-4.5M22 9v6"/></svg></span><div><b>Pensées pour les débutants</b><span>Des mots simples, des schémas, des exemples et des exercices guidés.</span></div></li>
+      <li><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 18h2"/></svg></span><div><b>À suivre sur votre téléphone</b><span>Un PDF que vous gardez et relisez quand vous voulez.</span></div></li>
+      <li><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.6-5.2A8.5 8.5 0 1 1 21 12z"/></svg></span><div><b>Une équipe joignable au Bénin</b><span>WhatsApp&#8239;: <a class="lien-wa num" href="https://wa.me/2290159262184">+229 01 59 26 21 84</a></span></div></li>
+    </ul>
+  </div></div>
 </section>
 
 <section class="fichiers" aria-labelledby="t-fichiers">
@@ -443,7 +699,7 @@ window.pixel = function(){ try { if (window.fbq) fbq.apply(null, arguments); } c
       <div class="engagement"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><div><b>Une formation complète et à jour</b><span>72 pages, édition 2026, avec les outils et les IA d’aujourd’hui.</span></div></div>
       <div class="engagement"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><div><b>Aucun montant sans paiement confirmé</b><span>Le règlement se fait sur la page sécurisée de SasPay. Rien n’est prélevé si le paiement n’aboutit pas.</span></div></div>
       <div class="engagement"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><div><b>Accès immédiat</b><span>Dès la confirmation, la formation s’ouvre sur cette page et le lien vous est envoyé par e-mail.</span></div></div>
-      <div class="engagement"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><div><b>Une équipe joignable</b><span>Pour toute question, écrivez-nous sur WhatsApp au <b class="num">+229 01 67 96 00 94</b>.</span></div></div>
+      <div class="engagement"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><div><b>Une équipe joignable</b><span>Pour toute question, écrivez-nous sur WhatsApp au <a class="lien-wa num" href="https://wa.me/2290159262184">+229 01 59 26 21 84</a>.</span></div></div>
     </div>
   </div>
 </section>
@@ -456,8 +712,10 @@ window.pixel = function(){ try { if (window.fbq) fbq.apply(null, arguments); } c
       <details><summary>Ai-je besoin d’un ordinateur&#8239;?</summary><p>Un téléphone suffit pour la plupart des exercices, car les outils présentés fonctionnent dans le navigateur. Un ordinateur rend le travail plus confortable sur les gros projets.</p></details>
       <details><summary>Les outils présentés sont-ils payants&#8239;?</summary><p>La formation privilégie les offres gratuites pour démarrer. Les formules payantes sont présentées avec leurs prix indicatifs, pour que vous décidiez au bon moment.</p></details>
       <details><summary>Comment vais-je recevoir la formation&#8239;?</summary><p>Après le paiement, vous revenez automatiquement sur cette page, où le PDF s’affiche avec un bouton « Télécharger ». Un e-mail vous envoie aussi le lien de cette page.</p></details>
+      <details><summary>Je n’ai pas d’adresse e-mail, puis-je acheter&#8239;?</summary><p>Oui. Sous le bouton de paiement, touchez «&nbsp;Vous n’avez pas d’adresse e-mail&#8239;?&nbsp;» et indiquez votre numéro WhatsApp. Après le paiement, le PDF s’ouvre sur cette page et un bouton vous permet de garder le lien dans votre WhatsApp.</p></details>
       <details><summary>Quels moyens de paiement sont acceptés&#8239;?</summary><p>Le Mobile Money, en FCFA, sur la page sécurisée de SasPay.</p></details>
-      <details><summary>Le paiement ne s’ouvre pas, que faire&#8239;?</summary><p>Vérifiez votre connexion et réessayez. Si le problème continue, écrivez-nous sur WhatsApp au <b class="num">+229 01 67 96 00 94</b> : nous trouverons une solution ensemble.</p></details>
+      <details><summary>Pourquoi l’adresse du site mentionne-t-elle «&nbsp;providenceeditions&nbsp;»&#8239;?</summary><p>ProvidMarket appartient à la maison Providence Éditions Prestige, qui héberge cette page et encaisse les paiements. Vous êtes au bon endroit&#8239;: ce nom peut aussi apparaître sur la page de paiement ou dans l’e-mail de remise.</p></details>
+      <details><summary>Le paiement ne s’ouvre pas, que faire&#8239;?</summary><p>Vérifiez votre connexion et réessayez. Si le problème continue, écrivez-nous sur WhatsApp au <a class="lien-wa num" href="https://wa.me/2290159262184">+229 01 59 26 21 84</a> : nous trouverons une solution ensemble.</p></details>
     </div>
   </div>
 </section>
@@ -466,16 +724,17 @@ window.pixel = function(){ try { if (window.fbq) fbq.apply(null, arguments); } c
   <div class="wrap">
     <h2 id="t-relance">Votre première application commence aujourd’hui.</h2>
     <p>Pour 5&nbsp;000&nbsp;FCFA, recevez la méthode complète pour créer des applications, les vendre et lancer votre SaaS.</p>
-    <a class="btn" href="#paiement">Recevoir ma formation</a>
+    <a class="btn" href="#paiement">Acheter la formation</a>
   </div>
 </section>
 
 <section class="merci" id="merci" aria-live="polite"><div class="wrap"><div class="panneau" id="zone-merci"></div></div></section>
 
-<div class="barre" id="barre"><span><b>Formation Vibecodage</b><small>5 000 FCFA · accès immédiat</small></span><a class="btn btn-principal" href="#paiement">Commander</a></div>
+<div class="barre" id="barre"><span><b>5 000 FCFA</b><small style="white-space:nowrap">PDF immédiat</small></span><a class="btn btn-principal" href="#paiement">Acheter la formation</a></div>
 <footer class="pied"><div class="wrap">
-  <div><b>Providence Éditions Prestige</b> · ProvidMarket<br>Édition • Qualité • Excellence<br>Godomey Fignonhou, Abomey-Calavi, Bénin</div>
-  <div>WhatsApp : <b class="num">+229 01 67 96 00 94</b><br>providenceeditionsprestige@gmail.com<br><a href="https://providenceeditions.github.io/">La librairie en ligne</a></div>
+  <div><img src="logo-providmarket.png" alt="ProvidMarket" width="760" height="198" loading="lazy">Godomey Fignonhou, Abomey-Calavi, Bénin<small>Une marque de la maison Providence Éditions Prestige.</small></div>
+  <div>WhatsApp&#8239;: <a class="num" href="https://wa.me/2290159262184">+229 01 59 26 21 84</a><br>providenceeditionsprestige@gmail.com</div>
+  <details><summary>Confidentialité</summary><p>Votre adresse e-mail sert à ouvrir votre commande auprès de SasPay, à vous remettre la formation et à vous permettre de la retélécharger. Si vous choisissez de continuer sans e-mail, votre numéro WhatsApp accompagne la commande pour la même raison. Le paiement se fait sur la page de SasPay&#8239;: ce site ne voit jamais votre code Mobile Money. Un outil de mesure de Meta compte les visites et les achats venant des publicités. Pour toute demande sur vos données, écrivez-nous par e-mail ou sur WhatsApp.</p></details>
 </div></footer>
 
 <script>
@@ -502,15 +761,17 @@ document.getElementById("liste-fichiers").innerHTML = FICHIERS.map(([i, t, d]) =
   `<div class="fichier"><span class="ico">${IC[i]}</span><div><b>${t}</b><small>${d}</small></div><span class="verrou">${IC.verrou}Après paiement</span></div>`).join("");
 
 const f = document.getElementById("form-paiement"), err = f.querySelector(".erreur"), btn = f.querySelector("button[type=submit]");
-try { const m = JSON.parse(localStorage.getItem("pep-client-vibecodage") || "{}"); if (m.email) f.email.value = m.email; if (m.nom) f.nom.value = m.nom; } catch (e) {}
+try { const m = JSON.parse(localStorage.getItem("pep-client-vibecodage") || "{}"); if (m.email) f.email.value = m.email; } catch (e) {}
 f.addEventListener("submit", async ev => {
   ev.preventDefault();
-  const nom = f.nom.value.trim(), email = f.email.value.trim();
+  const nom = "cher client", email = f.email.value.trim();
   err.textContent = "";
-  if (nom.length < 2) { err.textContent = "Indiquez votre nom."; f.nom.focus(); return; }
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { err.textContent = "Vérifiez votre adresse e-mail."; f.email.focus(); return; }
-  if (!EN_LIGNE) { err.textContent = "Aperçu : le paiement s’ouvrira sur la page en ligne de la librairie."; return; }
-  try { localStorage.setItem("pep-client-vibecodage", JSON.stringify({ nom, email })); } catch (e) {}
+  if (!EN_LIGNE) { err.textContent = "Aperçu : le paiement s’ouvrira sur la page en ligne."; return; }
+  try { localStorage.setItem("pep-client-vibecodage", JSON.stringify({ email })); } catch (e) {}
+  await payer(nom, email, btn, err);
+});
+async function payer(nom, email, btn, err) {
   pixel("track", "InitiateCheckout", { content_ids: ["formation-vibecodage"], content_type: "product", value: 5000, currency: "XOF", num_items: 1 });
   btn.setAttribute("aria-busy", "true"); const t0 = btn.innerHTML; btn.textContent = "Ouverture du paiement sécurisé…";
   try {
@@ -521,13 +782,25 @@ f.addEventListener("submit", async ev => {
     err.textContent = j.erreur || "Le paiement n’a pas pu s’ouvrir. Réessayez dans un instant.";
   } catch (e) { err.textContent = "Connexion impossible. Vérifiez votre réseau, puis réessayez."; }
   btn.removeAttribute("aria-busy"); btn.innerHTML = t0;
+}
+/* Sans e-mail : la commande part vers la boîte de la maison, marquée du numéro WhatsApp de l'acheteur. */
+const fw = document.getElementById("form-whatsapp"), ew = fw.querySelector(".erreur"), tw = fw.querySelector(".sm-titre"), cw = document.getElementById("sm-corps");
+tw.addEventListener("click", () => { const o = fw.classList.toggle("ouvert"); tw.setAttribute("aria-expanded", o); cw.inert = !o; if (o) { fw.tel.focus({ preventScroll: true }); fw.tel.setSelectionRange(99, 99); setTimeout(() => fw.scrollIntoView({ block: "nearest" }), 520); } });
+fw.addEventListener("submit", async ev => {
+  ev.preventDefault(); ew.textContent = "";
+  let n = fw.tel.value.replace(/[\s().-]/g, "").replace(/^(\+|00)/, "");
+  if (/^01\d{8}$/.test(n)) n = "229" + n;
+  if (!/^[1-9]\d{9,14}$/.test(n) || (n.startsWith("229") && !/^22901\d{8}$/.test(n))) { ew.textContent = "Vérifiez votre numéro, avec l’indicatif. Exemple : +229 01 00 00 00 00."; fw.tel.focus(); return; }
+  if (!EN_LIGNE) { ew.textContent = "Aperçu : le paiement s’ouvrira sur la page en ligne."; return; }
+  try { localStorage.setItem("pep-client-vibecodage", JSON.stringify({ wa: n })); } catch (e) {}
+  await payer("Client WhatsApp +" + n, "providenceeditionsprestige+wa" + n + "@gmail.com", fw.querySelector("button[type=submit]"), ew);
 });
 
 /* Remise des fichiers : l'état vient toujours du serveur, jamais de l'adresse. */
 const z = document.getElementById("zone-merci");
 const params = () => { const p = new URLSearchParams(location.search), c = p.get("commande"), a = p.get("acces");
   return /^[0-9a-f-]{36}$/i.test(c || "") && /^[a-f0-9]{64}$/.test(a || "") ? { c, a } : null; };
-const aide = "Une question ? WhatsApp <b class=\"num\">+229 01 67 96 00 94</b> · providenceeditionsprestige@gmail.com";
+const aide = "Une question ? WhatsApp <a class=\"lien-wa num\" href=\"https://wa.me/2290159262184\">+229 01 59 26 21 84</a> · providenceeditionsprestige@gmail.com";
 let minuterie = 0;
 async function suivre(n) {
   const p = params();
@@ -536,11 +809,13 @@ async function suivre(n) {
   try { const r = await fetch(`${API}/api/commande?commande=${encodeURIComponent(p.c)}&acces=${p.a}`); j = await r.json(); if (!r.ok) j = { etat: "refus", erreur: j.erreur }; } catch (e) { j = { etat: "reseau" }; }
   if (j.etat === "payee") {
     try { const k = "pep-achat-" + p.c; if (!localStorage.getItem(k)) { pixel("track", "Purchase", { content_ids: ["formation-vibecodage"], content_type: "product", value: 5000, currency: "XOF" }, { eventID: p.c }); localStorage.setItem(k, "1"); } } catch (e) {}
+    let wa = ""; try { wa = String(JSON.parse(localStorage.getItem("pep-client-vibecodage") || "{}").wa || "").replace(/\D/g, ""); } catch (e) {}
     z.innerHTML = `<span class="pastille"><i></i>Paiement confirmé</span>
       <h1 tabindex="-1">Merci. Votre formation <span class="b">vous attend.</span></h1>
       <p class="chapeau">${esc(j.titre)} — référence ${esc(p.c.slice(0, 8).toUpperCase())}</p>
       <div class="liste-remise">${(j.livres || []).map(x => `<div class="remise"><b>${esc(x.titre)}</b><a class="btn btn-principal" href="${esc(x.url)}">Télécharger</a></div>`).join("")}</div>
-      <p class="note">Gardez cette page dans vos favoris : son adresse vous permet de retélécharger votre formation à tout moment.${j.emailEnvoye ? " Un e-mail avec ce lien a été envoyé à " + esc(j.email) + "." : ""}</p>
+      <p class="note">Gardez cette page dans vos favoris : son adresse vous permet de retélécharger votre formation à tout moment.${j.emailEnvoye && !wa ? " Un e-mail avec ce lien a été envoyé à " + esc(j.email) + "." : ""}</p>
+      ${wa ? `<p style="margin:16px 0 4px"><a class="btn btn-clair" style="width:100%;padding:0 10px;font-size:15px;white-space:nowrap" target="_blank" rel="noopener" href="https://wa.me/${wa}?text=${encodeURIComponent("Ma formation VIBECODAGE (ProvidMarket), lien personnel à garder : " + location.href)}">Garder le lien dans WhatsApp</a></p>` : ""}
       <p class="note">${aide}</p>`;
     return;
   }
@@ -557,9 +832,74 @@ function vue() {
   if (m) { clearTimeout(minuterie); suivre(0); window.scrollTo(0, 0); }
 }
 addEventListener("hashchange", vue); vue();
+const vids = [...document.querySelectorAll("video")];
+vids.forEach(v => v.addEventListener("play", () => vids.forEach(w => w !== v && w.pause())));
 const barre = document.getElementById("barre");
-if ("IntersectionObserver" in window) new IntersectionObserver(([e]) => barre.classList.toggle("vue", !e.isIntersecting && location.hash !== "#merci")).observe(f);
+if ("IntersectionObserver" in window) { const vus = new Set(), o = new IntersectionObserver(l => { l.forEach(e => vus[e.isIntersecting ? "add" : "delete"](e.target)); barre.classList.toggle("vue", !vus.size && location.hash !== "#merci"); }); o.observe(btn); o.observe(fw); }
+/* Un bouton « Acheter » amène droit au champ e-mail ; la barre s’efface pendant la saisie. */
+document.querySelectorAll('a[href="#paiement"]').forEach(a => a.addEventListener("click", ev => { ev.preventDefault(); document.getElementById("paiement").scrollIntoView({ block: "start" }); f.email.focus({ preventScroll: true }); }));
+[f.email, fw.tel].forEach(c => { c.addEventListener("focus", () => barre.classList.add("saisie")); c.addEventListener("blur", () => setTimeout(() => barre.classList.remove("saisie"), 150)); });
 }
 </script>
+<script>
+/* Motion design : purement décoratif. En cas d'erreur, tout redevient visible et l'achat fonctionne. */
+(() => {
+  const $ = (s, r = document) => [...r.querySelectorAll(s)], fl = '<span class="fl" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></span>';
+  $(".btn-principal,.relance .btn").forEach(b => b.insertAdjacentHTML("beforeend", fl));
+  $(".heros,.video-deux,.relance,.merci").forEach(s => s.insertAdjacentHTML("afterbegin", '<div class="aurore" aria-hidden="true"><i></i><i></i><i></i><i></i><u></u></div>'));
+  /* Onde sous le doigt, sur tous les boutons, y compris ceux ajoutés après paiement */
+  document.addEventListener("pointerdown", e => { const b = e.target.closest(".btn"); if (!b) return;
+    const r = b.getBoundingClientRect(); b.style.setProperty("--x", e.clientX - r.left + "px"); b.style.setProperty("--y", e.clientY - r.top + "px");
+    b.classList.remove("clic"); void b.offsetWidth; b.classList.add("clic"); setTimeout(() => b.classList.remove("clic"), 700); });
+  const achat = document.getElementById("paiement");
+  $('a[href="#paiement"]').forEach(a => a.addEventListener("click", () => { achat.classList.remove("vise"); setTimeout(() => achat.classList.add("vise"), 450); }));
+  if (!document.documentElement.classList.contains("mvt")) return;
+  const defaits = [];
+  try {
+    const textes = el => { const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), l = []; while (w.nextNode()) l.push(w.currentNode); return l; };
+    const decouper = (el, fab) => { el.setAttribute("aria-label", el.textContent.replace(/\s+/g, " ").trim()); let i = 0;
+      textes(el).forEach(n => { const f = document.createDocumentFragment();
+        n.textContent.split(/([ \n]+)/).forEach(m => { if (!m) return; if (/^[ \n]+$/.test(m)) f.append(" "); else f.append(fab(m, i++)); }); n.replaceWith(f); });
+      [...el.children].forEach(c => c.setAttribute("aria-hidden", "true")); };
+    /* Titres qui s'écrivent seuls */
+    const preparer = el => decouper(el, m => { const s = document.createElement("span"); s.className = "mot";
+      [...m].forEach(c => { const l = document.createElement("span"); l.className = "lt"; l.textContent = c; s.append(l); }); return s; });
+    const ecrire = (el, pas) => new Promise(fin => { const L = $(".lt", el), c = document.createElement("span"); c.className = "curseur"; c.setAttribute("aria-hidden", "true"); let n = 0, t0 = 0;
+      const tic = t => { t0 = t0 || t; const v = Math.min(L.length, Math.floor((t - t0) / pas) + 1); while (n < v) L[n++].classList.add("on"); if (n) L[n - 1].after(c);
+        if (n < L.length) requestAnimationFrame(tic); else { setTimeout(() => c.remove(), 1400); fin(); } }; requestAnimationFrame(tic); });
+    const h1 = document.getElementById("titre"), ecrits = ["t-video2", "t-gains", "t-provid", "t-relance"].map(i => document.getElementById(i));
+    preparer(h1); ecrits.forEach(preparer);
+    /* Autres titres : les mots montent un à un */
+    const montent = $("section:not(.merci) h2").filter(h => !ecrits.includes(h));
+    montent.forEach(h => decouper(h, (m, i) => { const o = document.createElement("span"), s = document.createElement("span"); o.className = "masque"; s.textContent = m; s.style.setProperty("--i", i); o.append(s); return o; }));
+    /* Blocs */
+    const poser = (sel, a) => $(sel).forEach(e => { if (e.dataset.a) return; e.dataset.a = a; e.style.setProperty("--d", Math.min([...e.parentElement.children].indexOf(e), 5) % 3); });
+    poser(".heros .chapeau,.heros .pastille", "haut"); poser(".h-visuel", "rideau"); poser(".h-achat", "haut");
+    poser(".atouts-bande li", "zoom"); poser(".video-pub video,.feuilleter figure", "gauche"); poser(".video-deux video", "droite");
+    poser(".chiffre,.secteurs>*", "zoom"); poser(".poste,.gain,.cta-ligne,.fichier,.provid li,.questions details,.etape", "haut");
+    $("section:not(.heros):not(.merci)").forEach(s => { $(".chapeau,ul:not([class])>li,ol>li", s).forEach(e => { if (!e.dataset.a && !e.closest("[data-a]")) { e.dataset.a = "haut"; e.style.setProperty("--d", [...e.parentElement.children].indexOf(e) % 3); } }); });
+    $('.wrap>div>div,.wrap>div>article', document).forEach(e => { if (!e.dataset.a && !e.closest("[data-a]") && !e.querySelector("[data-a],h1,h2,video,form,.btn") && !e.closest(".merci,.pied,.heros") && e.textContent.trim()) { e.dataset.a = "haut"; e.style.setProperty("--d", [...e.parentElement.children].indexOf(e) % 3); } });
+    $(".ico svg *").forEach(p => p.setAttribute("pathLength", "1"));
+    /* Compteurs */
+    const compter = b => { const but = +b.textContent; if (!but) return; const t0 = performance.now(); const pas = t => { const k = Math.min(1, (t - t0) / 1300); b.textContent = Math.round(but * (1 - Math.pow(1 - k, 4))); if (k < 1) requestAnimationFrame(pas); else b.textContent = but; }; requestAnimationFrame(pas); };
+    const voir = e => { e.classList.add("on"); $(".ico", e).forEach(i => i.classList.add("trace")); $(".chiffre b", e.parentElement).length && e.matches(".chiffre") && compter(e.querySelector("b"));
+      setTimeout(() => { e.removeAttribute("data-a"); e.classList.remove("on"); }, 1900); };
+    const oeil = new IntersectionObserver(l => l.forEach(x => { if (!x.isIntersecting) return; const e = x.target; oeil.unobserve(e);
+      if (ecrits.includes(e)) ecrire(e, 32); else if (montent.includes(e)) e.classList.add("vu");
+      else if (e.matches(".btn")) { e.style.visibility = ""; e.classList.add("nait"); setTimeout(() => e.classList.remove("nait"), 900); }
+      else voir(e); }), { threshold: .08, rootMargin: "0px 0px -7% 0px" });
+    const demarrer = () => {
+      ecrire(h1, 42); $(".heros [data-a]").forEach((e, i) => setTimeout(() => voir(e), 120 + i * 170));
+      $("[data-a]").filter(e => !e.closest(".heros")).forEach(e => oeil.observe(e)); [...montent, ...ecrits].forEach(e => oeil.observe(e));
+      $("section:not(.heros):not(.merci) .btn").forEach(b => { b.style.visibility = "hidden"; oeil.observe(b); });
+    };
+    const d = performance.now(); setTimeout(demarrer, Math.max(0, 1050 - Math.min(d, 900)));
+    /* Ligne de progression */
+    const p = document.createElement("div"); p.className = "progres"; document.body.append(p); let w = 0;
+    addEventListener("scroll", () => { if (w) return; w = requestAnimationFrame(() => { w = 0; const h = document.documentElement; p.style.transform = "scaleX(" + h.scrollTop / Math.max(1, h.scrollHeight - h.clientHeight) + ")"; }); }, { passive: true });
+  } catch (e) { $("[data-a]").forEach(x => x.removeAttribute("data-a")); $(".lt").forEach(x => x.classList.add("on")); $("h2").forEach(x => x.classList.add("vu")); $(".btn").forEach(b => b.style.visibility = ""); console.error(e); }
+})();
+</script>
+
 </body>
 </html>
