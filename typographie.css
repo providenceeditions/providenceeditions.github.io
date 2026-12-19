@@ -193,6 +193,15 @@ html[data-typo] .num{font-variant-numeric:tabular-nums lining-nums}
 [data-typo=tunnel] .champ input{font-size:16px;font-weight:400}
 [data-typo=tunnel] :is(.note,.erreur){font-size:.9375rem;font-weight:500;line-height:1.5}
 
+/* Parcours types (carrousel) */
+[data-typo=tunnel] .pc-titre{font-size:inherit;letter-spacing:var(--tracking-subheading);line-height:1.25}
+[data-typo=tunnel] .pc-avant{font-family:var(--font-heading);font-size:1rem;font-weight:700}
+[data-typo=tunnel] .pc-apres{font-family:var(--font-heading);font-size:var(--fs-h4);font-weight:700}
+[data-typo=tunnel] .pc-etat small{font-family:var(--font-body);font-size:.75rem;font-weight:600;line-height:1.4}
+[data-typo=tunnel] .pc-carte p{font-family:var(--font-body);font-size:var(--fs-texte);font-weight:400;line-height:var(--lh-body)}
+[data-typo=tunnel] .pc-carte p{text-align:justify;text-justify:inter-word;-webkit-hyphens:auto;hyphens:auto;hyphenate-limit-chars:7 3 3;-webkit-hyphenate-limit-before:3;-webkit-hyphenate-limit-after:3;word-spacing:-.01em}
+[data-typo=tunnel] .pc-note{font-size:var(--fs-meta);font-weight:500;line-height:1.5}
+
 /* Métadonnées */
 [data-typo=tunnel] :is(.pastille,.verrou,.garanties,.apercu-note,.recap small,.mode small,.mini-livre small,.marque small,.barre small,.fichier small,.champ small,figcaption small,.gain em,.puce,small){font-size:var(--fs-meta);font-weight:500;line-height:1.5}
 [data-typo=tunnel] :is(.pastille,.puce,.gain em,.verrou){font-weight:600}

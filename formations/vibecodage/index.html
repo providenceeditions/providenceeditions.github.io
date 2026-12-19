@@ -260,7 +260,55 @@ if (window.PIXEL_META) {
 }
 window.pixel = function(){ try { if (window.fbq) fbq.apply(null, arguments); } catch(e) {} };
 </script>
-<link rel="stylesheet" href="../../typographie.css?v=20261219b">
+<style>
+/* ===== Parcours types — carrousel hybride (automatique + manuel). Hérite uniquement des variables d'identité existantes. ===== */
+.parcours{overflow:hidden}
+.pc-tete{display:block}
+.pc-tete h2{margin:14px 0 12px}
+.pc-tete .chapeau{max-width:62ch}
+.pc-scene{max-width:1260px;margin:clamp(28px,4vw,44px) auto 0;padding:0}
+.pc-piste{position:relative;overflow:hidden;touch-action:pan-y;cursor:grab;outline:none;padding:10px 0 26px;
+  /* fondu progressif aux extrémités (masque alpha, aucune couleur rendue) */
+  -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 var(--pc-fondu),#000 calc(100% - var(--pc-fondu)),transparent 100%);
+          mask-image:linear-gradient(90deg,transparent 0,#000 var(--pc-fondu),#000 calc(100% - var(--pc-fondu)),transparent 100%);
+  --pc-fondu:4%;--pc-l:min(82vw,340px);--pc-gap:16px}
+.pc-piste:focus-visible{box-shadow:inset 0 0 0 3px var(--action);border-radius:var(--r)}
+.pc-piste.pc-saisi{cursor:grabbing}
+.pc-piste.pc-saisi .pc-rail{user-select:none;-webkit-user-select:none}
+.pc-rail{display:flex;align-items:stretch;gap:var(--pc-gap);width:max-content;will-change:transform;transform:translate3d(0,0,0);backface-visibility:hidden}
+.pc-carte{position:relative;flex:none;width:var(--pc-l);display:flex;flex-direction:column;gap:14px;background:var(--blanc);border:1px solid var(--filet);border-radius:var(--r);padding:clamp(22px,2.4vw,28px);box-shadow:var(--ombre);transition:translate .45s var(--ease),box-shadow .45s var(--ease)}
+.pc-carte::before{content:"";position:absolute;inset:0 0 auto;height:3px;border-radius:var(--r) var(--r) 0 0;background:var(--signature)}
+.pc-badge{align-self:flex-start}
+.pc-titre{display:grid;gap:6px;margin:2px 0 0}
+.pc-etat{display:block}
+.pc-etat small{display:block;text-transform:uppercase;letter-spacing:.08em;margin-bottom:2px}
+.pc-avant{color:var(--texte-2)}
+.pc-avant small{color:var(--texte-2)}
+.pc-apres{color:var(--texte)}
+.pc-apres small{color:var(--action-fort)}
+.pc-fleche{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--surface);color:var(--action);rotate:90deg}
+.pc-fleche svg{width:16px;height:16px}
+.pc-carte p{color:var(--texte-2);margin-top:auto}
+.pc-carte .pc-titre+p{margin-top:2px}
+.pc-commandes{display:flex;align-items:center;justify-content:space-between;gap:12px 20px;flex-wrap:wrap;margin-top:6px}
+.pc-note{color:var(--texte-2)}
+.pc-boutons{display:flex;gap:10px;margin-left:auto}
+.pc-btn{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;border:1px solid var(--filet);background:var(--blanc);color:var(--action-fort);box-shadow:var(--ombre);cursor:pointer;transition:transform .14s var(--ease),box-shadow .2s var(--ease)}
+.pc-btn svg{width:20px;height:20px}
+.pc-btn:active{transform:scale(.94)}
+.pc-btn:focus-visible{outline:3px solid var(--action);outline-offset:2px}
+.pc-btn .pc-i-lecture,.pc-btn[aria-pressed=true] .pc-i-pause{display:none}
+.pc-btn[aria-pressed=true] .pc-i-lecture{display:block}
+@media(hover:hover) and (pointer:fine){
+  .pc-carte:hover{translate:0 -4px;box-shadow:var(--ombre-haute)}
+  .pc-btn:hover{box-shadow:var(--ombre-haute)}
+}
+@media(max-width:420px){.pc-carte{padding:20px 18px}}
+@media(min-width:700px){.pc-piste{--pc-l:clamp(300px,44vw,380px);--pc-gap:20px;--pc-fondu:5%}}
+@media(min-width:1100px){.pc-piste{--pc-l:376px;--pc-gap:24px;--pc-fondu:6%}}
+@media(prefers-reduced-motion:reduce){.pc-carte,.pc-btn{transition:none}.pc-carte:hover{translate:none}}
+</style>
+<link rel="stylesheet" href="../../typographie.css?v=20261219d">
 </head>
 <body>
 <style>
@@ -733,6 +781,58 @@ details[open]>p{animation:ouvre .5s var(--doux)}
   </div>
 </section>
 
+<section class="parcours" id="parcours" aria-labelledby="t-parcours">
+  <div class="wrap pc-tete">
+    <span class="pastille" data-a="haut">Parcours types</span>
+    <h2 id="t-parcours"><span data-angle="a">À qui s’adresse <span class="b">la formation VIBECODAGE&#8239;?</span></span><span data-angle="b" hidden>Avant / Après <span class="b">la formation VIBECODAGE</span></span></h2>
+    <p class="chapeau">Six profils, six transformations&#8239;: repérez le vôtre et découvrez ce que le guide vous apporte concrètement.</p>
+  </div>
+  <div class="pc-scene" data-a="haut">
+    <div class="pc-piste" id="pc-piste" role="region" aria-roledescription="carrousel" aria-label="Parcours types de la formation VIBECODAGE. Faites glisser ou utilisez les flèches du clavier." tabindex="0">
+      <div class="pc-rail" role="list">
+        <article class="pc-carte" role="listitem">
+          <span class="pastille pc-badge">Débutant sans code</span>
+          <h3 class="pc-titre"><span class="pc-etat pc-avant"><small>Avant</small>Débutant complet sans code</span><span class="pc-fleche" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><span class="pc-etat pc-apres"><small>Après</small>Créateur de sa première application</span></h3>
+          <p>Vous partez de zéro en informatique et vous pensez que créer une application est réservé aux développeurs&#8239;? Le guide vous rassure dès les premières pages&#8239;: tout est expliqué en français simple, sans cours de syntaxe indigeste, et vous pouvez faire vos premiers essais directement depuis votre téléphone. Des comparaisons parlantes, comme celle du restaurant pour comprendre les couches d’une application, vous permettent de vous lancer sans blocage.</p>
+        </article>
+        <article class="pc-carte" role="listitem">
+          <span class="pastille pc-badge">Utilisateur d’IA</span>
+          <h3 class="pc-titre"><span class="pc-etat pc-avant"><small>Avant</small>Utilisateur d’IA aux résultats flous</span><span class="pc-fleche" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><span class="pc-etat pc-apres"><small>Après</small>Pilote de prompts précis</span></h3>
+          <p>Vous utilisez déjà ChatGPT ou Claude, mais vos résultats restent décevants parce que vos demandes sont trop floues&#8239;? Avec la méthode BÂTIR et la boucle d’itération présentées dans la formation, le vibecodage prend tout son sens. Vous apprenez à structurer un prompt de construction précis et à corriger un bug proprement avec la formule VOLC, sans tout casser ni gaspiller vos crédits.</p>
+        </article>
+        <article class="pc-carte" role="listitem">
+          <span class="pastille pc-badge">Comprendre le web</span>
+          <h3 class="pc-titre"><span class="pc-etat pc-avant"><small>Avant</small>Curieux du web sans base technique</span><span class="pc-fleche" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><span class="pc-etat pc-apres"><small>Après</small>Capable de comprendre HTML, CSS et JS</span></h3>
+          <p>Vous ne cherchez pas à devenir programmeur, mais vous voulez comprendre ce que l’IA produit pour vous&#8239;? Le chapitre sur les langages du web vous éclaire en quelques pages&#8239;: le rôle du HTML, du CSS et du JavaScript, la différence entre frontend et backend, et le prompt «&nbsp;L’IA professeur&nbsp;» pour décoder un fichier sans paniquer. Vous comprenez enfin comment fonctionne une page web de l’intérieur.</p>
+        </article>
+        <article class="pc-carte" role="listitem">
+          <span class="pastille pc-badge">Design &amp; Apps</span>
+          <h3 class="pc-titre"><span class="pc-etat pc-avant"><small>Avant</small>Créateur d’interfaces basiques</span><span class="pc-fleche" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><span class="pc-etat pc-apres"><small>Après</small>Concepteur d’applications web professionnelles</span></h3>
+          <p>Le chapitre consacré au langage du design ultra-moderne vous donne les bons termes — grille bento, verre dépoli, mode sombre, palettes cohérentes — qui transforment immédiatement le rendu sur Lovable ou v0. En suivant les projets guidés, notamment la page de vente et la boutique reliée à une base de données, vous apprenez à concevoir des interfaces web soignées, dignes d’un travail d’agence.</p>
+        </article>
+        <article class="pc-carte" role="listitem">
+          <span class="pastille pc-badge">Apprentissage guidé</span>
+          <h3 class="pc-titre"><span class="pc-etat pc-avant"><small>Avant</small>Apprenant dispersé</span><span class="pc-fleche" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><span class="pc-etat pc-apres"><small>Après</small>Créateur guidé par une méthode claire en 22&nbsp;chapitres</span></h3>
+          <p>Les 22 chapitres s’enchaînent avec une progression claire&#8239;: vous posez d’abord les fondations, vous choisissez vos outils, vous pratiquez sur trois projets complets, puis vous apprenez à publier. Entre les schémas visuels, le cahier des charges en une page, les 40 prompts prêts à l’emploi et le glossaire, vous disposez d’un support à garder ouvert à côté de vous à chaque réalisation.</p>
+        </article>
+        <article class="pc-carte" role="listitem">
+          <span class="pastille pc-badge">Lancement &amp; Business</span>
+          <h3 class="pc-titre"><span class="pc-etat pc-avant"><small>Avant</small>Entrepreneur en recherche d’opportunités</span><span class="pc-fleche" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><span class="pc-etat pc-apres"><small>Après</small>Prêt à lancer ses services et son SaaS</span></h3>
+          <p>La formation ne s’arrête pas à la création&#8239;: elle vous explique comment mettre en ligne sous votre propre nom de domaine, sécuriser les données et soigner l’aperçu WhatsApp. Sa dernière partie ouvre le volet entrepreneurial&#8239;: la technique de la maquette offerte, 16 idées d’applications adaptées à notre marché, un plan d’action de 30 jours et la méthode complète pour créer votre SaaS avec paiement Mobile Money, afin de faire de cette compétence une activité.</p>
+        </article>
+      </div>
+    </div>
+    <div class="wrap pc-commandes">
+      <p class="pc-note">Parcours types illustrant le contenu du guide, et non des témoignages de clients.</p>
+      <div class="pc-boutons">
+        <button type="button" class="pc-btn" data-pc="prec" aria-label="Parcours précédent"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
+        <button type="button" class="pc-btn" data-pc="pause" aria-pressed="false" aria-label="Mettre en pause le défilement"><svg class="pc-i-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6.5" y="5" width="3.6" height="14" rx="1.2"/><rect x="13.9" y="5" width="3.6" height="14" rx="1.2"/></svg><svg class="pc-i-lecture" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.9l10.4-6.5a1 1 0 0 0 0-1.8L9.5 4.6A1 1 0 0 0 8 5.5Z"/></svg></button>
+        <button type="button" class="pc-btn" data-pc="suiv" aria-label="Parcours suivant"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="relance" aria-labelledby="t-relance">
   <div class="wrap">
     <h2 id="t-relance">Votre première application commence aujourd’hui.</h2>
@@ -923,5 +1023,97 @@ document.querySelectorAll('a[href="#paiement"]').forEach(a => a.addEventListener
 })();
 </script>
 
+<script>
+/* Parcours types : carrousel hybride. Défilement automatique de droite à gauche en boucle infinie,
+   reprise en main immédiate au doigt ou à la souris (Pointer Events), inertie, reprise progressive.
+   Une seule boucle requestAnimationFrame, transformations GPU, arrêt hors écran. */
+(() => {
+  const piste = document.getElementById("pc-piste"); if (!piste) return;
+  const rail = piste.querySelector(".pc-rail"), section = piste.closest("section");
+  // Angle publicitaire B : …/vibecodage/?angle=b
+  try { if (new URLSearchParams(location.search).get("angle") === "b") section.querySelectorAll("[data-angle]").forEach(e => e.hidden = e.dataset.angle !== "b"); } catch (e) {}
+  const originaux = [...rail.children];
+  for (let k = 0; k < 2; k++) originaux.forEach(c => { const d = c.cloneNode(true); d.setAttribute("aria-hidden", "true"); d.inert = true; d.classList.add("pc-clone"); rail.append(d); });
+  const reduit = matchMedia("(prefers-reduced-motion: reduce)");
+  const btnPause = section.querySelector('[data-pc="pause"]');
+  let W = 1, pas = 1, p = 0, v = 0, cible = 0, tau = .6;
+  let saisi = null, survol = false, focus = false, enPause = false, relache = 0, tween = null, visible = false, raf = 0, t0 = 0;
+  const vitesse = () => innerWidth < 700 ? 24 : 30;                // px/s : lecture confortable
+  const mesurer = () => { const a = rail.children[0], b = rail.children[originaux.length]; W = b.offsetLeft - a.offsetLeft || 1; pas = rail.children[1].offsetLeft - a.offsetLeft || 1; };
+  const norm = x => ((x % W) + W) % W;
+  const peindre = () => { rail.style.transform = `translate3d(${-(norm(p) + W).toFixed(2)}px,0,0)`; };
+  const vAuto = () => (enPause || reduit.matches || survol || focus) ? 0 : vitesse();
+  function boucle(t) {
+    raf = 0; if (!visible) return;
+    const dt = Math.min(.05, t0 ? (t - t0) / 1000 : 0); t0 = t;
+    if (tween) {
+      const k = Math.min(1, (t - tween.debut) / tween.duree), e = 1 - Math.pow(1 - k, 3);
+      p = tween.de + (tween.vers - tween.de) * e; v = 0;
+      if (k >= 1) { tween = null; relache = t; }
+    } else if (!saisi) {
+      // après un relâchement : décélération (inertie) puis, passé un court repos, reprise progressive
+      const repos = relache && t - relache < 1300;
+      cible = repos ? 0 : vAuto(); tau = repos ? .5 : (cible === 0 ? .3 : .9);
+      v += (cible - v) * (1 - Math.exp(-dt / tau));
+      p += v * dt;
+    }
+    peindre(); raf = requestAnimationFrame(boucle);
+  }
+  const demarrer = () => { if (!raf && visible) { t0 = 0; raf = requestAnimationFrame(boucle); } };
+  // Manipulation directe (doigt / souris)
+  const echant = [];
+  piste.addEventListener("pointerdown", e => {
+    if (e.button > 0) return;
+    tween = null; v = 0;                                            // interruption immédiate
+    saisi = { id: e.pointerId, x: e.clientX, y: e.clientY, p0: p, actif: e.pointerType === "mouse" ? false : null };
+    echant.length = 0; echant.push([e.timeStamp, e.clientX]);
+  });
+  piste.addEventListener("pointermove", e => {
+    if (!saisi || e.pointerId !== saisi.id) return;
+    const dx = e.clientX - saisi.x, dy = e.clientY - saisi.y;
+    if (!saisi.actif) {
+      if (Math.abs(dx) < 4 && Math.abs(dy) < 4) return;
+      if (saisi.actif === null && Math.abs(dy) > Math.abs(dx)) { saisi = null; relache = performance.now(); return; } // geste vertical : la page défile
+      saisi.actif = true; try { piste.setPointerCapture(e.pointerId); } catch (_) {} piste.classList.add("pc-saisi");
+    }
+    p = saisi.p0 - dx; peindre();
+    echant.push([e.timeStamp, e.clientX]); while (echant.length > 2 && e.timeStamp - echant[0][0] > 90) echant.shift();
+    if (e.cancelable && e.pointerType !== "mouse") e.preventDefault();
+  });
+  const lacher = e => {
+    if (!saisi || (e && e.pointerId !== saisi.id)) return;
+    if (saisi.actif && echant.length > 1) {
+      const [ta, xa] = echant[0], [tb, xb] = echant[echant.length - 1], dt = (tb - ta) / 1000;
+      v = dt > 0 ? Math.max(-2600, Math.min(2600, -(xb - xa) / dt)) : 0;   // inertie proportionnelle au geste
+    }
+    saisi = null; relache = performance.now(); piste.classList.remove("pc-saisi");
+  };
+  piste.addEventListener("pointerup", lacher); piste.addEventListener("pointercancel", lacher); piste.addEventListener("lostpointercapture", lacher);
+  piste.addEventListener("click", e => { if (Math.abs(v) > 40) e.preventDefault(); }, true);
+  piste.addEventListener("dragstart", e => e.preventDefault());
+  // Pause au survol (souris) et pendant la lecture au clavier
+  piste.addEventListener("pointerenter", e => { if (e.pointerType === "mouse") survol = true; });
+  piste.addEventListener("pointerleave", e => { if (e.pointerType === "mouse") survol = false; });
+  piste.addEventListener("focus", () => { try { focus = piste.matches(":focus-visible"); } catch (_) { focus = false; } }); piste.addEventListener("blur", () => focus = false);
+  // Navigation pas à pas (boutons et flèches du clavier)
+  const aller = sens => {
+    const de = tween ? tween.vers : p, base = Math.round(de / pas) * pas, vers = base + sens * pas;
+    if (reduit.matches) { p = vers; tween = null; peindre(); relache = performance.now(); return; }
+    tween = { de: p, vers, debut: performance.now(), duree: 520 }; demarrer();
+  };
+  section.querySelector('[data-pc="prec"]').addEventListener("click", () => aller(-1));
+  section.querySelector('[data-pc="suiv"]').addEventListener("click", () => aller(1));
+  piste.addEventListener("keydown", e => { focus = true; if (e.key === "ArrowRight") { e.preventDefault(); aller(1); } else if (e.key === "ArrowLeft") { e.preventDefault(); aller(-1); } });
+  const majPause = () => { btnPause.setAttribute("aria-pressed", String(enPause)); btnPause.setAttribute("aria-label", enPause ? "Reprendre le défilement" : "Mettre en pause le défilement"); };
+  btnPause.addEventListener("click", () => { enPause = !enPause; majPause(); });
+  if (reduit.matches) { enPause = true; majPause(); }
+  // Mesures, visibilité, onglet caché
+  mesurer(); peindre();
+  if ("ResizeObserver" in window) new ResizeObserver(() => { const r = norm(p) / W; mesurer(); p = r * W; peindre(); }).observe(rail);
+  if ("IntersectionObserver" in window) new IntersectionObserver(l => { visible = l[0].isIntersecting && !document.hidden; visible ? demarrer() : 0; }, { rootMargin: "100px 0px" }).observe(piste);
+  else { visible = true; demarrer(); }
+  document.addEventListener("visibilitychange", () => { if (document.hidden) visible = false; else { const r = piste.getBoundingClientRect(); visible = r.bottom > -100 && r.top < innerHeight + 100; demarrer(); } });
+})();
+</script>
 </body>
 </html>
