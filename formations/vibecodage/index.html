@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" data-typo="tunnel">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -20,11 +20,10 @@
 <link rel="apple-touch-icon" href="icone-providmarket.png">
 <meta name="theme-color" content="#ffffff">
 <link rel="preload" as="image" href="accueil.webp" type="image/webp">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="preload" as="font" type="font/woff2" href="../../polices/montserrat-latin-wght-normal.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="../../polices/inter-latin-wght-normal.woff2" crossorigin>
 <style>
-/* Identité ProvidMarket : blanc dominant, bleu électrique, touches orange et jaune. Titres Space Grotesk, textes Inter. */
+/* Identité ProvidMarket : blanc dominant, bleu électrique, touches orange et jaune. Titres Montserrat, textes Inter (voir typographie.css). */
 :root{
   --blanc:#fff;--fond:#FAFAF8;--surface:#E8F0FF;--texte:#171717;--texte-2:#555F70;
   --action:#0755FF;--action-fort:#0046E0;--cyan:#287BFF;--jaune:#FFC928;--orange:#FF8500;--filet:#E4E7EC;
@@ -40,7 +39,7 @@ html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--blanc);color:var(--texte);font-size:16.5px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:clip}
 img{display:block;max-width:100%;height:auto}
 .wrap{max-width:1160px;margin:0 auto;padding:0 max(20px,env(safe-area-inset-left))}
-h1,h2,h3,.chiffre b,.gain b,.gain .prix{font-family:"Space Grotesk",Inter,sans-serif}
+h1,h2,h3,.chiffre b,.gain b,.gain .prix{font-family:Montserrat,Inter,sans-serif}
 h1,h2,h3{font-weight:700;line-height:1.08;letter-spacing:-.035em;text-wrap:balance}
 h1{font-size:clamp(32px,5.6vw,56px)}h2{font-size:clamp(26px,4vw,40px)}h3{font-size:18px;letter-spacing:-.015em}
 .b{color:var(--action)}
@@ -261,6 +260,7 @@ if (window.PIXEL_META) {
 }
 window.pixel = function(){ try { if (window.fbq) fbq.apply(null, arguments); } catch(e) {} };
 </script>
+<link rel="stylesheet" href="../../typographie.css?v=20261219">
 </head>
 <body>
 <style>
@@ -302,7 +302,7 @@ window.pixel = function(){ try { if (window.fbq) fbq.apply(null, arguments); } c
 .h-visuel img{width:100%;border-radius:32px;box-shadow:0 30px 70px rgba(16,30,66,.16)}
 .heros .panneau{padding:20px;border-radius:26px}
 .recap{grid-template-columns:46px minmax(0,1fr) auto;padding-bottom:14px;margin-bottom:14px}
-.recap .num{font-family:"Space Grotesk",Inter,sans-serif;font-size:25px;letter-spacing:-.04em}
+.recap .num{font-family:Montserrat,Inter,sans-serif;font-size:25px;letter-spacing:-.04em}
 .recap b{font-size:16px}
 .champ{margin-bottom:6px}
 .champ small{display:block;color:var(--texte-2);font-size:13px;margin-top:7px;line-height:1.4}

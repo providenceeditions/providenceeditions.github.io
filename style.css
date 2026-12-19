@@ -1,6 +1,6 @@
 /* =========================================================
    Refonte bleu et blanc — Providence Éditions Prestige
-   Une seule famille : Plus Jakarta Sans (SIL Open Font License)
+   Typographie : Montserrat (titres) et Inter (texte), définies dans typographie.css
    ========================================================= */
 :root{
   /* Couleurs sémantiques */
@@ -32,7 +32,7 @@
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;scroll-padding-top:120px;scroll-padding-bottom:calc(var(--dock-h) + 30px);-webkit-text-size-adjust:100%;scrollbar-color:#9db3cc var(--fond)}
-body{font-family:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--blanc);color:var(--texte);font-size:16.5px;line-height:1.6;-webkit-font-smoothing:antialiased;padding-bottom:calc(var(--dock-h) + 22px + env(safe-area-inset-bottom))}
+body{font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--blanc);color:var(--texte);font-size:16.5px;line-height:1.6;-webkit-font-smoothing:antialiased;padding-bottom:calc(var(--dock-h) + 22px + env(safe-area-inset-bottom))}
 @media(min-width:900px){body{padding-bottom:0;font-size:17px}}
 img{display:block;max-width:100%;height:auto}
 a{color:inherit}
@@ -358,7 +358,7 @@ a:hover>.pico{transform:translateY(-2px) scale(1.05)}
 .champ{margin-top:14px}
 label,.label{display:block;font-size:14px;font-weight:700;margin-bottom:6px}
 .aide-champ{display:block;font-size:13px;color:var(--texte-2);margin:-2px 0 6px;font-weight:500}
-input,select{width:100%;padding:13px 15px;border:1.5px solid var(--contour);border-radius:var(--r-s);font:500 16px "Plus Jakarta Sans",system-ui,sans-serif;background:#fff;color:var(--texte);min-height:50px}
+input,select{width:100%;padding:13px 15px;border:1.5px solid var(--contour);border-radius:var(--r-s);font:500 16px Inter,system-ui,sans-serif;background:#fff;color:var(--texte);min-height:50px}
 input:focus,select:focus{outline:3px solid rgba(20,80,210,.35);outline-offset:0;border-color:var(--action)}
 input[aria-invalid="true"]{border-color:var(--erreur);background:#FFF6F5}
 .erreur-champ{display:none;align-items:center;gap:6px;color:var(--erreur);font-size:13.5px;font-weight:600;margin-top:6px}
@@ -779,7 +779,7 @@ main h1,main h2,main h3,.btn,.prix,.num{hyphens:manual}
 .assistant h2{font-size:clamp(19px,2.4vw,23px);margin:2px 0 4px}
 .assistant-tete p{margin:0;color:var(--texte-2);font-size:14.5px;line-height:1.5}
 .besoins{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
-.besoin{min-height:42px;padding:8px 14px;border-radius:var(--r-pill);border:1.5px solid var(--filet);background:#fff;color:var(--texte);font:600 14px "Plus Jakarta Sans",system-ui,sans-serif;cursor:pointer;transition:border-color var(--t-moyen) ease,background-color var(--t-moyen) ease,color var(--t-moyen) ease,transform var(--t-moyen) var(--ease)}
+.besoin{min-height:42px;padding:8px 14px;border-radius:var(--r-pill);border:1.5px solid var(--filet);background:#fff;color:var(--texte);font:600 14px Inter,system-ui,sans-serif;cursor:pointer;transition:border-color var(--t-moyen) ease,background-color var(--t-moyen) ease,color var(--t-moyen) ease,transform var(--t-moyen) var(--ease)}
 .besoin:hover{border-color:var(--action);transform:translateY(-1px)}
 .besoin[aria-pressed=true]{background:var(--action);border-color:var(--action);color:#fff}
 .assistant-intro{margin:18px 0 10px;font-weight:700;font-size:14.5px}
@@ -804,7 +804,7 @@ main h1,main h2,main h3,.btn,.prix,.num{hyphens:manual}
 
 /* Assistant bibliothécaire enrichi */
 .aide-form{display:flex;gap:10px;align-items:stretch;margin-top:16px}
-.aide-form textarea{flex:1;min-height:52px;resize:vertical;padding:12px 14px;border-radius:16px;border:1.5px solid var(--filet);background:#fff;color:var(--texte);font:500 15px/1.45 "Plus Jakarta Sans",system-ui,sans-serif}
+.aide-form textarea{flex:1;min-height:52px;resize:vertical;padding:12px 14px;border-radius:16px;border:1.5px solid var(--filet);background:#fff;color:var(--texte);font:500 15px/1.45 Inter,system-ui,sans-serif}
 .aide-form textarea:focus{outline:none;border-color:var(--action);box-shadow:0 0 0 4px rgba(61,123,255,.15)}
 .aide-form .btn{flex:none;align-self:stretch}
 .aide-ou{margin:14px 0 0;font-size:13.5px;font-weight:700;color:var(--texte-2)}

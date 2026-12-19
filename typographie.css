@@ -1,0 +1,201 @@
+/* =====================================================================
+   TYPOGRAPHIE — Providence Éditions Prestige & tunnel VIBECODAGE
+   Feuille centrale chargée en DERNIER sur chaque page concernée.
+   Deux familles uniquement : Montserrat (titres, prix, chiffres clés)
+   et Inter (texte, navigation, boutons, formulaires).
+   Strictement neutre sur le plan colorimétrique : aucune couleur, aucun fond,
+   aucune bordure, aucun dégradé, aucune animation n'est déclaré ici.
+   ===================================================================== */
+
+/* ---------- 1. Polices hébergées localement (WOFF2 variables) ---------- */
+/* Les plages de graisse sont volontairement bornées : toute demande hors
+   charte (Inter 700/800/900, Montserrat 500/600/900) est ramenée à la
+   graisse autorisée la plus proche, sans graisse synthétique. */
+@font-face{font-family:Montserrat;src:url(polices/montserrat-latin-wght-normal.woff2) format("woff2");font-weight:700 800;font-style:normal;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Montserrat;src:url(polices/montserrat-latin-ext-wght-normal.woff2) format("woff2");font-weight:700 800;font-style:normal;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:Inter;src:url(polices/inter-latin-wght-normal.woff2) format("woff2");font-weight:400 600;font-style:normal;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Inter;src:url(polices/inter-latin-ext-wght-normal.woff2) format("woff2");font-weight:400 600;font-style:normal;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+
+/* Polices de secours calibrées sur les métriques réelles : le texte affiché
+   avant chargement occupe la même place, ce qui évite les sauts de mise en page. */
+@font-face{font-family:"Montserrat Repli";src:local("Arial"),local("Helvetica"),local("Liberation Sans"),local("Roboto");size-adjust:112.8%;ascent-override:85.8%;descent-override:22.2%;line-gap-override:0%}
+@font-face{font-family:"Inter Repli";src:local("Arial"),local("Helvetica"),local("Liberation Sans"),local("Roboto");size-adjust:107.1%;ascent-override:90.4%;descent-override:22.5%;line-gap-override:0%}
+
+/* ---------- 2. Variables de référence ---------- */
+:root{
+  --font-heading:Montserrat,"Montserrat Repli",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --font-body:Inter,"Inter Repli",system-ui,-apple-system,"Segoe UI",sans-serif;
+
+  --fs-h1:clamp(2rem,4.5vw,3.5rem);
+  --fs-h2:clamp(1.625rem,3.5vw,2.5rem);
+  --fs-h3:clamp(1.375rem,2.5vw,1.75rem);
+  --fs-h4:clamp(1.125rem,2vw,1.375rem);
+  --fs-body:clamp(1rem,1.5vw,1.125rem);
+  --fs-cta:clamp(1rem,1.5vw,1.125rem);
+  --fs-price:clamp(2rem,4vw,3rem);
+  --fs-meta:clamp(.75rem,.7rem + .2vw,.875rem);
+
+  /* Dérivés pour les espaces contraints (cartes, panneaux, bandes) */
+  --fs-texte:1rem;                                   /* texte secondaire : jamais sous 16 px */
+  --fs-carte-titre:clamp(1rem,.94rem + .3vw,1.1875rem);
+  --fs-carte-prix:clamp(1.0625rem,1rem + .35vw,1.3125rem);
+  --fs-prix-moyen:clamp(1.375rem,1.1rem + 1.2vw,2rem);
+  --fs-nav:clamp(.9375rem,.9rem + .15vw,1rem);
+  --fs-controle:.9375rem;
+
+  --lh-heading:1.15;
+  --lh-body:1.6;
+  --tracking-heading:-.045em;
+  --tracking-subheading:-.025em;
+
+  /* Les feuilles existantes s'appuient sur --titres : on la redirige. */
+  --titres:var(--font-heading);
+}
+
+/* ---------- 3. Socle commun aux deux plateformes ---------- */
+html[data-typo] body{font-family:var(--font-body);font-size:var(--fs-body);font-weight:400;line-height:var(--lh-body);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;font-kerning:normal;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+html[data-typo] :is(button,input,select,textarea,summary,label,legend){font-family:var(--font-body)}
+html[data-typo] b,html[data-typo] strong{font-weight:600}
+
+html[data-typo] :is(h1,h2,h3,h4){font-family:var(--font-heading);line-height:var(--lh-heading);text-wrap:balance;overflow-wrap:break-word;hyphens:manual}
+html[data-typo] :is(h1,h2){font-weight:800;letter-spacing:var(--tracking-heading)}
+html[data-typo] :is(h3,h4){font-weight:700;letter-spacing:var(--tracking-subheading)}
+html[data-typo] h1{font-size:var(--fs-h1)}
+html[data-typo] h2{font-size:var(--fs-h2)}
+html[data-typo] h3{font-size:var(--fs-h3)}
+html[data-typo] h4{font-size:var(--fs-h4)}
+/* Les mots animés des titres héritent exactement du titre */
+html[data-typo] :is(h1,h2,h3,h4) :is(span,b,em,a){font-family:inherit;letter-spacing:inherit}
+html[data-typo] p{text-wrap:pretty}
+
+html[data-typo] :is(.btn,button.btn,a.btn){font-family:var(--font-body);font-size:var(--fs-cta);font-weight:600;line-height:1.3;letter-spacing:0}
+html[data-typo] :is(input,select,textarea){font-family:var(--font-body);font-size:16px;font-weight:400;line-height:1.6}
+html[data-typo] :is(input,select)[type]:not([type=checkbox]):not([type=radio]){line-height:1.3}
+html[data-typo] :is(input,textarea)::placeholder{font-weight:400}
+html[data-typo] .num{font-variant-numeric:tabular-nums lining-nums}
+
+/* =====================================================================
+   4. BOUTIQUE — Providence Éditions Prestige (accueil, catalogue, fiches)
+   ===================================================================== */
+/* --- Titres de premier niveau --- */
+[data-typo=boutique] :is(h1,.hero h1,.fiche h1,.merci h1){font-size:var(--fs-h1);line-height:var(--lh-heading);letter-spacing:var(--tracking-heading)}
+/* --- Titres de section --- */
+[data-typo=boutique] :is(h2,.bloc h2,.pied-appel h2,.pied-editeur h2,.note-editeur h2){font-size:var(--fs-h2)}
+/* --- Titres de panneaux, fenêtres et bandeaux (rang H3, même famille) --- */
+[data-typo=boutique] :is(.panneau h2,.page-texte h2,.achat-form h2,.lo-tete h2,.assistant h2,.bv-tete h2){font-size:var(--fs-h3);letter-spacing:var(--tracking-subheading)}
+/* --- Sous-titres --- */
+[data-typo=boutique] :is(h3,.etape h3,.panneau h3){font-size:var(--fs-h3)}
+[data-typo=boutique] :is(.bloc-assistance h3){font-size:var(--fs-h4)}
+/* --- Titres des ouvrages dans les cartes : ajustés à la place disponible, jamais tronqués --- */
+[data-typo=boutique] :is(.carte h2,.carte h3,.cv-texte h3,.lo-texte h3){font-size:var(--fs-carte-titre);line-height:1.22;letter-spacing:-.02em;font-weight:700;overflow-wrap:break-word}
+[data-typo=boutique] .carte :is(h2,h3) a{font:inherit;letter-spacing:inherit}
+/* --- Titres de colonnes du pied de page --- */
+[data-typo=boutique] .pied-page h4{font-family:var(--font-heading);font-size:clamp(1rem,.95rem + .25vw,1.125rem);font-weight:700;letter-spacing:var(--tracking-subheading);text-transform:none;line-height:var(--lh-heading)}
+/* --- Sous-titre d'ouvrage et titre de fin de vidéo --- */
+[data-typo=boutique] .fiche .sous{font-family:var(--font-heading);font-size:var(--fs-h4);font-weight:700;letter-spacing:var(--tracking-subheading);line-height:1.3}
+[data-typo=boutique] .vf-titre{font-family:var(--font-heading);font-size:var(--fs-h4);font-weight:800;letter-spacing:var(--tracking-subheading);line-height:var(--lh-heading)}
+[data-typo=boutique] .parole{font-family:var(--font-heading);font-weight:700;letter-spacing:var(--tracking-subheading);line-height:1.4}
+[data-typo=boutique] :is(.pe-promesse b,.cles .cartouche b,.bandes li span,.etape .ruban b){font-family:var(--font-heading);font-weight:800;letter-spacing:var(--tracking-subheading)}
+[data-typo=boutique] .marque b{font-family:var(--font-heading);font-weight:800;letter-spacing:-.035em}
+
+/* --- Texte courant (16 px mobile → 18 px bureau) --- */
+[data-typo=boutique] :is(.chapeau,.hero-lead,.mf-texte,.bloc p,.ne-texte p,.faq details p,.etape p,.panneau p,.cles li p,.page-texte p,.page-texte li,.assistant-intro,.assistant-tete p,.bloc-assistance p,.pe-intro,.lo-tete p){font-size:var(--fs-body);line-height:var(--lh-body);font-weight:400}
+[data-typo=boutique] .hero-lead{font-weight:500}
+[data-typo=boutique] .citation{font-size:clamp(1.125rem,1rem + .6vw,1.3125rem);line-height:1.5;font-weight:500}
+
+/* --- Texte secondaire des cartes et panneaux (16 px fixe, jamais en dessous) --- */
+[data-typo=boutique] :is(.pour,.lo-texte p,.oe-texte,.pied-marque p,.pe-promesse span,.pe-services li,.confiance li span,.atouts,.atouts-bande li,.avis,.info,.recap ol,.recap ul,.aide-reglement,.aide-vide p,.aide-pour,.aide-trouve,.aide-corps ul,.bandes li b,.ne-reperes li>span:last-child,.toast,.case,.assistance,.fonctions span,.infos span,.pe-coord,.aide-whatsapp,.aide-offre div>span,.lo-bas>b,.cv-livre){font-size:var(--fs-texte);line-height:1.55}
+[data-typo=boutique] :is(.lc-txt b,.carte-auteur b,.art b,.reco-assistant b,.aide-offre b,.paiement-livre b,.achat-recap b,.ne-reperes b,.pe-sur,.remise b,.total .inconnu){font-size:var(--fs-texte);font-weight:600;line-height:1.35}
+[data-typo=boutique] .faq summary,[data-typo=boutique] summary{font-size:var(--fs-texte);font-weight:600;line-height:1.45}
+
+/* --- Navigation --- */
+[data-typo=boutique] :is(.nav,.nav>a){font-size:.9375rem;font-weight:500;letter-spacing:0}
+[data-typo=boutique] .nav>a.actif,[data-typo=boutique] .nav>a[aria-current]{font-weight:600}
+[data-typo=boutique] :is(.pied-page nav a,.pied-page){font-size:var(--fs-nav);font-weight:500}
+[data-typo=boutique] .barre-mobile a{font-size:.75rem;font-weight:500;letter-spacing:0}
+[data-typo=boutique] .barre-mobile a.centre{font-weight:600}
+
+/* --- Boutons d'action --- */
+[data-typo=boutique] :is(.btn,.btn-large,.btn-appel){font-size:var(--fs-cta);font-weight:600;letter-spacing:0;line-height:1.3}
+[data-typo=boutique] :is(.btn-petit,.btn-reseau,.vf-actions .btn,.cv-actions .btn){font-size:1rem;font-weight:600}
+[data-typo=boutique] .btn-reseau small{font-size:var(--fs-meta);font-weight:500}
+[data-typo=boutique] :is(.filtre,.besoin,.voir-video,.bv-tout,.haut-page,.sans-mail){font-size:var(--fs-controle);font-weight:600;letter-spacing:0}
+[data-typo=boutique] :is(.devises button,.devises-entete button){font-size:.8125rem;font-weight:600;letter-spacing:.01em}
+
+/* --- Formulaires --- */
+[data-typo=boutique] :is(label,.label,.champ){font-size:var(--fs-controle);font-weight:600;line-height:1.4}
+[data-typo=boutique] .garanties{font-size:.875rem;font-weight:500;line-height:1.5}
+[data-typo=boutique] :is(.aide-champ,.erreur-champ,.achat-note,.achat-erreur,.note){font-size:.875rem;font-weight:500;line-height:1.45}
+
+/* --- Prix --- */
+[data-typo=boutique] :is(.prix-ligne,.prix-ligne .px){font-family:var(--font-heading);font-size:var(--fs-price);font-weight:800;line-height:var(--lh-heading);letter-spacing:-.03em}
+[data-typo=boutique] :is(.lot-prix,.lot-prix .px,.mf-grand){font-family:var(--font-heading);font-size:var(--fs-prix-moyen);font-weight:800;line-height:var(--lh-heading);letter-spacing:-.03em}
+[data-typo=boutique] :is(.oe-prix,.oe-prix .px:not(del .px)){font-family:var(--font-heading);font-size:clamp(1.25rem,1.05rem + .9vw,1.75rem);font-weight:800;line-height:1.25;letter-spacing:-.025em}
+[data-typo=boutique] :is(.etat-prix,.etat-prix .px){font-family:var(--font-heading);font-size:var(--fs-carte-prix);font-weight:800;line-height:1.3;letter-spacing:-.02em}
+[data-typo=boutique] :is(.cv-prix,.reco-prix,.cv-prix .px,.reco-prix .px){font-family:var(--font-heading);font-size:1rem;font-weight:800;letter-spacing:-.01em}
+[data-typo=boutique] :is(.bo-prix,.bo-prix .px){font-family:var(--font-heading);font-size:.875rem;font-weight:800;letter-spacing:-.01em}
+[data-typo=boutique] :is(.oe-avant,.lot-avant,del .px,.oe-avant .px){font-family:var(--font-body);font-size:.875rem;font-weight:500;letter-spacing:0}
+[data-typo=boutique] :is(.barre-achat b,.achat-recap .num,.total){font-family:var(--font-heading);font-weight:800;letter-spacing:-.02em}
+[data-typo=boutique] .total{font-size:clamp(1.25rem,1.1rem + .6vw,1.5rem)}
+
+/* --- Métadonnées (12 px mobile → 14 px bureau) --- */
+[data-typo=boutique] :is(small,.small){font-size:var(--fs-meta);font-weight:500}
+[data-typo=boutique] :is(.bandeau-haut,.carte .auteurs,.fil,.citation small,.lot-liste,.lot-tete small,.lot-eco,.oe-sur,.pied-contacts small,.pied-contacts span:last-child,.pied-bas-in,.statut-ligne,.etat-parcours,.devise-info,.lc-txt small,.art small,.reco-assistant small,.reco-assistant em,.aide-corps small,.aide-plus-titre,.paiement-livre small,.achat-recap small,.aide-ou,.pied-garantie,.vt-signature,.pe-marque small,.pe-devise,.fiche-contact header small,.barre-achat small,.vf-sur,.etat-final .statut,.note-editeur blockquote cite,.carte-auteur span,.offre .entete-offre span,.offre .aide-offre,.bloc .precision,.aide-pied,.portrait .sceau,.vitrine .etiquette,.resultat,.cles .cartouche small){font-size:var(--fs-meta);font-weight:500;line-height:1.5}
+[data-typo=boutique] :is(.pastille-info,.hero .pastille-info,.bv-pastille,.badge-video,.badge-carte-video,.etape .ruban,.puce){font-size:var(--fs-meta);font-weight:600}
+/* Étiquettes des cartes et bandes : 12 px fixe pour tenir sur une ligne */
+[data-typo=boutique] :is(.theme,.carte .theme,.bo-theme,.bv-type,.lo-theme,.marque small){font-size:.75rem;font-weight:600}
+[data-typo=boutique] :is(.bv-nom,.bo-nom,.reco span){font-size:.875rem;font-weight:600;line-height:1.3}
+[data-typo=boutique] .pied-page h4+nav a{font-weight:500}
+
+/* --- Contenus statiques lus sans JavaScript (robots, lecteurs d'écran) --- */
+[data-typo=boutique] .catalogue-statique h3{font-size:var(--fs-h4)}
+
+/* --- Garde-fous anti-débordement dans les cartes produits --- */
+[data-typo=boutique] :is(.carte,.lot,.bv-item,.bo-item,.cv-texte,.lo-texte){min-width:0}
+[data-typo=boutique] :is(.etat-prix,.bo-prix,.cv-prix,.reco-prix,.lot-prix,.oe-prix,.prix-ligne) .px{white-space:nowrap}
+
+/* =====================================================================
+   5. TUNNEL — Formation VIBECODAGE (ProvidMarket)
+   ===================================================================== */
+[data-typo=tunnel] :is(h1,.heros h1,.merci h1){font-size:var(--fs-h1);line-height:var(--lh-heading);letter-spacing:var(--tracking-heading)}
+[data-typo=tunnel] h2{font-size:var(--fs-h2)}
+[data-typo=tunnel] :is(h3,.detail-titre){font-size:var(--fs-h3)}
+[data-typo=tunnel] :is(.poste h3,.carte h3){font-size:var(--fs-h4)}
+[data-typo=tunnel] .carte h3 small{font-family:var(--font-body);font-size:var(--fs-meta);font-weight:600;letter-spacing:0}
+[data-typo=tunnel] :is(.gain b,.cta-ligne b){font-family:var(--font-heading);font-size:var(--fs-h4);font-weight:700;letter-spacing:var(--tracking-subheading);line-height:1.25}
+[data-typo=tunnel] :is(.etape b,.engagement b){font-family:var(--font-heading);font-size:clamp(1.0625rem,1rem + .3vw,1.1875rem);font-weight:700;letter-spacing:var(--tracking-subheading);line-height:1.3}
+[data-typo=tunnel] .marque b{font-family:var(--font-heading);font-weight:800;letter-spacing:-.02em}
+
+/* Chiffres clés et prix */
+[data-typo=tunnel] .chiffre b{font-family:var(--font-heading);font-size:clamp(2rem,1.6rem + 1.6vw,2.75rem);font-weight:800;letter-spacing:-.04em;line-height:1}
+[data-typo=tunnel] .gain .prix{font-family:var(--font-heading);font-size:var(--fs-prix-moyen);font-weight:800;letter-spacing:-.03em;line-height:var(--lh-heading)}
+[data-typo=tunnel] .recap .num{font-family:var(--font-heading);font-size:clamp(1.0625rem,.8rem + 1.2vw,1.75rem);font-weight:800;letter-spacing:-.03em;line-height:var(--lh-heading)}
+[data-typo=tunnel] :is(.prix-principal,.grand-prix){font-family:var(--font-heading);font-size:var(--fs-price);font-weight:800;line-height:var(--lh-heading);letter-spacing:-.03em}
+[data-typo=tunnel] .gain .prix-barre{font-family:var(--font-body);font-size:var(--fs-texte);font-weight:400}
+
+/* Texte courant */
+[data-typo=tunnel] :is(.chapeau,.heros .chapeau,.faq p,.relance p,.payer p:not(.note):not(.erreur)){font-size:var(--fs-body);line-height:var(--lh-body);font-weight:400}
+[data-typo=tunnel] :is(.atouts li,.poste li,.etape span,.engagement span,.cta-ligne span,.gain span,.secteurs,.mini-livre b,.fichier b,.remise b,figure figcaption){font-size:var(--fs-texte);line-height:1.55}
+[data-typo=tunnel] :is(.mini-livre b,.fichier b,.remise b,.mode b,.barre b){font-size:var(--fs-texte);font-weight:600;line-height:1.35}
+[data-typo=tunnel] .recap b{font-size:clamp(.9375rem,.85rem + .3vw,1.0625rem);font-weight:600;line-height:1.35}
+[data-typo=tunnel] .faq summary{font-size:var(--fs-body);font-weight:600;line-height:1.45}
+
+/* Boutons */
+[data-typo=tunnel] .btn{font-size:var(--fs-cta);font-weight:600;letter-spacing:0;line-height:1.3}
+[data-typo=tunnel] :is(.entete .btn,.barre .btn,.remise .btn){font-size:1rem}
+@media(max-width:560px){[data-typo=tunnel] .entete .btn{font-size:.9375rem}}
+
+/* Formulaires */
+[data-typo=tunnel] :is(.champ span,.modes legend){font-size:var(--fs-texte);font-weight:600}
+[data-typo=tunnel] .champ input{font-size:16px;font-weight:400}
+[data-typo=tunnel] :is(.note,.erreur){font-size:.9375rem;font-weight:500;line-height:1.5}
+
+/* Métadonnées */
+[data-typo=tunnel] :is(.pastille,.verrou,.garanties,.apercu-note,.recap small,.mode small,.mini-livre small,.marque small,.barre small,.fichier small,.champ small,figcaption small,.gain em,.puce,small){font-size:var(--fs-meta);font-weight:500;line-height:1.5}
+[data-typo=tunnel] :is(.pastille,.puce,.gain em,.verrou){font-weight:600}
+[data-typo=tunnel] .mode em{font-family:var(--font-heading);font-weight:800;letter-spacing:-.01em}
+[data-typo=tunnel] .chiffre span{font-size:clamp(.875rem,.8rem + .3vw,1rem);line-height:1.4}
+[data-typo=tunnel] .secteurs span{font-size:var(--fs-controle);font-weight:500}
+
+/* ---------- 6. Accessibilité ---------- */
+@media (prefers-reduced-motion:reduce){html[data-typo]{scroll-behavior:auto}}
