@@ -276,20 +276,26 @@ window.pixel = function(){ try { if (window.fbq) fbq.apply(null, arguments); } c
 .pc-piste.pc-saisi{cursor:grabbing}
 .pc-piste.pc-saisi .pc-rail{user-select:none;-webkit-user-select:none}
 .pc-rail{display:flex;align-items:stretch;gap:var(--pc-gap);width:max-content;will-change:transform;transform:translate3d(0,0,0);backface-visibility:hidden}
-.pc-carte{position:relative;flex:none;width:var(--pc-l);display:flex;flex-direction:column;gap:14px;background:var(--blanc);border:1px solid var(--filet);border-radius:var(--r);padding:clamp(22px,2.4vw,28px);box-shadow:var(--ombre);transition:translate .45s var(--ease),box-shadow .45s var(--ease)}
+.pc-carte{position:relative;flex:none;width:var(--pc-l);display:grid;grid-template-rows:auto 1fr auto 1fr;row-gap:0;background:var(--blanc);border:1px solid var(--filet);border-radius:var(--r);padding:clamp(20px,2.2vw,26px);box-shadow:var(--ombre);transition:translate .45s var(--ease),box-shadow .45s var(--ease)}
 .pc-carte::before{content:"";position:absolute;inset:0 0 auto;height:3px;border-radius:var(--r) var(--r) 0 0;background:var(--signature)}
-.pc-badge{align-self:flex-start}
-.pc-titre{display:grid;gap:6px;margin:2px 0 0}
-.pc-etat{display:block}
-.pc-etat small{display:block;text-transform:uppercase;letter-spacing:.08em;margin-bottom:2px}
-.pc-avant{color:var(--texte-2)}
-.pc-avant small{color:var(--texte-2)}
-.pc-apres{color:var(--texte)}
-.pc-apres small{color:var(--action-fort)}
-.pc-fleche{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--surface);color:var(--action);rotate:90deg}
+.pc-badge{justify-self:start;margin-bottom:16px}
+.pc-bloc{display:flex;flex-direction:column;gap:8px;border-radius:var(--r-s);padding:16px 16px 18px;border:1px solid var(--filet)}
+.pc-avant{background:var(--fond)}
+.pc-apres{background:var(--surface);border-color:transparent}
+.pc-etiquette{display:block;text-transform:uppercase;letter-spacing:.08em}
+.pc-avant .pc-etiquette{color:var(--texte-2)}
+.pc-apres .pc-etiquette{color:var(--action-fort)}
+.pc-etat{margin:0;min-height:2.5em;display:flex;align-items:flex-start}
+.pc-avant .pc-etat{color:var(--texte-2)}
+.pc-apres .pc-etat{color:var(--texte)}
+.pc-bloc p{color:var(--texte-2)}
+.pc-apres p{color:var(--texte)}
+.pc-fleche{justify-self:center;display:grid;place-items:center;width:34px;height:34px;margin:-7px 0;position:relative;z-index:1;border-radius:50%;background:var(--blanc);border:1px solid var(--filet);color:var(--action);box-shadow:var(--ombre)}
 .pc-fleche svg{width:16px;height:16px}
-.pc-carte p{color:var(--texte-2);margin-top:auto}
-.pc-carte .pc-titre+p{margin-top:2px}
+.pc-a .pc-carte{grid-template-rows:auto auto 1fr}
+.pc-profil{margin:0 0 10px;color:var(--texte)}
+.pc-a .pc-carte p{color:var(--texte-2)}
+.pc-a+.pc-b{padding-top:0}
 .pc-commandes{display:flex;align-items:center;justify-content:space-between;gap:12px 20px;flex-wrap:wrap;margin-top:6px}
 .pc-note{color:var(--texte-2)}
 .pc-boutons{display:flex;gap:10px;margin-left:auto}
@@ -303,12 +309,12 @@ window.pixel = function(){ try { if (window.fbq) fbq.apply(null, arguments); } c
   .pc-carte:hover{translate:0 -4px;box-shadow:var(--ombre-haute)}
   .pc-btn:hover{box-shadow:var(--ombre-haute)}
 }
-@media(max-width:420px){.pc-carte{padding:20px 18px}}
+@media(max-width:420px){.pc-carte{padding:18px 14px}.pc-bloc{padding:14px 13px 16px}}
 @media(min-width:700px){.pc-piste{--pc-l:clamp(300px,44vw,380px);--pc-gap:20px;--pc-fondu:5%}}
 @media(min-width:1100px){.pc-piste{--pc-l:376px;--pc-gap:24px;--pc-fondu:6%}}
 @media(prefers-reduced-motion:reduce){.pc-carte,.pc-btn{transition:none}.pc-carte:hover{translate:none}}
 </style>
-<link rel="stylesheet" href="../../typographie.css?v=20261219d">
+<link rel="stylesheet" href="../../typographie.css?v=20261219f">
 </head>
 <body>
 <style>
@@ -781,44 +787,102 @@ details[open]>p{animation:ouvre .5s var(--doux)}
   </div>
 </section>
 
-<section class="parcours" id="parcours" aria-labelledby="t-parcours">
+<section class="parcours pc-a" id="profils" data-angle="a" aria-labelledby="t-profils">
   <div class="wrap pc-tete">
-    <span class="pastille" data-a="haut">Parcours types</span>
-    <h2 id="t-parcours"><span data-angle="a">À qui s’adresse <span class="b">la formation VIBECODAGE&#8239;?</span></span><span data-angle="b" hidden>Avant / Après <span class="b">la formation VIBECODAGE</span></span></h2>
-    <p class="chapeau">Six profils, six transformations&#8239;: repérez le vôtre et découvrez ce que le guide vous apporte concrètement.</p>
+    <span class="pastille" data-a="haut">Profils types</span>
+    <h2 id="t-profils">À qui s’adresse <span class="b">la formation VIBECODAGE&#8239;?</span></h2>
+    <p class="chapeau">Six profils, six besoins&#8239;: repérez le vôtre et découvrez ce que le guide vous apporte concrètement.</p>
   </div>
   <div class="pc-scene" data-a="haut">
-    <div class="pc-piste" id="pc-piste" role="region" aria-roledescription="carrousel" aria-label="Parcours types de la formation VIBECODAGE. Faites glisser ou utilisez les flèches du clavier." tabindex="0">
+    <div class="pc-piste" role="region" aria-roledescription="carrousel" aria-label="Profils types de la formation VIBECODAGE. Faites glisser ou utilisez les flèches du clavier." tabindex="0">
       <div class="pc-rail" role="list">
         <article class="pc-carte" role="listitem">
           <span class="pastille pc-badge">Débutant sans code</span>
-          <h3 class="pc-titre"><span class="pc-etat pc-avant"><small>Avant</small>Débutant complet sans code</span><span class="pc-fleche" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><span class="pc-etat pc-apres"><small>Après</small>Créateur de sa première application</span></h3>
-          <p>Vous partez de zéro en informatique et vous pensez que créer une application est réservé aux développeurs&#8239;? Le guide vous rassure dès les premières pages&#8239;: tout est expliqué en français simple, sans cours de syntaxe indigeste, et vous pouvez faire vos premiers essais directement depuis votre téléphone. Des comparaisons parlantes, comme celle du restaurant pour comprendre les couches d’une application, vous permettent de vous lancer sans blocage.</p>
+          <h3 class="pc-profil">Vous partez de zéro en code</h3>
+          <p>Vous pensez que créer une application est réservé aux développeurs&#8239;? Le guide vous rassure dès les premières pages&#8239;: tout est expliqué en français simple, sans cours de syntaxe indigeste, et vous pouvez faire vos premiers essais directement depuis votre téléphone. Des comparaisons parlantes, comme celle du restaurant pour comprendre les couches d’une application, vous permettent de vous lancer sans blocage.</p>
         </article>
         <article class="pc-carte" role="listitem">
           <span class="pastille pc-badge">Utilisateur d’IA</span>
-          <h3 class="pc-titre"><span class="pc-etat pc-avant"><small>Avant</small>Utilisateur d’IA aux résultats flous</span><span class="pc-fleche" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><span class="pc-etat pc-apres"><small>Après</small>Pilote de prompts précis</span></h3>
-          <p>Vous utilisez déjà ChatGPT ou Claude, mais vos résultats restent décevants parce que vos demandes sont trop floues&#8239;? Avec la méthode BÂTIR et la boucle d’itération présentées dans la formation, le vibecodage prend tout son sens. Vous apprenez à structurer un prompt de construction précis et à corriger un bug proprement avec la formule VOLC, sans tout casser ni gaspiller vos crédits.</p>
+          <h3 class="pc-profil">Vous utilisez l’IA sans résultats précis</h3>
+          <p>Vous utilisez déjà ChatGPT ou Claude, mais vos demandes restent trop floues&#8239;? Avec la méthode BÂTIR et la boucle d’itération présentées dans la formation, le vibecodage prend tout son sens. Vous apprenez à structurer un prompt de construction précis et à corriger un bug proprement avec la formule VOLC, sans tout casser ni gaspiller vos crédits.</p>
         </article>
         <article class="pc-carte" role="listitem">
           <span class="pastille pc-badge">Comprendre le web</span>
-          <h3 class="pc-titre"><span class="pc-etat pc-avant"><small>Avant</small>Curieux du web sans base technique</span><span class="pc-fleche" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><span class="pc-etat pc-apres"><small>Après</small>Capable de comprendre HTML, CSS et JS</span></h3>
-          <p>Vous ne cherchez pas à devenir programmeur, mais vous voulez comprendre ce que l’IA produit pour vous&#8239;? Le chapitre sur les langages du web vous éclaire en quelques pages&#8239;: le rôle du HTML, du CSS et du JavaScript, la différence entre frontend et backend, et le prompt «&nbsp;L’IA professeur&nbsp;» pour décoder un fichier sans paniquer. Vous comprenez enfin comment fonctionne une page web de l’intérieur.</p>
+          <h3 class="pc-profil">Vous voulez comprendre ce que l’IA produit</h3>
+          <p>Vous ne cherchez pas à devenir programmeur, mais vous voulez savoir ce que contiennent vos fichiers&#8239;? Le chapitre sur les langages du web vous éclaire en quelques pages&#8239;: le rôle du HTML, du CSS et du JavaScript, la différence entre frontend et backend, et le prompt «&nbsp;L’IA professeur&nbsp;» pour décoder un fichier sans paniquer.</p>
         </article>
         <article class="pc-carte" role="listitem">
           <span class="pastille pc-badge">Design &amp; Apps</span>
-          <h3 class="pc-titre"><span class="pc-etat pc-avant"><small>Avant</small>Créateur d’interfaces basiques</span><span class="pc-fleche" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><span class="pc-etat pc-apres"><small>Après</small>Concepteur d’applications web professionnelles</span></h3>
+          <h3 class="pc-profil">Vous visez des interfaces professionnelles</h3>
           <p>Le chapitre consacré au langage du design ultra-moderne vous donne les bons termes — grille bento, verre dépoli, mode sombre, palettes cohérentes — qui transforment immédiatement le rendu sur Lovable ou v0. En suivant les projets guidés, notamment la page de vente et la boutique reliée à une base de données, vous apprenez à concevoir des interfaces web soignées, dignes d’un travail d’agence.</p>
         </article>
         <article class="pc-carte" role="listitem">
           <span class="pastille pc-badge">Apprentissage guidé</span>
-          <h3 class="pc-titre"><span class="pc-etat pc-avant"><small>Avant</small>Apprenant dispersé</span><span class="pc-fleche" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><span class="pc-etat pc-apres"><small>Après</small>Créateur guidé par une méthode claire en 22&nbsp;chapitres</span></h3>
-          <p>Les 22 chapitres s’enchaînent avec une progression claire&#8239;: vous posez d’abord les fondations, vous choisissez vos outils, vous pratiquez sur trois projets complets, puis vous apprenez à publier. Entre les schémas visuels, le cahier des charges en une page, les 40 prompts prêts à l’emploi et le glossaire, vous disposez d’un support à garder ouvert à côté de vous à chaque réalisation.</p>
+          <h3 class="pc-profil">Vous cherchez une méthode structurée</h3>
+          <p>Les 22 chapitres s’enchaînent avec une progression claire&#8239;: vous posez d’abord les fondations, vous choisissez vos outils, vous pratiquez sur trois projets complets, puis vous apprenez à publier. Entre les schémas visuels, le cahier des charges en une page, les 40 prompts prêts à l’emploi et le glossaire, vous disposez d’un support à garder ouvert à chaque réalisation.</p>
         </article>
         <article class="pc-carte" role="listitem">
           <span class="pastille pc-badge">Lancement &amp; Business</span>
-          <h3 class="pc-titre"><span class="pc-etat pc-avant"><small>Avant</small>Entrepreneur en recherche d’opportunités</span><span class="pc-fleche" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><span class="pc-etat pc-apres"><small>Après</small>Prêt à lancer ses services et son SaaS</span></h3>
-          <p>La formation ne s’arrête pas à la création&#8239;: elle vous explique comment mettre en ligne sous votre propre nom de domaine, sécuriser les données et soigner l’aperçu WhatsApp. Sa dernière partie ouvre le volet entrepreneurial&#8239;: la technique de la maquette offerte, 16 idées d’applications adaptées à notre marché, un plan d’action de 30 jours et la méthode complète pour créer votre SaaS avec paiement Mobile Money, afin de faire de cette compétence une activité.</p>
+          <h3 class="pc-profil">Vous voulez lancer une activité</h3>
+          <p>La formation vous explique comment mettre en ligne sous votre propre nom de domaine, sécuriser les données et soigner l’aperçu WhatsApp. Sa dernière partie ouvre le volet entrepreneurial&#8239;: la technique de la maquette offerte, 16 idées d’applications adaptées à notre marché, un plan d’action de 30 jours et la méthode pour créer votre SaaS avec paiement Mobile Money.</p>
+        </article>
+      </div>
+    </div>
+    <div class="wrap pc-commandes">
+      <p class="pc-note">Parcours types illustrant le contenu du guide, et non des témoignages de clients.</p>
+      <div class="pc-boutons">
+        <button type="button" class="pc-btn" data-pc="prec" aria-label="Profil précédent"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
+        <button type="button" class="pc-btn" data-pc="pause" aria-pressed="false" aria-label="Mettre en pause le défilement"><svg class="pc-i-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6.5" y="5" width="3.6" height="14" rx="1.2"/><rect x="13.9" y="5" width="3.6" height="14" rx="1.2"/></svg><svg class="pc-i-lecture" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.9l10.4-6.5a1 1 0 0 0 0-1.8L9.5 4.6A1 1 0 0 0 8 5.5Z"/></svg></button>
+        <button type="button" class="pc-btn" data-pc="suiv" aria-label="Profil suivant"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="parcours pc-b" id="parcours" data-angle="b" aria-labelledby="t-parcours">
+  <div class="wrap pc-tete">
+    <span class="pastille" data-a="haut">Parcours types</span>
+    <h2 id="t-parcours">Avant / Après <span class="b">la formation VIBECODAGE</span></h2>
+    <p class="chapeau">Six parcours, six transformations&#8239;: la situation de départ, puis ce que le guide permet d’accomplir.</p>
+  </div>
+  <div class="pc-scene" data-a="haut">
+    <div class="pc-piste" role="region" aria-roledescription="carrousel" aria-label="Parcours types avant et après la formation VIBECODAGE. Faites glisser ou utilisez les flèches du clavier." tabindex="0">
+      <div class="pc-rail" role="list">
+        <article class="pc-carte" role="listitem">
+          <span class="pastille pc-badge">Débutant sans code</span>
+          <div class="pc-bloc pc-avant"><span class="pc-etiquette">Avant</span><h3 class="pc-etat">Débutant complet sans code</h3><p>Je n’avais jamais écrit une ligne de code et l’informatique me semblait réservée aux spécialistes. Les tutoriels en anglais, le jargon technique et les cours de syntaxe me décourageaient. J’avais des idées d’applications, mais aucune méthode pour les concrétiser.</p></div>
+          <span class="pc-fleche" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg></span>
+          <div class="pc-bloc pc-apres"><span class="pc-etiquette">Après</span><h3 class="pc-etat">Créateur de sa première application</h3><p>Le guide m’accompagne en français simple, sans cours de syntaxe indigeste. Je fais mes premiers essais depuis mon téléphone et, grâce à des comparaisons parlantes comme celle du restaurant, je comprends les couches d’une application et je me lance sans blocage.</p></div>
+        </article>
+        <article class="pc-carte" role="listitem">
+          <span class="pastille pc-badge">Utilisateur d’IA</span>
+          <div class="pc-bloc pc-avant"><span class="pc-etiquette">Avant</span><h3 class="pc-etat">Utilisateur d’IA aux résultats flous</h3><p>J’utilisais déjà ChatGPT ou Claude, mais mes résultats restaient décevants. Mes demandes étaient trop floues, chaque correction cassait autre chose et mes crédits s’épuisaient sans que mon projet avance. Il me manquait une méthode pour dialoguer efficacement avec l’IA.</p></div>
+          <span class="pc-fleche" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg></span>
+          <div class="pc-bloc pc-apres"><span class="pc-etiquette">Après</span><h3 class="pc-etat">Pilote de prompts précis</h3><p>Avec la méthode BÂTIR et la boucle d’itération, le vibecodage prend tout son sens. Je structure un prompt de construction précis, puis je corrige chaque bug proprement grâce à la formule VOLC, sans tout casser ni gaspiller mes crédits.</p></div>
+        </article>
+        <article class="pc-carte" role="listitem">
+          <span class="pastille pc-badge">Comprendre le web</span>
+          <div class="pc-bloc pc-avant"><span class="pc-etiquette">Avant</span><h3 class="pc-etat">Curieux du web sans base technique</h3><p>L’IA produisait pour moi des fichiers que je ne savais pas lire. HTML, CSS, JavaScript, frontend, backend&#8239;: ces mots restaient flous, et je n’osais pas modifier une page de peur de tout abîmer. Je voulais comprendre sans devenir programmeur.</p></div>
+          <span class="pc-fleche" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg></span>
+          <div class="pc-bloc pc-apres"><span class="pc-etiquette">Après</span><h3 class="pc-etat">Capable de comprendre HTML, CSS et JS</h3><p>En quelques pages, le chapitre sur les langages du web m’a éclairé&#8239;: le rôle du HTML, du CSS et du JavaScript, la différence entre frontend et backend, et le prompt «&nbsp;L’IA professeur&nbsp;» pour décoder un fichier sans paniquer.</p></div>
+        </article>
+        <article class="pc-carte" role="listitem">
+          <span class="pastille pc-badge">Design &amp; Apps</span>
+          <div class="pc-bloc pc-avant"><span class="pc-etiquette">Avant</span><h3 class="pc-etat">Créateur d’interfaces basiques</h3><p>Mes pages fonctionnaient, mais leur rendu restait banal et peu convaincant. Faute du vocabulaire adapté, mes demandes de design produisaient des interfaces génériques sur Lovable ou v0. Je peinais à présenter un résultat professionnel à un client ou à mes utilisateurs.</p></div>
+          <span class="pc-fleche" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg></span>
+          <div class="pc-bloc pc-apres"><span class="pc-etiquette">Après</span><h3 class="pc-etat">Concepteur d’applications web professionnelles</h3><p>Le chapitre sur le langage du design ultra-moderne m’a donné les bons termes&#8239;: grille bento, verre dépoli, mode sombre, palettes cohérentes. Avec les projets guidés, de la page de vente à la boutique reliée à une base de données, mes interfaces sont devenues soignées.</p></div>
+        </article>
+        <article class="pc-carte" role="listitem">
+          <span class="pastille pc-badge">Apprentissage guidé</span>
+          <div class="pc-bloc pc-avant"><span class="pc-etiquette">Avant</span><h3 class="pc-etat">Apprenant dispersé</h3><p>J’accumulais les vidéos, les articles et les essais sans fil conducteur. Je ne savais pas par où commencer, quels outils choisir ni dans quel ordre progresser. À chaque nouveau projet, je repartais de zéro, faute d’un support de référence.</p></div>
+          <span class="pc-fleche" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg></span>
+          <div class="pc-bloc pc-apres"><span class="pc-etiquette">Après</span><h3 class="pc-etat">Créateur guidé par une méthode claire en 22&nbsp;chapitres</h3><p>Je suis désormais une progression claire en 22 chapitres&#8239;: les fondations, le choix des outils, trois projets complets, puis la publication. Schémas visuels, cahier des charges en une page, 40 prompts prêts à l’emploi et glossaire&#8239;: un support que je garde ouvert à chaque réalisation.</p></div>
+        </article>
+        <article class="pc-carte" role="listitem">
+          <span class="pastille pc-badge">Lancement &amp; Business</span>
+          <div class="pc-bloc pc-avant"><span class="pc-etiquette">Avant</span><h3 class="pc-etat">Entrepreneur en recherche d’opportunités</h3><p>Je voulais transformer mes compétences numériques en activité, mais la mise en ligne, la sécurité des données et la recherche de clients me paraissaient complexes. J’ignorais quelles applications proposer à mon marché et comment organiser concrètement mon lancement.</p></div>
+          <span class="pc-fleche" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg></span>
+          <div class="pc-bloc pc-apres"><span class="pc-etiquette">Après</span><h3 class="pc-etat">Prêt à lancer ses services et son SaaS</h3><p>J’ai appris à publier sous mon propre nom de domaine, à sécuriser les données et à soigner l’aperçu WhatsApp. J’ai aussi en main la maquette offerte, 16 idées d’applications, un plan d’action de 30 jours et la création d’un SaaS avec paiement Mobile Money.</p></div>
         </article>
       </div>
     </div>
@@ -1024,95 +1088,92 @@ document.querySelectorAll('a[href="#paiement"]').forEach(a => a.addEventListener
 </script>
 
 <script>
-/* Parcours types : carrousel hybride. Défilement automatique de droite à gauche en boucle infinie,
-   reprise en main immédiate au doigt ou à la souris (Pointer Events), inertie, reprise progressive.
-   Une seule boucle requestAnimationFrame, transformations GPU, arrêt hors écran. */
+/* Parcours types : carrousels hybrides indépendants (profils A, transformations B).
+   Défilement automatique de droite à gauche en boucle infinie, reprise en main immédiate
+   au doigt ou à la souris (Pointer Events), inertie, reprise progressive. requestAnimationFrame + GPU. */
 (() => {
-  const piste = document.getElementById("pc-piste"); if (!piste) return;
-  const rail = piste.querySelector(".pc-rail"), section = piste.closest("section");
-  // Angle publicitaire B : …/vibecodage/?angle=b
-  try { if (new URLSearchParams(location.search).get("angle") === "b") section.querySelectorAll("[data-angle]").forEach(e => e.hidden = e.dataset.angle !== "b"); } catch (e) {}
-  const originaux = [...rail.children];
-  for (let k = 0; k < 2; k++) originaux.forEach(c => { const d = c.cloneNode(true); d.setAttribute("aria-hidden", "true"); d.inert = true; d.classList.add("pc-clone"); rail.append(d); });
+  // Angle publicitaire : ?angle=a ou ?angle=b n'affiche qu'une version ; sans paramètre, les deux.
+  try { const ang = new URLSearchParams(location.search).get("angle"); if (ang === "a" || ang === "b") document.querySelectorAll("section.parcours[data-angle]").forEach(sct => { if (sct.dataset.angle !== ang) sct.remove(); }); } catch (e) {}
   const reduit = matchMedia("(prefers-reduced-motion: reduce)");
-  const btnPause = section.querySelector('[data-pc="pause"]');
-  let W = 1, pas = 1, p = 0, v = 0, cible = 0, tau = .6;
-  let saisi = null, survol = false, focus = false, enPause = false, relache = 0, tween = null, visible = false, raf = 0, t0 = 0;
-  const vitesse = () => innerWidth < 700 ? 24 : 30;                // px/s : lecture confortable
-  const mesurer = () => { const a = rail.children[0], b = rail.children[originaux.length]; W = b.offsetLeft - a.offsetLeft || 1; pas = rail.children[1].offsetLeft - a.offsetLeft || 1; };
-  const norm = x => ((x % W) + W) % W;
-  const peindre = () => { rail.style.transform = `translate3d(${-(norm(p) + W).toFixed(2)}px,0,0)`; };
-  const vAuto = () => (enPause || reduit.matches || survol || focus) ? 0 : vitesse();
-  function boucle(t) {
-    raf = 0; if (!visible) return;
-    const dt = Math.min(.05, t0 ? (t - t0) / 1000 : 0); t0 = t;
-    if (tween) {
-      const k = Math.min(1, (t - tween.debut) / tween.duree), e = 1 - Math.pow(1 - k, 3);
-      p = tween.de + (tween.vers - tween.de) * e; v = 0;
-      if (k >= 1) { tween = null; relache = t; }
-    } else if (!saisi) {
-      // après un relâchement : décélération (inertie) puis, passé un court repos, reprise progressive
-      const repos = relache && t - relache < 1300;
-      cible = repos ? 0 : vAuto(); tau = repos ? .5 : (cible === 0 ? .3 : .9);
-      v += (cible - v) * (1 - Math.exp(-dt / tau));
-      p += v * dt;
+  document.querySelectorAll("section.parcours .pc-piste").forEach(piste => {
+    const rail = piste.querySelector(".pc-rail"), section = piste.closest("section");
+    const originaux = [...rail.children];
+    for (let k = 0; k < 2; k++) originaux.forEach(c => { const d = c.cloneNode(true); d.setAttribute("aria-hidden", "true"); d.inert = true; d.classList.add("pc-clone"); rail.append(d); });
+    const btnPause = section.querySelector('[data-pc="pause"]');
+    let W = 1, pas = 1, p = 0, v = 0, cible = 0, tau = .6;
+    let saisi = null, survol = false, focus = false, enPause = false, relache = 0, tween = null, visible = false, raf = 0, t0 = 0;
+    const vitesse = () => innerWidth < 700 ? 42 : 55;      // px/s
+    const mesurer = () => { const a = rail.children[0], b = rail.children[originaux.length]; W = b.offsetLeft - a.offsetLeft || 1; pas = rail.children[1].offsetLeft - a.offsetLeft || 1; };
+    const norm = x => ((x % W) + W) % W;
+    const peindre = () => { rail.style.transform = `translate3d(${-(norm(p) + W).toFixed(2)}px,0,0)`; };
+    const vAuto = () => (enPause || reduit.matches || survol || focus) ? 0 : vitesse();
+    function boucle(t) {
+      raf = 0; if (!visible) return;
+      const dt = Math.min(.05, t0 ? (t - t0) / 1000 : 0); t0 = t;
+      if (tween) {
+        const k = Math.min(1, (t - tween.debut) / tween.duree), e = 1 - Math.pow(1 - k, 3);
+        p = tween.de + (tween.vers - tween.de) * e; v = 0;
+        if (k >= 1) { tween = null; relache = t; }
+      } else if (!saisi) {
+        const repos = relache && t - relache < 1500;          // inertie puis court repos
+        cible = repos ? 0 : vAuto(); tau = repos ? 1.05 : (cible === 0 ? .3 : .7); // glisse longue, puis reprise progressive
+        v += (cible - v) * (1 - Math.exp(-dt / tau));
+        p += v * dt;
+      }
+      peindre(); raf = requestAnimationFrame(boucle);
     }
-    peindre(); raf = requestAnimationFrame(boucle);
-  }
-  const demarrer = () => { if (!raf && visible) { t0 = 0; raf = requestAnimationFrame(boucle); } };
-  // Manipulation directe (doigt / souris)
-  const echant = [];
-  piste.addEventListener("pointerdown", e => {
-    if (e.button > 0) return;
-    tween = null; v = 0;                                            // interruption immédiate
-    saisi = { id: e.pointerId, x: e.clientX, y: e.clientY, p0: p, actif: e.pointerType === "mouse" ? false : null };
-    echant.length = 0; echant.push([e.timeStamp, e.clientX]);
+    const demarrer = () => { if (!raf && visible) { t0 = 0; raf = requestAnimationFrame(boucle); } };
+    const echant = [];
+    piste.addEventListener("pointerdown", e => {
+      if (e.button > 0) return;
+      tween = null; v = 0;
+      saisi = { id: e.pointerId, x: e.clientX, y: e.clientY, p0: p, actif: e.pointerType === "mouse" ? false : null };
+      echant.length = 0; echant.push([e.timeStamp, e.clientX]);
+    });
+    piste.addEventListener("pointermove", e => {
+      if (!saisi || e.pointerId !== saisi.id) return;
+      const dx = e.clientX - saisi.x, dy = e.clientY - saisi.y;
+      if (!saisi.actif) {
+        if (Math.abs(dx) < 4 && Math.abs(dy) < 4) return;
+        if (saisi.actif === null && Math.abs(dy) > Math.abs(dx)) { saisi = null; relache = performance.now(); return; }
+        saisi.actif = true; try { piste.setPointerCapture(e.pointerId); } catch (_) {} piste.classList.add("pc-saisi");
+      }
+      p = saisi.p0 - dx; peindre();
+      echant.push([e.timeStamp, e.clientX]); while (echant.length > 2 && e.timeStamp - echant[0][0] > 70) echant.shift();
+      if (e.cancelable && e.pointerType !== "mouse") e.preventDefault();
+    });
+    const lacher = e => {
+      if (!saisi || (e && e.pointerId !== saisi.id)) return;
+      if (saisi.actif && echant.length > 1) {
+        const [ta, xa] = echant[0], [tb, xb] = echant[echant.length - 1], dt = (tb - ta) / 1000;
+        v = dt > 0 ? Math.max(-4200, Math.min(4200, -1.35 * (xb - xa) / dt)) : 0;   // élan proportionnel au geste
+      }
+      saisi = null; relache = performance.now(); piste.classList.remove("pc-saisi");
+    };
+    piste.addEventListener("pointerup", lacher); piste.addEventListener("pointercancel", lacher); piste.addEventListener("lostpointercapture", lacher);
+    piste.addEventListener("click", e => { if (Math.abs(v) > 40) e.preventDefault(); }, true);
+    piste.addEventListener("dragstart", e => e.preventDefault());
+    piste.addEventListener("pointerenter", e => { if (e.pointerType === "mouse") survol = true; });
+    piste.addEventListener("pointerleave", e => { if (e.pointerType === "mouse") survol = false; });
+    piste.addEventListener("focus", () => { try { focus = piste.matches(":focus-visible"); } catch (_) { focus = false; } });
+    piste.addEventListener("blur", () => focus = false);
+    const aller = sens => {
+      const de = tween ? tween.vers : p, base = Math.round(de / pas) * pas, vers = base + sens * pas;
+      if (reduit.matches) { p = vers; tween = null; peindre(); relache = performance.now(); return; }
+      tween = { de: p, vers, debut: performance.now(), duree: 520 }; demarrer();
+    };
+    section.querySelector('[data-pc="prec"]').addEventListener("click", () => aller(-1));
+    section.querySelector('[data-pc="suiv"]').addEventListener("click", () => aller(1));
+    piste.addEventListener("keydown", e => { if (e.key === "ArrowRight") { e.preventDefault(); focus = true; aller(1); } else if (e.key === "ArrowLeft") { e.preventDefault(); focus = true; aller(-1); } });
+    const majPause = () => { btnPause.setAttribute("aria-pressed", String(enPause)); btnPause.setAttribute("aria-label", enPause ? "Reprendre le défilement" : "Mettre en pause le défilement"); };
+    btnPause.addEventListener("click", () => { enPause = !enPause; majPause(); });
+    if (reduit.matches) { enPause = true; majPause(); }
+    mesurer(); peindre();
+    if ("ResizeObserver" in window) new ResizeObserver(() => { const r = norm(p) / W; mesurer(); p = r * W; peindre(); }).observe(rail);
+    if ("IntersectionObserver" in window) new IntersectionObserver(l => { visible = l[0].isIntersecting && !document.hidden; if (visible) demarrer(); }, { rootMargin: "100px 0px" }).observe(piste);
+    else { visible = true; demarrer(); }
+    document.addEventListener("visibilitychange", () => { if (document.hidden) visible = false; else { const r = piste.getBoundingClientRect(); visible = r.bottom > -100 && r.top < innerHeight + 100; demarrer(); } });
   });
-  piste.addEventListener("pointermove", e => {
-    if (!saisi || e.pointerId !== saisi.id) return;
-    const dx = e.clientX - saisi.x, dy = e.clientY - saisi.y;
-    if (!saisi.actif) {
-      if (Math.abs(dx) < 4 && Math.abs(dy) < 4) return;
-      if (saisi.actif === null && Math.abs(dy) > Math.abs(dx)) { saisi = null; relache = performance.now(); return; } // geste vertical : la page défile
-      saisi.actif = true; try { piste.setPointerCapture(e.pointerId); } catch (_) {} piste.classList.add("pc-saisi");
-    }
-    p = saisi.p0 - dx; peindre();
-    echant.push([e.timeStamp, e.clientX]); while (echant.length > 2 && e.timeStamp - echant[0][0] > 90) echant.shift();
-    if (e.cancelable && e.pointerType !== "mouse") e.preventDefault();
-  });
-  const lacher = e => {
-    if (!saisi || (e && e.pointerId !== saisi.id)) return;
-    if (saisi.actif && echant.length > 1) {
-      const [ta, xa] = echant[0], [tb, xb] = echant[echant.length - 1], dt = (tb - ta) / 1000;
-      v = dt > 0 ? Math.max(-2600, Math.min(2600, -(xb - xa) / dt)) : 0;   // inertie proportionnelle au geste
-    }
-    saisi = null; relache = performance.now(); piste.classList.remove("pc-saisi");
-  };
-  piste.addEventListener("pointerup", lacher); piste.addEventListener("pointercancel", lacher); piste.addEventListener("lostpointercapture", lacher);
-  piste.addEventListener("click", e => { if (Math.abs(v) > 40) e.preventDefault(); }, true);
-  piste.addEventListener("dragstart", e => e.preventDefault());
-  // Pause au survol (souris) et pendant la lecture au clavier
-  piste.addEventListener("pointerenter", e => { if (e.pointerType === "mouse") survol = true; });
-  piste.addEventListener("pointerleave", e => { if (e.pointerType === "mouse") survol = false; });
-  piste.addEventListener("focus", () => { try { focus = piste.matches(":focus-visible"); } catch (_) { focus = false; } }); piste.addEventListener("blur", () => focus = false);
-  // Navigation pas à pas (boutons et flèches du clavier)
-  const aller = sens => {
-    const de = tween ? tween.vers : p, base = Math.round(de / pas) * pas, vers = base + sens * pas;
-    if (reduit.matches) { p = vers; tween = null; peindre(); relache = performance.now(); return; }
-    tween = { de: p, vers, debut: performance.now(), duree: 520 }; demarrer();
-  };
-  section.querySelector('[data-pc="prec"]').addEventListener("click", () => aller(-1));
-  section.querySelector('[data-pc="suiv"]').addEventListener("click", () => aller(1));
-  piste.addEventListener("keydown", e => { focus = true; if (e.key === "ArrowRight") { e.preventDefault(); aller(1); } else if (e.key === "ArrowLeft") { e.preventDefault(); aller(-1); } });
-  const majPause = () => { btnPause.setAttribute("aria-pressed", String(enPause)); btnPause.setAttribute("aria-label", enPause ? "Reprendre le défilement" : "Mettre en pause le défilement"); };
-  btnPause.addEventListener("click", () => { enPause = !enPause; majPause(); });
-  if (reduit.matches) { enPause = true; majPause(); }
-  // Mesures, visibilité, onglet caché
-  mesurer(); peindre();
-  if ("ResizeObserver" in window) new ResizeObserver(() => { const r = norm(p) / W; mesurer(); p = r * W; peindre(); }).observe(rail);
-  if ("IntersectionObserver" in window) new IntersectionObserver(l => { visible = l[0].isIntersecting && !document.hidden; visible ? demarrer() : 0; }, { rootMargin: "100px 0px" }).observe(piste);
-  else { visible = true; demarrer(); }
-  document.addEventListener("visibilitychange", () => { if (document.hidden) visible = false; else { const r = piste.getBoundingClientRect(); visible = r.bottom > -100 && r.top < innerHeight + 100; demarrer(); } });
 })();
 </script>
 </body>
