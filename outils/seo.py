@@ -209,11 +209,18 @@ def main():
         f"  <url>\n    <loc>{html.escape(url_livre(base, l))}</loc>\n    <lastmod>{lastmod}</lastmod>"
         + (f"\n    <image:image><image:loc>{html.escape(absolu(base, l['couverture']))}</image:loc></image:image>" if l.get("couverture") else "")
         + "\n  </url>\n" for l in livres if l.get("slug"))
+    # Boutiques de formations (ProvidMarket) : chaque dossier formations/<nom>/ publié
+    formations = "".join(
+        f"  <url>\n    <loc>{html.escape(base + 'formations/' + d.name + '/')}</loc>\n    <lastmod>{date_modif([str(d.relative_to(RACINE))])}</lastmod>"
+        + (f"\n    <image:image><image:loc>{html.escape(base + 'formations/' + d.name + '/couverture.jpg')}</image:loc></image:image>" if (d / 'couverture.jpg').exists() else "")
+        + "\n  </url>\n"
+        for d in sorted((RACINE / "formations").glob("*/")) if (d / "index.html").exists()
+        and 'noindex' not in (d / "index.html").read_text(encoding="utf-8")[:4000])
     sitemap = ('<?xml version="1.0" encoding="UTF-8"?>\n'
                '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"\n'
                '        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n'
                f'  <url>\n    <loc>{html.escape(base)}</loc>\n    <lastmod>{lastmod}</lastmod>{images}\n  </url>\n'
-               + urls + '</urlset>\n')
+               + urls + formations + '</urlset>\n')
     (RACINE / "sitemap.xml").write_text(sitemap, encoding="utf-8")
     pages_livres(nouv, base, livres, organisation, personne, desc_site)
     print(f"SEO à jour : {len(livres)} livres, base {base}")
