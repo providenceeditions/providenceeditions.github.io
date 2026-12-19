@@ -564,12 +564,15 @@ const BESOINS = [
     livres: ["12", "09", "01"] },
   { id: "invisible", nom: "Les anges et le monde invisible", dit: "comprendre les anges et le monde invisible",
     mots: ["ange", "invisible", "nuee", "temoins", "mort", "defunt", "deces", "apres la mort", "au-dela", "paradis", "ciel", "cieux", "esprits", "armee celeste", "monde spirituel"],
-    livres: ["02", "04", "05"] },
+    livres: ["15", "02", "04"] },
   { id: "fin", nom: "La fin des temps", dit: "comprendre la fin des temps et le retour du Christ",
-    mots: ["fin des temps", "fin du monde", "derniers jours", "apocalyp", "retour du christ", "retour de jesus", "enlevement", "eschat", "avenir", "antichrist", "epouse", "tribulation"],
-    livres: ["07", "02", "13"] },
+    mots: ["fin des temps", "fin du monde", "derniers jours", "apocalyp", "retour du christ", "retour de jesus", "enlevement", "ravissement", "rapture", "derniere trompette", "eschat", "avenir", "antichrist", "epouse", "tribulation"],
+    livres: ["07", "15", "02"] },
+  { id: "corps", nom: "La mort, l'âme et la résurrection", dit: "comprendre ce que deviennent l'esprit, l'âme et le corps à la mort, et la résurrection",
+    mots: ["resurrection", "ressusc", "corps glorieux", "corps glorifie", "corps de gloire", "corps spirituel", "corps celeste", "derniere trompette", "trompette", "esprit ame et corps", "esprit ame corps", "esprit l ame et le corps", "trois dimensions", "l ame ", "mon ame ", "que devient", "apres la mort", "vie apres la mort", "au-dela", "mort", "mourir", "meurt", "defunt", "deces", "sejour des morts", "sein d abraham", "lazare", "hades", "sheol", "enfer", "paradis", "immortalite", "incorruptible", "henoc", "enlevement", "ravissement", "rapture"],
+    livres: ["15", "02", "03"] },
   { id: "appel", nom: "Mon appel et le ministère", dit: "discerner votre appel et servir Dieu",
-    mots: ["appel", "vocation", "appele", "servir", "serviteur", "ministere", "pasteur", "apotre", "evangeliste", "docteur", "eglise", "cinq ministeres", "responsable", "leader", "berger"],
+    mots: ["appel", "vocation", "appele", "servir", "serviteur", "ministere", "pasteur", "apotre", "evangeliste", "docteur", "servir l eglise", "dans l eglise", "cinq ministeres", "responsable", "leader", "berger"],
     livres: ["14", "13", "11"] },
   { id: "parole", nom: "Prêcher et enseigner la Parole", dit: "prêcher et enseigner la Parole avec onction",
     mots: ["precher", "predic", "enseign", "parole", "message", "sermon", "exhort", "bible", "etudier", "doctrine", "revelation"],
@@ -582,12 +585,12 @@ const BESOINS = [
     livres: ["11", "06"] }
 ];
 const PROFILS = [
-  { id: "tout", nom: "Je veux toute la collection", mots: ["tout", "toute la collection", "tous les livres", "collection complete", "les 14", "tous"] },
+  { id: "tout", nom: "Je veux toute la collection", mots: ["tout", "toute la collection", "tous les livres", "collection complete", "les 14", "les 15", "tous"] },
   { id: "offrir", nom: "Offrir un livre", mots: ["offrir", "cadeau", "anniversaire", "pour mon pasteur", "pour un ami", "pour ma femme", "pour mon mari"] }
 ];
 let besoinChoisi = "", texteAssistant = "", LEXIQUE = null;
 let lexiqueEnCours = null;
-const chargerLexique = () => lexiqueEnCours || (lexiqueEnCours = fetch("data/concepts.json?v=20261126b").then(r => r.json()).then(d => { LEXIQUE = d; if (texteAssistant.trim()) majAssistant(false); }).catch(() => { lexiqueEnCours = null; }));
+const chargerLexique = () => lexiqueEnCours || (lexiqueEnCours = fetch("data/concepts.json?v=20261219").then(r => r.json()).then(d => { LEXIQUE = d; if (texteAssistant.trim()) majAssistant(false); }).catch(() => { lexiqueEnCours = null; }));
 /* Propositions affichées : une sélection différente à chaque visite. */
 const PROPOSITIONS = (() => { const a = BESOINS.map(b => b.id); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a.slice(0, 8); })();
 const prep = t => " " + normal(t || "").replace(/[’'ʼ]/g, " ").replace(/[^a-z0-9-]+/g, " ").replace(/\s+/g, " ") + " ";
