@@ -108,6 +108,12 @@ content:
       - name: citation_page
         label: Page de la citation dans le PDF
         type: number
+      - name: titreGoogle
+        label: Titre affiché sur Google (60 caractères environ)
+        type: string
+      - name: descriptionGoogle
+        label: Description affichée sur Google (155 caractères au plus)
+        type: text
       - name: motsCles
         label: Mots-clés de recherche (invisibles sur le site, un par élément)
         description: Sujets réellement traités dans le livre, tels que les lecteurs les tapent sur Google.

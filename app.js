@@ -1055,7 +1055,7 @@ function donneesStructurees(l) {
 }
 
 /* ---------- Routeur ---------- */
-const BASE_TITRE = "Les livres du Docteur B. Silas Gbavou — Providence Éditions Prestige";
+const BASE_TITRE = "Providence Éditions Prestige | Librairie chrétienne en PDF";
 function router() {
   const h = (location.hash || "#accueil").slice(1);
   let html, nav = h, livre = null;
@@ -1068,8 +1068,8 @@ function router() {
   if (lect && lect.open) { const v = lect.querySelector("video"); if (v) v.pause(); try { lect.close(); } catch (err) { lect.removeAttribute("open"); } }
   vue.innerHTML = html;
   $$("[data-nav]").forEach(a => { const on = a.dataset.nav === nav; a.classList.toggle("actif", on); on ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"); });
-  if (livre) { meta(livre.titre + " — Docteur B. Silas Gbavou", (livre.description[0] || "").slice(0, 160), livre.couverture); donneesStructurees(livre); mesure("vue_livre", { livre: livre.id }); }
-  else { meta(BASE_TITRE, "La librairie du Docteur B. Silas Gbavou : ouvrages doctrinaux et prophétiques en PDF, édités par Providence Éditions Prestige (Bénin)."); donneesStructurees(null); }
+  if (livre) { meta(livre.titreGoogle || livre.titre + " — Docteur B. Silas Gbavou", livre.descriptionGoogle || (livre.description[0] || "").slice(0, 160), livre.couverture); donneesStructurees(livre); mesure("vue_livre", { livre: livre.id }); }
+  else { meta(BASE_TITRE, "Livres chrétiens en PDF du Docteur B. Silas Gbavou : prière, onction, mouvement prophétique, Royaume, Église. Providence Éditions Prestige, Bénin."); donneesStructurees(null); }
   if (h === "commande" && articles().length) mesure("debut_commande", { nb: nbArticles() });
   if (h === "parcours") { const p = $("#parcours"); p && p.scrollIntoView(); }
   else window.scrollTo({ top: 0, behavior: "instant" });

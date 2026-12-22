@@ -81,10 +81,8 @@ def main():
     livres = [l for l in livres_tous if l and l.get("titre") and l.get("disponible") is not False]
     devise = vente.get("devise") or "XOF"
 
-    titre_site = "Les livres du Docteur B. Silas Gbavou — Providence Éditions Prestige"
-    desc_site = ("Librairie numérique du Docteur B. Silas Gbavou : ouvrages PDF d'enseignement biblique, "
-                 "doctrinal et prophétique sur la prière, le Royaume, l'Église et le ministère. "
-                 "Providence Éditions Prestige, Bénin.")
+    titre_site = "Providence Éditions Prestige | Librairie chrétienne en PDF"
+    desc_site = "Livres chrétiens en PDF du Docteur B. Silas Gbavou : prière, onction, mouvement prophétique, Royaume, Église. Providence Éditions Prestige, Bénin."
     image_site = absolu(base, (livres[0].get("couverture") if livres else "") or "images/logo-providence.png")
 
     # ---- 1. Balises d'en-tête ----
@@ -129,7 +127,8 @@ def main():
         personne["nationality"] = {"@type": "Country", "name": "Bénin"}
     if auteur.get("facebook", "").startswith("http"):
         personne["sameAs"] = [auteur["facebook"]]
-    site = {"@type": "WebSite", "@id": site_id, "url": base, "name": "Librairie du Docteur B. Silas Gbavou",
+    site = {"@type": "WebSite", "@id": site_id, "url": base, "name": "Providence Éditions Prestige",
+            "alternateName": "Librairie du Docteur B. Silas Gbavou",
             "description": desc_site, "inLanguage": "fr", "publisher": {"@id": org_id}}
 
     elements = []
@@ -256,6 +255,9 @@ def pages_livres(gabarit, base, livres, organisation, personne, desc_site):
         sous = texte(l.get("sous"))
         meta_desc = coupe(f"{sous + '. ' if sous else ''}{texte(d0)}", 155) if (sous or d0) else coupe(f"Livre PDF de {', '.join(auteurs)} : {titre}.", 155)
         titre_page = f"{titre} — {auteurs[0]} | Livre PDF, Providence Éditions Prestige"
+        # Titre et description rédigés pour Google, s'ils sont renseignés dans la fiche
+        meta_desc = texte(l.get("descriptionGoogle")) or meta_desc
+        titre_page = texte(l.get("titreGoogle")) or titre_page
         image = absolu(base, l.get("couverture") or "")
         page = gabarit
         page = page.replace('<meta charset="utf-8">', '<meta charset="utf-8">\n<base href="../../">', 1)
