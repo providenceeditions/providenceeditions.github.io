@@ -916,6 +916,7 @@ function pageConfidentialite() {
     <p>Pour afficher une équivalence en dollars, le site peut consulter un service public de taux de change. Aucune donnée personnelle n'est transmise.</p>
     <h2>Mesure d'audience</h2>
     <p>Le site peut compter des actions anonymes (livre consulté, ajout à la sélection, ouverture de la page de paiement), sans nom, numéro ni e-mail.</p>
+    <p>La page de la formation Vibecodage utilise en plus le pixel Meta (Facebook) : il transmet à Meta les visites et les achats réalisés sur cette page, afin de mesurer nos publicités. Les pages de la librairie ne l'utilisent pas.</p>
     <h2>Nouveautés</h2>
     <p>L'inscription aux nouveautés est séparée de la commande et jamais cochée d'avance. Pour vous désinscrire, écrivez « STOP » sur WhatsApp.</p>
     <p style="margin-top:20px"><button class="btn btn-capsule" type="button" data-effacer>Effacer les données de ce site sur mon appareil</button></p>
