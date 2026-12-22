@@ -221,6 +221,8 @@ def main():
                f'  <url>\n    <loc>{html.escape(base)}</loc>\n    <lastmod>{lastmod}</lastmod>{images}\n  </url>\n'
                + urls + formations + '</urlset>\n')
     (RACINE / "sitemap.xml").write_text(sitemap, encoding="utf-8")
+    # Même liste au format texte : second plan, si Google n'arrive pas à lire le premier
+    (RACINE / "plan-google.txt").write_text("\n".join(re.findall(r"<loc>(.*?)</loc>", re.sub(r"<image:image>.*?</image:image>", "", sitemap))) + "\n", encoding="utf-8")
     pages_livres(nouv, base, livres, organisation, personne, desc_site)
     print(f"SEO à jour : {len(livres)} livres, base {base}")
 
